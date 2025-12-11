@@ -1,0 +1,3905 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  vietnamese,
+  13pt,
+  a4paper,
+  DIV=11,
+  numbers=noendperiod,
+  twoside]{scrreprt}
+\usepackage{xcolor}
+\usepackage[inner=3cm,outer=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{indentfirst}
+\usepackage{amsmath}
+\setlength{\parindent}{2em}
+
+\usepackage[right]{lineno} % Đánh số thứ tự dòng cho văn bản
+\linenumbers
+
+\usepackage{caption} % Chỉnh sửa caption cho hình ảnh
+\captionsetup[figure]{labelformat=empty} % Bỏ caption cho hình
+
+\usepackage{fontspec}
+%\usepackage{polyglossia} 
+%\setdefaultlanguage{vietnamese}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+\usepackage{fancyhdr}
+\pagestyle{plain} %: không có header, chỉ có số trang ở dưới.
+
+\linespread{1.5}
+
+\renewcommand*{\raggedchapter}{\centering}
+
+%\renewcommand{\maketitle}{}
+%\captionsetup[figure]{labelformat=empty,labelsep=none} # Bỏ caption cho hình chèn vào
+
+% Điều chỉnh font tiêu đề chương
+\addtokomafont{chapter}{\Huge\bfseries}
+
+% (Tuỳ chọn) chỉnh khoảng cách trên/dưới nếu cần:
+\RedeclareSectionCommand[ % Định dạng cho tiêu đề chương
+  beforeskip=0pt,
+  afterskip=16pt
+]{chapter}
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Hình}
+\else
+  \newcommand\figurename{Hình}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={vi},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+
+% titlepage.tex
+\begin{titlepage}
+    \centering % Căn giữa tất cả nội dung trên trang bìa
+    
+    \vspace*{2cm} % Khoảng trống ở trên cùng
+    {\Large BỘ TÀI CHÍNH \par}
+    {\Large TRƯỜNG ĐẠI HỌC TÀI CHÍNH MARKETING \par}
+    
+    \vspace{2cm}
+    
+    {\huge \bfseries GIÁO TRÌNH \par} % Tiêu đề sách
+    {\Huge \bfseries MÔ HÌNH ĐỊNH LƯỢNG RỦI RO TÀI CHÍNH\par}
+    
+    \vspace{2cm}
+    
+    {\Large \textbf{Trần Đình Phụng}} \\ 
+    {\small (Chủ biên)} \\ % Thêm vai trò nếu cần
+    \vspace{0.5cm}
+    {\large Vũ Anh Linh Duy \\ Trần Mạnh Tường } % Thêm đồng tác giả
+    
+    \vfill
+    
+    % Ví dụ nếu bạn muốn thêm logo (đảm bảo file logo có trong thư mục images)
+    % \vspace{2cm}
+    % \includegraphics[width=5cm]{images/your-logo.png} \par
+    
+    \vfill % Đẩy nội dung tiếp theo xuống cuối trang
+    
+    % {\large Tên Nhà Xuất Bản / Trường Đại Học \par}
+    % \vspace{0.5cm}
+    
+    {\large \today} % Hoặc bạn có thể đặt một năm cụ thể: {\large 2024 \par}
+    
+\end{titlepage}
+\cleardoublepage % Đảm bảo nội dung tiếp theo bắt đầu trên trang lẻ (nếu sách là `twoside`)
+                  % Hoặc dùng \clearpage nếu không quan tâm đến twoside
+
+\renewcommand*\contentsname{Mục Lục}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{LỜI GIỚI THIỆU}\label{lux1eddi-giux1edbi-thiux1ec7u}
+\addcontentsline{toc}{chapter}{LỜI GIỚI THIỆU}
+
+\markboth{LỜI GIỚI THIỆU}{LỜI GIỚI THIỆU}
+
+Lời giới thiệu viết vào đây!
+
+\bookmarksetup{startatroot}
+
+\chapter{Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài
+chính}\label{chux1b0ux1a1ng-1-nux1ec1n-tux1ea3ng-ux111ux1ecbnh-lux1b0ux1ee3ng-vuxe0-tux1ed5ng-quan-rux1ee7i-ro-tuxe0i-chuxednh}
+
+\textbf{Mục tiêu chương}
+
+Sau khi hoàn thành chương này, người học có thể:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Định nghĩa và phân biệt} được các loại rủi ro tài chính và phi
+  tài chính phổ biến.
+\item
+  \textbf{Trình bày} được quy trình 5 bước cơ bản trong quy trình quản
+  trị rủi ro.
+\item
+  \textbf{Hiểu được vai trò} của ba trụ cột chính trong khung pháp lý
+  Basel và ý nghĩa của các trụ cột này đối với hệ thống ngân hàng.
+\item
+  \textbf{Áp dụng} được các công cụ thống kê cơ bản để mô tả đặc điểm
+  phân phối của chuỗi tỷ suất sinh lợi.
+\item
+  \textbf{Nhận diện} được các đặc tính phổ biến của dãy số thời gian
+  trong tài chính và thực hiện các phân tích sơ bộ.
+\end{itemize}
+
+\section{1.1 Giới thiệu}\label{giux1edbi-thiux1ec7u}
+
+Trong lĩnh vực tài chính, rủi ro và lợi nhuận là hai mặt không thể tách
+rời của một đồng xu. Các quyết định đầu tư, cấp tín dụng hay vận hành
+một định chế tài chính đều hàm chứa rủi ro. Do đó, chúng ta không thể né
+tránh hoặc bỏ qua rủi ro, mà ngược lại rủi ro là một yếu tố phải được
+thấu hiểu, đo lường và quản trị một cách khoa học. Một hệ thống quản trị
+rủi ro hiệu quả không chỉ giúp tổ chức tồn tại qua những giai đoạn thị
+trường biến động, mà còn là chìa khóa để nắm bắt cơ hội và tạo ra lợi
+thế cạnh tranh bền vững.
+
+Chương 1 này sẽ dẫn dắt người học đến cánh cửa đầu tiên để đi vào lĩnh
+vực \emph{định lượng rủi ro} cho các hoạt động tài chính. Ở đây người
+học sẽ được trang bị những khái niệm nền tảng về \emph{rủi ro} và
+\emph{đo lường rủi ro}. Chúng ta sẽ bắt đầu bằng việc trả lời câu hỏi
+cốt lõi: ``Rủi ro là gì và có những loại rủi ro nào?''. Tiếp theo, chúng
+ta sẽ khám phá khung sườn để quản trị rủi ro một cách có hệ thống thông
+qua quy trình 5 bước và các quy định mang tính toàn cầu của Hiệp ước
+Basel.
+
+Cuối cùng, và cũng là quan trọng nhất đối với một giáo trình định lượng,
+chương này sẽ giới thiệu đến người học những công cụ thống kê phục vụ
+cho việc phân tích dãy số thời gian. Đây chính là bộ công cụ thiết yếu
+mà chúng ta sẽ sử dụng xuyên suốt cuốn giáo trình để \emph{định lượng}
+những khái niệm rủi ro tưởng chừng như vô hình. Với sự hỗ trợ của ngôn
+ngữ lập trình R, chúng ta sẽ không chỉ học về lý thuyết mà chúng ta còn
+thực hiện phân tích dữ liệu tài chính thực tế ngay từ những bước đầu
+tiên. Có thể nói, Chương 1 sẽ trang bị cho bạn la bàn và bản đồ cần
+thiết cho hành trình khám phá các mô hình rủi ro phức tạp hơn ở các
+chương sau.
+
+\section{1.2. Định nghĩa rủi
+ro}\label{ux111ux1ecbnh-nghux129a-rux1ee7i-ro}
+
+Trong lĩnh vực tài chính, \textbf{rủi ro (risk)} được định nghĩa là sự
+không chắc chắn (uncertainty) về kết quả trong tương lai, dẫn đến khả
+năng sai lệch giữa lợi nhuận thực tế và lợi nhuận kỳ vọng. Nói một cách
+đơn giản, rủi ro là khả năng một khoản đầu tư hoặc một quyết định tài
+chính sẽ không mang lại kết quả như mong đợi, thậm chí gây ra sự thua
+lỗ.
+
+Chúng ta có sẽ chuyển từ ngôn ngữ tài chính sang ngôn ngữ toán học như
+sau: Hãy xem xét lợi nhuận (return) của một tài sản trong chu kỳ tiếp
+theo, lợi nhuận này ký hiệu là \(R\). Vì tương lai là bất định, nên
+\(R\) không phải là một con số cố định mà là một \textbf{biến ngẫu
+nhiên} (random variable). Biến ngẫu nhiên này có giá trị kỳ vọng (lợi
+nhuận mà chúng ta mong đợi nhất), ký hiệu là \(E[R]\).
+
+Khi đó, rủi ro chính là sự không chắc chắn về giá trị mà \(R\) sẽ nhận,
+hay nói cách khác, là sự phân tán của các giá trị \(R\) có thể xảy ra
+xung quanh giá trị kỳ vọng \(E[R]\).
+
+\[\text{Rủi ro} \propto \text{Sự phân tán của các giá trị mà R có thể nhận} \text{ xung quanh kỳ vọng của R} (E[R])\]
+
+Có nhiều loại thước đo rủi ro, tuy nhiên thước đo nền tảng và phổ biến
+nhất chính là \textbf{phương sai} (variance) và \textbf{độ lệch chuẩn}
+(standard deviation).
+
+\textbf{Độ lệch chuẩn}, ký hiệu là \(\sigma\), đo lường mức độ phân tán
+trung bình của các kết quả có thể xảy ra so với giá trị kỳ vọng. Nó được
+tính bằng căn bậc hai của phương sai:
+
+\[\sigma_R = \sqrt{E\left[ (R - E[R])^2 \right]}\]
+
+Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  \(R\) là biến ngẫu nhiên đại diện cho lợi nhuận.
+\item
+  \(E[R]\) là lợi nhuận kỳ vọng.
+\item
+  \(\sigma_R\) (độ lệch chuẩn) chính là một thước đo định lượng cho rủi
+  ro. \textbf{Độ lệch chuẩn càng lớn, mức độ phân tán của lợi nhuận càng
+  rộng, và do đó, rủi ro càng cao.}
+\end{itemize}
+
+Hình bên dưới là phân phối xác suất về lợi nhuận của hai tài sản: Tài
+sản A (có rủi ro thấp với \(\sigma = 3\%\)) và Tài sản B (có rủi ro cao
+với \(\sigma = 8\%\)). Cả hai đều có cùng mức lợi nhuận kỳ vọng là 2\%.
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H1.1.png}}
+
+Như hình minh họa cho thấy, đường cong phân phối xác suất của tài sản B
+(màu đỏ) rộng và phẳng hơn nhiều so với đường cong phân phối xác suất
+của tài sản A (màu xanh). Điều này có nghĩa là các kết quả lợi nhuận của
+B có khả năng sai lệch khỏi mức kỳ vọng 2\% nhiều hơn. Quan trọng hơn,
+phần diện tích nằm bên dưới đường cong B nằm ở vùng lợi nhuận âm (vùng
+tô màu đỏ) lớn hơn đáng kể so với phần diệc tích nằm phía bên dưới đường
+cong A, cho thấy xác suất thua lỗ của Tài sản B cao hơn.
+
+Một trong những cách phân loại rủi ro cơ bản nhất trong lý thuyết tài
+chính là chia chúng thành hai nhóm: Rủi ro hệ thống và rủi ro phi hệ
+thống.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rủi ro Hệ thống (Systematic Risk):} Còn được gọi là rủi ro thị
+  trường hoặc rủi ro không thể đa dạng hóa được. Đây là loại rủi ro ảnh
+  hưởng đ bộ thị trường hoặc một bộ phận lớn của thị trường. Nó xuất
+  phát từ các yếu tố kinh tế vĩ mô, chính trị, xã hội mà không một doanh
+  nghiệp hay nhà đầu tư cá nhân nào có thể kiểm soát được. Loại rủi ro
+  này không thể bị triệt.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Ví dụ:} Lạm phát tăng cao, thay đổi lãi suất của ngân hàng
+    trung ương, khủng hoảng kinh tế, bất ổn chính trị.
+  \item
+    \emph{Đặc điểm:} Không thể loại bỏ hoàn toàn bằng cách đa dạng hóa
+    danh mục đầu tư.
+  \end{itemize}
+\item
+  \textbf{Rủi ro Phi hệ thống (Unsystematic risk):} Còn được gọi là rủi
+  ro đặc thù, rủi ro công ty hoặc rủi ro có thể đa dạng hóa được. Đây là
+  loại rủi ro chỉ ảnh hưởng đến một công ty, một ngành hoặc một loại tài
+  sản cụ thể. Nó xuất phát từ các yếu tố vi mô, nội tại của chính tổ
+  chức đó.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Ví dụ:} Ban lãnh đạo đưa ra quyết định sai lầm, sản phẩm mới
+    thất bại, xảy ra đình công, vướng vào một vụ kiện lớn.
+  \item
+    \emph{Đặc điểm:} Có thể được giảm thiểu hoặc loại bỏ thông qua việc
+    đa dạng hóa danh mục đầu tư một cách hiệu quả.
+  \end{itemize}
+\end{itemize}
+
+Mối quan hệ giữa rủi ro hệ thống và rủi ro phi hệ thống được thể hiện
+bởi công thức sau:
+\[\text{Tổng rủi ro} = \text{Rủi ro hệ thống} + \text{Rủi ro phi hệ thống}\]
+Đây cũng là nền tảng của lý thuyết Danh mục hiện đại (Modern Portfolio
+Theory) do Harry Markowitz phát triển vào những năm 1950.
+
+\section{1.3. Phân loại rủi ro}\label{phuxe2n-loux1ea1i-rux1ee7i-ro}
+
+Trong quản trị rủi ro hiện đại, các định chế tài chính thường phân loại
+rủi ro theo nguồn gốc phát sinh để có thể đo lường và quản lý một cách
+chuyên biệt. Dưới đây là các loại rủi ro chính mà chúng ta sẽ nghiên cứu
+trong giáo trình này.
+
+\subsection{Rủi ro thị
+trường}\label{rux1ee7i-ro-thux1ecb-trux1b0ux1eddng}
+
+Rủi ro thị trường (market risk) là rủi ro thua lỗ phát sinh từ những
+biến động bất lợi của các yếu tố trên thị trường tài chính. Loại rủi ro
+này ảnh hưởng chủ yếu đến các khoản mục trong danh mục kinh doanh
+(trading book) và danh mục đầu tư (investment portfolio) của một tổ
+chức. Rủi ro thị trường bao gồm: rủi ro lãi suất, rủi ro giá cổ phiếu,
+rủi ro tỷ giá hối đoái, và rủi ro giá hàng hóa.
+
+\begin{quote}
+\textbf{Với nhà quản trị}, Câu hỏi trọng tâm mà họ luôn luôn phải tìm
+câu trả lời là: \emph{``Điều gì sẽ xảy ra với tài sản của chúng ta nếu
+thị trường biến động bất lợi?''}. Câu hỏi này buộc họ phải lường trước
+các kịch bản như VN-Index giảm 100 điểm, lãi suất tăng 1\%, hay tỷ giá
+USD/VND biến động mạnh sẽ ảnh hưởng đến danh mục đầu tư như thế nào.
+\end{quote}
+
+\begin{quote}
+\textbf{Bài học từ Lịch sử:} Cuộc khủng hoảng tài chính toàn cầu năm
+2008 là minh chứng điển hình cho sức tàn phá của rủi ro thị trường. Sự
+sụp đổ của các thị trường tài sản (bao gồm tài sản tài chính và bất động
+sản) đã khiến các danh mục đầu tư, dù được đa dạng hóa tốt đến đâu, cũng
+phải chịu những khoản lỗ nặng nề, cho thấy sự hiện diện của một loại rủi
+ro mang tính hệ thống mà không ai có thể né tránh.
+\end{quote}
+
+\subsection{Rủi ro Tín dụng (Credit
+Risk)}\label{rux1ee7i-ro-tuxedn-dux1ee5ng-credit-risk}
+
+Đây là rủi ro thua lỗ khi một đối tác (người vay, nhà phát hành trái
+phiếu, đối tác trong hợp đồng phái sinh) không thể thực hiện được nghĩa
+vụ trả nợ của mình. Đây là loại rủi ro trọng yếu và lâu đời nhất đối với
+các ngân hàng thương mại.
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} Câu hỏi cốt lõi ở đây là: \emph{``Liệu
+đối tác có trả nợ cho chúng ta đúng hạn và đầy đủ hay không?''}. Rủi ro
+tín dụng là khả năng câu trả lời cho câu hỏi trên là ``không'', dẫn đến
+tổn thất trực tiếp cho tổ chức.
+\end{quote}
+
+\begin{quote}
+\textbf{Bài học từ Lịch sử:} Cuộc khủng hoảng tài chính châu Á năm 1997
+bắt nguồn phần lớn từ rủi ro tín dụng. Việc các ngân hàng cho vay ồ ạt
+mà không đánh giá đúng khả năng trả nợ của doanh nghiệp đã tạo ra một
+quả bom nổ chậm. Khi kinh tế suy thoái, hàng loạt doanh nghiệp phá sản,
+kéo theo sự sụp đổ của cả hệ thống ngân hàng.
+\end{quote}
+
+\subsection{Rủi ro thanh khoản}\label{rux1ee7i-ro-thanh-khoux1ea3n}
+
+Rủi ro thanh khoản (liquidity risk) có hai khía cạnh:
+
+\begin{itemize}
+\tightlist
+\item
+  Rủi ro không thể chuyển đổi tài sản thành tiền mặt một cách nhanh
+  chóng với chi phí thấp (thanh khoản tài sản).
+\item
+  Rủi ro dòng tiền không có đủ để đáp ứng các nghĩa vụ nợ ngắn hạn
+  (thanh khoản huy động vốn).
+\end{itemize}
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} Hai câu hỏi luôn thường trực là:
+\emph{``Nếu cần tiền gấp, liệu chúng ta có thể bán tài sản ngay lập tức
+mà không bị lỗ nặng không?''} và \emph{``Liệu chúng ta có đủ tiền mặt để
+thanh toán các nghĩa vụ đến hạn vào ngày mai không?''}. Mất khả năng
+thanh khoản có thể đẩy một tổ chức, dù vẫn có lợi nhuận, đến bờ vực phá
+sản.
+\end{quote}
+
+\begin{quote}
+\textbf{Bài học từ Lịch sử:} Hình ảnh người dân Anh xếp hàng hoảng loạn
+rút tiền khỏi ngân hàng Northern Rock năm 2007 là biểu tượng cho rủi ro
+thanh khoản huy động vốn. Ngân hàng này, dù về mặt lý thuyết vẫn có tài
+sản, đã không có đủ tiền mặt để đáp ứng nhu cầu rút tiền đột biến và
+buộc chính phủ phải can thiệp.
+\end{quote}
+
+\subsection{Rủi ro Hoạt động (Operational
+Risk)}\label{rux1ee7i-ro-houx1ea1t-ux111ux1ed9ng-operational-risk}
+
+Theo định nghĩa của Basel II, đây là rủi ro thua lỗ gây ra bởi các quy
+trình, con người, và hệ thống nội bộ không đầy đủ hoặc bị lỗi, hoặc bởi
+các sự kiện bên ngoài.
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} Câu hỏi bao trùm ở đây là: \emph{``Hệ
+thống, quy trình và con người của chúng ta có thể gây ra tổn thất ở
+đâu?''}. Nó bao gồm mọi kịch bản từ gian lận, lỗi vận hành, sự cố công
+nghệ thông tin cho đến các thảm họa tự nhiên.
+\end{quote}
+
+\begin{quote}
+\textbf{Bài học từ Lịch sử:} Vụ sụp đổ của ngân hàng Barings năm 1995 là
+một ví dụ kinh điển. Một định chế 233 năm tuổi đã phá sản chỉ vì hành vi
+giao dịch trái phép và che giấu thua lỗ của một nhân viên. Đây là tổn
+thất không phải do thị trường xấu hay khách hàng vỡ nợ, mà hoàn toàn do
+sai sót từ con người và quy trình kiểm soát nội bộ.
+\end{quote}
+
+\subsection{Các loại rủi ro
+khác}\label{cuxe1c-loux1ea1i-rux1ee7i-ro-khuxe1c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rủi ro Pháp lý (Legal Risk):} Rủi ro thua lỗ phát sinh từ việc
+  các hợp đồng không thể thực thi được, hoặc từ các hành động pháp lý,
+  các thay đổi trong luật và quy định. Rủi ro này thường được xếp là một
+  bộ phận của rủi ro hoạt động.
+\item
+  \textbf{Rủi ro Mô hình (Model Risk):} Rủi ro thua lỗ do sử dụng các mô
+  hình định lượng không chính xác hoặc không phù hợp để ra quyết định.
+  Rủi ro này có thể đến từ các giả định sai lầm, lỗi lập trình, dữ liệu
+  đầu vào kém chất lượng. Đây là một rủi ro ngày càng được quan tâm
+  trong bối cảnh các mô hình tài chính ngày càng trở nên phức tạp.
+\end{itemize}
+
+\section{1.4. Quy trình quản trị rủi ro và khẩu vị rủi
+ro}\label{quy-truxecnh-quux1ea3n-trux1ecb-rux1ee7i-ro-vuxe0-khux1ea9u-vux1ecb-rux1ee7i-ro}
+
+Việc quản trị rủi ro không phải là một hành động đơn lẻ mà là một chu
+trình liên tục, có hệ thống và được tích hợp vào mọi hoạt động của một
+tổ chức. Hầu hết các khung quản trị rủi ro hiện đại đều tuân theo một
+quy trình 5 bước cốt lõi. Bên cạnh đó, để quy trình này hoạt động hiệu
+quả, tổ chức cần phải xác định rõ ``khẩu vị rủi ro'' của mình.
+
+\subsection{Quy trình quản trị rủi ro 5
+bước}\label{quy-truxecnh-quux1ea3n-trux1ecb-rux1ee7i-ro-5-bux1b0ux1edbc}
+
+Một quy trình quản trị rủi ro (Risk Management Process) hiệu quả có thể
+được mô tả qua 5 bước tuần tự và lặp lại như sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Nhận dạng rủi ro (risk identification):} Đây là bước đầu tiên,
+  nhằm mục đích xác định tất cả các rủi ro tiềm tàng mà tổ chức có thể
+  gặp phải. Các rủi ro này có thể đến từ cả bên trong (quy trình, con
+  người) và bên ngoài (thị trường, pháp lý,\ldots).
+\item
+  \textbf{Đo lường và phân tích rủi ro (risk measurement and analysis):}
+  Bước này trả lời các câu hỏi: ``Nếu rủi ro này xảy ra, mức độ tổn thất
+  có thể là bao nhiêu (mức độ nghiêm trọng)?'' và ``Khả năng rủi ro này
+  xảy ra là cao hay thấp (tần suất)?''. Các mô hình định lượng như VaR,
+  ES mà chúng ta sẽ học trong các chương sau là những công cụ chính cho
+  bước này.
+\item
+  \textbf{Giám sát rủi ro (risk monitoring):} Rủi ro luôn luôn biến đổi.
+  Do đó, các tổ chức phải liên tục theo dõi trạng thái của các loại rủi
+  ro đã được nhận dạng, các chỉ số cảnh báo sớm (key risk indicators -
+  KRIs) và sự xuất hiện của các rủi ro mới.
+\item
+  \textbf{Kiểm soát và giảm thiểu rủi ro (risk control and mitigation):}
+  Dựa trên kết quả đo lường, tổ chức sẽ quyết định cách xử lý mỗi loại
+  rủi ro. Có 4 chiến lược chính:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Tránh (avoidance):} Không tham gia vào các hoạt động có rủi
+    ro cao.
+  \item
+    \textbf{Chuyển giao (transfer):} Chuyển một phần hoặc toàn bộ rủi ro
+    cho bên thứ ba (ví dụ: mua bảo hiểm, sử dụng hợp đồng phái sinh).
+  \item
+    \textbf{Giảm thiểu (mitigation):} Thực hiện các biện pháp để giảm
+    tần suất hoặc mức độ nghiêm trọng của rủi ro (ví dụ: đa dạng hóa
+    danh mục, thiết lập hệ thống kiểm soát nội bộ).
+  \item
+    \textbf{Chấp nhận (acceptance):} Chấp nhận một số rủi ro là một phần
+    tất yếu của hoạt động kinh doanh, đặc biệt là các rủi ro có xác suất
+    thấp và tác động nhỏ.
+  \end{itemize}
+\item
+  \textbf{Báo cáo rủi ro (risk reporting):} Thông tin về rủi ro phải
+  được báo cáo một cách minh bạch, chính xác và kịp thời đến các cấp
+  quản lý và các bên liên quan để họ có thể đưa ra các quyết định phù
+  hợp.
+\end{enumerate}
+
+\subsection{Khẩu vị rủi ro và mức độ chấp nhận rủi
+ro}\label{khux1ea9u-vux1ecb-rux1ee7i-ro-vuxe0-mux1ee9c-ux111ux1ed9-chux1ea5p-nhux1eadn-rux1ee7i-ro}
+
+Để quy trình trên có ý nghĩa, nó cần được đặt trong một bối cảnh chiến
+lược cụ thể, được xác định bởi khẩu vị rủi ro (risk appetite).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Khẩu vị rủi ro:} Là mức độ và loại rủi ro mà một tổ chức
+  \textbf{sẵn sàng chấp nhận} để theo đuổi các mục tiêu chiến lược của
+  mình. Đây là một tuyên bố ở tầm vĩ mô, mang tính định hướng.
+\item
+  \textbf{Mức độ chấp nhận rủi ro (risk tolerance):} Là các giới hạn rủi
+  ro cụ thể, có thể đo lường được cho từng loại rủi ro, từng phòng ban
+  hoặc từng sản phẩm. Đây là công cụ để cụ thể hóa khẩu vị rủi ro thành
+  các chỉ số hành động.
+\end{itemize}
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} Một cách dễ hiểu, khẩu vị rủi ro trả lời
+câu hỏi chiến lược: \emph{``Chúng ta sẵn sàng chấp nhận bao nhiêu rủi ro
+để đạt được mục tiêu lợi nhuận?''}. Trong khi đó, mức độ chấp nhận rủi
+ro trả lời câu hỏi tác nghiệp: \emph{``Cụ thể, tổng giá trị VaR của danh
+mục cổ phiếu không được vượt quá 10 tỷ đồng''} hoặc \emph{``Tỷ lệ nợ xấu
+trên tổng dư nợ không được vượt quá 2\%''}.
+\end{quote}
+
+\begin{quote}
+\textbf{Ví dụ:} Một ngân hàng có khẩu vị rủi ro là ``tăng trưởng tín
+dụng một cách thận trọng, tập trung vào phân khúc bán lẻ''. Để cụ thể
+hóa điều này, Hội đồng quản trị có thể đặt ra các mức độ chấp nhận rủi
+ro (risk tolerance) như: tăng trưởng tín dụng tối đa 15\%/năm, tỷ lệ cho
+vay trên tổng huy động (LDR) không quá 80\%, và tỷ trọng cho vay bất
+động sản không chiếm quá 10\% tổng danh mục.
+\end{quote}
+
+\section{1.5. Khung pháp lý quốc tế trong quản trị rủi
+ro}\label{khung-phuxe1p-luxfd-quux1ed1c-tux1ebf-trong-quux1ea3n-trux1ecb-rux1ee7i-ro}
+
+Để đảm bảo sự ổn định của hệ thống tài chính toàn cầu và tạo ra một sân
+chơi bình đẳng, các cơ quan quản lý ngân hàng trên thế giới đã hợp tác
+để xây dựng một bộ quy tắc chung về vốn và quản trị rủi ro. Kết quả của
+sự hợp tác này là Hiệp ước vốn Basel (Basel capital accords), được ban
+hành bởi Ủy ban Basel về giám sát ngân hàng (BCBS).
+
+\subsection{Lịch sử phát triển của hiệp ước
+Basel}\label{lux1ecbch-sux1eed-phuxe1t-triux1ec3n-cux1ee7a-hiux1ec7p-ux1b0ux1edbc-basel}
+
+\begin{itemize}
+\item
+  \textbf{Basel I (1988):} Phiên bản đầu tiên tập trung chủ yếu vào
+  \textbf{rủi ro tín dụng}. Hiệp ước này yêu cầu các ngân hàng phải duy
+  trì một lượng vốn tối thiểu bằng 8\% tài sản có rủi ro (Risk-Weighted
+  Assets - RWA). Tuy nhiên, cách tiếp cận của Basel I còn khá đơn giản,
+  chưa phân biệt rõ mức độ rủi ro của các loại tài sản khác nhau.
+\item
+  \textbf{Basel II (2004):} Là một bước tiến lớn, Basel II mở rộng khung
+  quản trị rủi ro ra ngoài rủi ro tín dụng để bao gồm cả \textbf{rủi ro
+  hoạt động} và \textbf{rủi ro thị trường}. Điểm nổi bật nhất của Basel
+  II là cấu trúc ``Ba trụ cột'' lần lượt là:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    Vốn Tối thiểu (Minimum Capital Requirements).
+  \item
+    Quy trình Rà soát của cơ quan giám sát (Supervisory Review Process).
+  \item
+    Nguyên tắc thị trường (Market Discipline).
+  \end{enumerate}
+\item
+  \textbf{Basel III (2010 và các bản cập nhật sau đó):} Được ban hành
+  sau cuộc khủng hoảng tài chính 2008, Basel III tập trung vào việc khắc
+  phục những điểm yếu của Basel II. Phiên bản này yêu cầu các ngân hàng
+  nắm giữ nhiều vốn hơn và vốn phải có chất lượng cao hơn (nhấn mạnh vào
+  vốn chủ sở hữu). Ngoài ra, Basel III lần đầu tiên đưa ra các yêu cầu
+  cụ thể về quản trị \textbf{rủi ro thanh khoản} trên toàn cầu (thông
+  qua các chỉ số LCR và NSFR).
+\end{itemize}
+
+\subsection{Ba trụ cột (Three Pillars) của Basel
+II}\label{ba-trux1ee5-cux1ed9t-three-pillars-cux1ee7a-basel-ii}
+
+Cấu trúc của Basel II (và được kế thừa, nâng cao trong Basel III) dựa
+trên ba trụ cột bổ trợ cho nhau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Trụ cột 1: Vốn Tối thiểu (Minimum Capital Requirements):} Trụ
+  cột này đưa ra các phương pháp tính toán tài sản có rủi ro (RWA) cho
+  rủi ro tín dụng, thị trường và hoạt động. Các ngân hàng có thể chọn
+  giữa các phương pháp từ đơn giản (phương pháp chuẩn hóa) đến phức tạp
+  (phương pháp dựa trên xếp hạng nội bộ - IRB), tùy thuộc vào mức độ
+  phát triển của hệ thống quản trị rủi ro của mình.
+\item
+  \textbf{Trụ cột 2: Quy trình Rà soát của Cơ quan Giám sát (Supervisory
+  Review Process):} Trụ cột này yêu cầu các ngân hàng phải có quy trình
+  tự đánh giá mức độ đủ vốn (ICAAP) và cơ quan quản lý phải rà soát,
+  đánh giá quy trình này. Nó đảm bảo rằng ngân hàng không chỉ tuân thủ
+  máy móc Trụ cột 1 mà còn phải xem xét các loại rủi ro khác chưa được
+  đề cập (như rủi ro lãi suất trên sổ ngân hàng, rủi ro danh tiếng).
+\item
+  \textbf{Trụ cột 3: Nguyên tắc Thị trường (Market Discipline):} Trụ cột
+  này yêu cầu các ngân hàng phải công bố thông tin một cách minh bạch về
+  cơ cấu vốn, mức độ rủi ro và quy trình quản trị rủi ro của mình. Mục
+  đích là để thị trường (các nhà đầu tư, nhà phân tích, công chúng) có
+  thể giám sát và đánh giá hoạt động của ngân hàng, từ đó tạo ra kỷ luật
+  thị trường.
+\end{enumerate}
+
+\begin{quote}
+\textbf{Góc nhìn của Cơ quan Quản lý:} Tại sao chúng tôi phải tạo ra
+những quy định phức tạp này? Bởi vì sự sụp đổ của một ngân hàng không
+chỉ ảnh hưởng đến cổ đông của nó, mà có thể gây ra hiệu ứng domino, kéo
+sụp cả hệ thống tài chính và nền kinh tế. Mục tiêu của Basel là tạo ra
+một ``tấm đệm vốn'' đủ dày để các ngân hàng có thể hấp thụ các cú sốc
+bất ngờ và xây dựng một văn hóa quản trị rủi ro lành mạnh, từ đó bảo vệ
+người gửi tiền và sự ổn định chung.
+\end{quote}
+
+\begin{quote}
+\textbf{Bài học từ Lịch sử:} Cuộc khủng hoảng tài chính 2008 chính là
+bài kiểm tra khắc nghiệt nhất đối với Basel II. Người ta nhận ra rằng
+nhiều ngân hàng tuy tuân thủ yêu cầu về vốn nhưng chất lượng vốn lại
+thấp và họ hoàn toàn không được chuẩn bị cho một cú sốc thanh khoản
+nghiêm trọng. Chính vì bài học xương máu này, Basel III đã ra đời với
+những yêu cầu khắt khe hơn rất nhiều về chất lượng vốn và lần đầu tiên
+đưa ra các chuẩn mực toàn cầu về rủi ro thanh khoản.
+\end{quote}
+
+\section{1.6. Công cụ thống kê cho phân tích rủi
+ro}\label{cuxf4ng-cux1ee5-thux1ed1ng-kuxea-cho-phuxe2n-tuxedch-rux1ee7i-ro}
+
+Để định lượng rủi ro, trước hết chúng ta phải có khả năng mô tả và hiểu
+được đặc tính của dữ liệu tài chính, cụ thể là chuỗi tỷ suất sinh lợi
+(returns) của một tài sản. Thống kê mô tả cung cấp một bộ công cụ mạnh
+mẽ cho mục đích này, giúp chúng ta tóm tắt các đặc điểm quan trọng của
+dữ liệu chỉ qua một vài con số.
+
+\subsection{Các Moment thống kê}\label{cuxe1c-moment-thux1ed1ng-kuxea}
+
+Các đặc tính của một phân phối xác suất thường được tóm tắt qua các
+``moment''. Bốn moment đầu tiên là quan trọng nhất trong phân tích tài
+chính.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Moment bậc nhất:} Là kỳ vọng (mean) hay còn gọi là giá trị
+  trung bình thường được ký hiệu là (\(\mu\)). \[\mu = E[R]\]
+\item
+  \textbf{Moment bậc hai:} Là phương sai (variance) thường được ký hiệu
+  là (\(\sigma^2\)) và độ lệch chuẩn được ký hiệu là (\(\sigma\)) đo
+  lường mức độ phân tán xung quanh giá trị trung bình. Đây là thước đo
+  rủi ro cơ bản nhất. \[\sigma^2 = E[(R - \mu)^2]\]
+\item
+  \textbf{Moment bậc ba:} Là độ lệch (skewness) thường được ký hiệu là
+  (\(S\)) đo lường mức độ bất đối xứng của phân phối.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(S = 0\): Phân phối đối xứng hoàn hảo (ví dụ: phân phối chuẩn).
+  \item
+    \(S > 0\): Phân phối lệch phải (positive skew). Đuôi bên phải dài
+    hơn, cho thấy có xác suất xảy ra các khoản lãi lớn bất thường.
+  \item
+    \(S < 0\): Phân phối lệch trái (negative skew). Đuôi bên trái dài
+    hơn, cho thấy có xác suất xảy ra các khoản lỗ lớn bất thường.
+    \textbf{Hầu hết các chuỗi tỷ suất sinh lợi của tài sản tài chính đều
+    có độ lệch âm}, phản ánh hiện tượng ``rủi ro sụp đổ'' (crash risk).
+    \[S = E\left[ \left( \frac{R - \mu}{\sigma} \right)^3 \right]\]
+  \end{itemize}
+\item
+  \textbf{Moment bậc bốn:} Là độ nhọn (kurtosis) thường được ký hiệu bởi
+  (\(K\)) đo lường mức độ ``nhọn'' của đỉnh và độ ``dày'' của hai đuôi
+  phân phối so với phân phối chuẩn.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(K = 3\): Phân phối có độ nhọn trung bình (mesokurtic), tương tự
+    phân phối chuẩn.
+  \item
+    \(K > 3\): Phân phối nhọn hơn (leptokurtic). Đặc điểm quan trọng
+    nhất là nó có \textbf{``đuôi dày'' (fat tails)}, nghĩa là các sự
+    kiện cực đoan (lãi hoặc lỗ rất lớn) xảy ra thường xuyên hơn so với
+    dự báo của phân phối chuẩn. Đây là đặc tính phổ biến nhất của dữ
+    liệu tài chính.
+  \item
+    \(K < 3\): Phân phối phẳng hơn (platykurtic), đuôi mỏng hơn, các giá
+    trị cực đoan ít xảy ra hơn.
+    \[K = E\left[ \left( \frac{R - \mu}{\sigma} \right)^4 \right]\]
+    \emph{Lưu ý}: Nhiều phần mềm thống kê tính toán \textbf{excess
+    kurtosis} (độ nhọn thừa) = \(K - 3\). Khi đó, giá trị dương của
+    excess kurtosis cho thấy phân phối có đuôi dày.*
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Các phân phối xác suất phổ
+biến}\label{cuxe1c-phuxe2n-phux1ed1i-xuxe1c-suux1ea5t-phux1ed5-biux1ebfn}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Phân phối Chuẩn} (Normal Distribution): Là phân phối nền tảng
+  trong thống kê, phân phối này có tính đối xứng hoàn hảo (\(S=0\)) và
+  có độ nhọn bằng 3. Tuy nhiên, giả định tỷ suất sinh lợi tuân theo phân
+  phối chuẩn thường không thực tế vì nó đánh giá thấp xác suất xảy ra
+  các sự kiện cực đoan.
+\item
+  \textbf{Phân phối Student's t:} Đây là một phân phối đối xứng nhưng có
+  đuôi dày hơn phân phối chuẩn. Mức độ dày của đuôi được kiểm soát bởi
+  một tham số gọi là ``bậc tự do'' (degrees of freedom). Phân phối
+  Student's t thường mô tả dữ liệu tài chính tốt hơn phân phối chuẩn.
+\end{itemize}
+
+\begin{quote}
+\textbf{Góc nhìn của nhà phân tích định lượng (Quant):} ``Bốn moment
+thống kê này là `bảng ADN' của một chuỗi lợi suất. Trước khi xây dựng
+bất kỳ mô hình phức tạp nào, việc đầu tiên chúng ta phải làm là xem xét
+bảng ADN này. Độ lệch âm cho chúng ta biết phải cẩn trọng với rủi ro sụp
+đổ. Độ nhọn cao cảnh báo tôi rằng mô hình dựa trên phân phối chuẩn sẽ
+thất bại. Dữ liệu luôn kể một câu chuyện, và các moment này chính là
+những chương đầu tiên của câu chuyện đó.''
+\end{quote}
+
+\section{1.7. Dữ liệu chuỗi thời gian trong tài
+chính}\label{dux1eef-liux1ec7u-chuux1ed7i-thux1eddi-gian-trong-tuxe0i-chuxednh}
+
+Dữ liệu tài chính không đơn thuần chỉ là những con số mà khi chúng được
+sắp xếp lại theo thứ tự thời gian, chúng tạo thành một \textbf{chuỗi số
+liệu theo thời gian (time series)} và thường được gọi ngắn gọn là
+\emph{chuỗi thời gian}, bản thân nó hàm chứa những quy luật, những đặc
+tính rất đặc thù của hoạt động tài chính. Việc hiểu rõ những quu luật và
+các đặc tính này là tối quan trọng, bởi chúng sẽ quyết định loại mô hình
+nào là phù hợp và loại mô hình nào sẽ thất bại.
+
+\subsection{Các đặc tính phổ biến của chuỗi thời gian tài
+chính}\label{cuxe1c-ux111ux1eb7c-tuxednh-phux1ed5-biux1ebfn-cux1ee7a-chuux1ed7i-thux1eddi-gian-tuxe0i-chuxednh}
+
+Qua nhiều thập kỷ nghiên cứu, các nhà kinh tế lượng đã phát hiện ra một
+số đặc tính gần như luôn xuất hiện trong các chuỗi tỷ suất sinh lợi của
+các tài sản tài chính, bất kể là cổ phiếu, trái phiếu hay ngoại hối. Các
+đặc tính này được gọi là ``Stylized Facts''.
+
+\subsubsection{Hiệu ứng cụm biến động (volatility
+clustering)}\label{hiux1ec7u-ux1ee9ng-cux1ee5m-biux1ebfn-ux111ux1ed9ng-volatility-clustering}
+
+Đây là đặc tính phổ biến nhất của dữ liệu tài chính. Hiệu ứng này chỉ ra
+rằng sự biến động của thị trường có xu hướng tụ lại thành cụm, trong đó
+các giai đoạn có biến động lớn (High Volatility) có xu hướng được nhóm
+lại với nhau, và tương tự, các giai đoạn có biến động thấp (Low
+Volatility) cũng có xu hướng được nhóm lại với nhau. Nói cách khác:
+
+\begin{itemize}
+\tightlist
+\item
+  Tin xấu xảy ra liên tiếp: Sau một ngày thị trường có biến động mạnh
+  (giá thay đổi lớn), ngày hôm sau và các ngày tiếp theo cũng có khả
+  năng lớn là sẽ có biến động mạnh.
+\item
+  Tin tốt cũng xảy ra liên tiếp: Sau một giai đoạn thị trường ổn định,
+  biến động thấp, giai đoạn tiếp theo cũng có khả năng lớn là sẽ tiếp
+  tục ổn định, biến động thấp.
+\end{itemize}
+
+Hiện tượng này còn được gọi là tính ỳ (Persistence) của phương sai có
+điều kiện.
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H1.2.png}}
+
+\subsubsection{Phân phối duôi dày (Heavy-tail /
+Fat-tail)}\label{phuxe2n-phux1ed1i-duuxf4i-duxe0y-heavy-tail-fat-tail}
+
+Đây là đặc tính quan trọng và nguy hiểm nhất của dữ liệu tài chính. Để
+hiểu ``đuôi dày'' là gì, trước tiên ta cần hình dung về ``đuôi mỏng''
+của phân phối Chuẩn (Normal distribution).
+
+\textbf{Ảo tưởng của phân phối chuẩn (thế giới của Gauss):} Trong một
+thế giới tuân theo phân phối chuẩn, mọi biến động đều xoay quanh giá trị
+trung bình. Các sự kiện cực đoan (nằm ở hai đầu ``đuôi'' của đường cong
+phân phối) là cực kỳ hiếm gặp. - Theo lý thuyết thống kê chuẩn, xác suất
+để thị trường giảm quá 5 độ lệch chuẩn (sự kiện 5-Sigma) là khoảng 1 lần
+trong 13.000 năm. - Nghĩa là, nếu thị trường tài chính tuân theo phân
+phối chuẩn, một sự kiện như ``Ngày thứ Hai đen tối'' (1987) hay sự sụp
+đổ của Lehman Brothers (2008) lẽ ra không nên xảy ra trong suốt lịch sử
+loài người.
+
+\textbf{Thực tế của phân phối đuôi dày (thế giới tài chính):} Tuy nhiên,
+thực tế lại chứng minh điều ngược lại. Các sự kiện 5-Sigma, thậm chí
+10-Sigma, xảy ra với tần suất ``đáng báo động'': vài năm hoặc vài thập
+kỷ một lần, chứ không phải hàng nghìn năm. - \textbf{Định nghĩa:} Một
+phân phối được gọi là có ``đuôi dày'' khi phần đuôi của đường cong phân
+phối (đại diện cho các giá trị cực đoan) nằm cao hơn so với đuôi của
+phân phối chuẩn. - \textbf{Ý nghĩa hình ảnh:} Hãy tưởng tượng đường cong
+phân phối là một con khủng long. Phân phối chuẩn là con khủng long có
+cái đuôi nhỏ và ngắn. Phân phối tài chính là con khủng long có cái đuôi
+to, dài và nặng. ``Trọng lượng'' nằm ở cái đuôi này chính là xác suất
+xảy ra các thảm họa tài chính.
+
+\textbf{Hệ quả nghiêm trọng:} Việc bỏ qua tính chất đuôi dày (giả định
+dữ liệu là phân phối chuẩn) sẽ dẫn đến việc \textbf{đánh giá thấp rủi ro
+một cách nghiêm trọng}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Các mô hình quản trị rủi ro sẽ báo cáo rằng ``xác suất thua lỗ lớn là
+  gần như bằng 0''.
+\item
+  Các nhà quản trị sẽ chủ quan, sử dụng đòn bẩy cao.
+\item
+  Khi ``sự kiện đuôi'' (tail event) xảy ra, nó quét sạch thành quả của
+  nhiều năm lợi nhuận ổn định.
+\end{enumerate}
+
+\begin{quote}
+\textbf{Góc nhìn của Nhà phân tích định lượng:} ``Trong vật lý, nếu bạn
+thả một quả táo 1 triệu lần, nó sẽ rơi xuống đất cả 1 triệu lần theo quy
+luật của Newton. Nhưng trong tài chính, bạn có thể thắng 99 lần liên
+tiếp để rồi mất trắng ở lần thứ 100 vì một sự kiện đuôi dày (Black
+Swan). Đối với tôi, Kurtosis (độ nhọn) không chỉ là một con số thống kê.
+Nếu Kurtosis \textgreater{} 3, đó là tiếng còi báo động: `Cẩn thận! Đừng
+dùng phân phối chuẩn để tính VaR, nếu không bạn sẽ phá sản trước khi kịp
+nhận ra sai lầm'.''
+\end{quote}
+
+\textbf{Một sự so sánh trực quan cho phân phối đuổi dày và đuôi mỏng}
+\textgreater{} - \textbf{Chiều cao con người (Phân phối chuẩn):} Nếu bạn
+chọn ngẫu nhiên 1.000 người, hầu hết sẽ cao quanh mốc 1m6-1m8. Bạn sẽ
+không bao giờ gặp ai cao 3 mét hay 50cm. Các giá trị cực đoan là bất khả
+thi. \textgreater{} - \textbf{Tài sản con người (Phân phối đuôi dày):}
+Nếu bạn chọn ngẫu nhiên 1.000 người, hầu hết sẽ có tài sản trung bình.
+Nhưng bạn hoàn toàn có thể gặp 1 người (như Elon Musk) có tài sản lớn
+hơn tổng tài sản của 999 người còn lại cộng lại. Đây chính là đặc tính
+của thị trường tài chính: các biến động cực lớn chi phối cuộc chơi.
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H1.3.png}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Vùng Đỉnh (Peak - Đường màu đỏ nằm TRÊN đường màu xanh):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Phân phối thực tế (Đuôi dày) nhọn hơn và cao hơn.
+  \item
+    \emph{Ý nghĩa:} Trong phần lớn thời gian giao dịch, thị trường tài
+    chính thường có những biến động rất nhỏ (gần 0), ít biến động hơn so
+    với dự báo của phân phối chuẩn. Thị trường thường ``ngủ yên'' hoặc
+    dao động ngang (sideway).
+  \end{itemize}
+\item
+  \textbf{Vùng Vai (Shoulders - Đường màu đỏ nằm DƯỚI đường màu xanh):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Ở khoảng +/- 1 đến 2 độ lệch chuẩn, đường màu đỏ thấp hơn.
+  \item
+    \emph{Ý nghĩa:} Các biến động mức độ trung bình ít xảy ra hơn so với
+    lý thuyết chuẩn.
+  \end{itemize}
+\item
+  \textbf{Vùng Đuôi (Tails - Đường màu đỏ lại nằm TRÊN đường màu xanh):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Ở ngoài vùng +/- 3 độ lệch chuẩn, đường màu đỏ vươn ra xa và nằm cao
+    hơn hẳn.
+  \item
+    \emph{Ý nghĩa:} Để bù lại cho vùng vai thấp, xác suất dồn về hai
+    đuôi. Những sự kiện cực đoan (thảm họa hoặc lãi đột biến) xảy ra
+    thường xuyên hơn rất nhiều.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Tóm lại:} Dữ liệu tài chính có đặc tính \textbf{``Ổn định giả
+tạo, sụp đổ bất ngờ''}. Phần lớn thời gian nó biến động ít hơn chuẩn
+(Đỉnh nhọn), nhưng khi có biến cố, nó biến động dữ dội hơn chuẩn rất
+nhiều (Đuôi dày).
+
+\subsubsection{Hiệu ứng Đòn bẩy (Leverage
+Effect)}\label{hiux1ec7u-ux1ee9ng-ux111uxf2n-bux1ea9y-leverage-effect}
+
+Trong khi ``Hiệu ứng cụm biến động'' cho chúng ta biết biến động thay
+đổi theo thời gian, thì ``Hiệu ứng đòn bẩy'' tiết lộ một bí mật sâu hơn:
+\textbf{Sự biến động là khác nhau đối với tin tốt và tin xấu.}
+
+Đây là một dạng của \textbf{tính bất đối xứng (asymmetry)} trong thị
+trường tài chính:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tin xấu (Giá giảm):} Thường gây ra sự gia tăng mạnh mẽ và tức
+  thời của biến động.
+\item
+  \textbf{Tin tốt (Giá tăng):} Cũng có thể làm tăng biến động, nhưng mức
+  độ thường thấp hơn nhiều, hoặc thậm chí làm giảm biến động.
+\end{itemize}
+
+Nói cách khác, thị trường thường ``hoảng loạn'' khi giá giảm nhiều hơn
+là ``hưng phấn'' khi giá tăng. Mối tương quan giữa tỷ suất sinh lợi của
+tài sản và sự thay đổi biến động của nó thường là \textbf{âm}.
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H1.4.png}}
+
+Khi nhìn vào biểu đồ này (đường màu đỏ), người học sẽ thấy:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Bên trái số 0 (Tin Xấu):} Đường cong dốc lên rất nhanh. Nghĩa
+  là khi hôm qua giá giảm càng sâu, biến động hôm nay càng tăng vọt.
+\item
+  \textbf{Bên phải số 0 (Tin Tốt):} Đường cong thoải hơn (thậm chí có
+  thể đi ngang). Nghĩa là khi hôm qua giá tăng, biến động hôm nay có
+  tăng nhưng ít hơn, hoặc không thay đổi nhiều.
+\item
+  \textbf{Kết luận:} Đây chính là hình ảnh trực quan của câu nói ``Thị
+  trường đi lên bằng thang bộ, đi xuống bằng thang máy''.
+\end{enumerate}
+
+\textbf{Tại sao hiện tượng này lại xảy ra?}
+
+Có hai lời giải thích chính cho hiện tượng này, một về mặt tài chính
+doanh nghiệp và một về mặt tâm lý hành vi:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Giả thuyết đòn bẩy tài chính (Fischer Black, 1976):} Đây là
+  lời giải thích kinh điển mang lại tên gọi cho hiệu ứng này. Hãy hình
+  dung cấu trúc vốn của một công ty gồm vốn chủ sở hữu (\(E\)) và nợ
+  (\(D\)).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Khi giá cổ phiếu \textbf{giảm} (tin xấu), giá trị của vốn chủ sở hữu
+    (\(E\)) giảm xuống, trong khi nghĩa vụ nợ (\(D\)) vẫn giữ nguyên.
+  \item
+    Hệ quả là tỷ lệ \textbf{Nợ trên Vốn chủ sở hữu (\(D/E\))} --- tức
+    đòn bẩy tài chính --- sẽ \textbf{tăng lên}.
+  \item
+    Một công ty có đòn bẩy cao hơn được coi là rủi ro hơn (dễ vỡ nợ
+    hơn). Do đó, các nhà đầu tư sẽ cảm thấy bất an hơn, dẫn đến việc giá
+    cổ phiếu dao động mạnh hơn (biến động tăng).
+  \item
+    Ngược lại, khi giá cổ phiếu tăng, đòn bẩy tài chính giảm, công ty
+    trở nên an toàn hơn, và biến động có xu hướng giảm hoặc tăng không
+    đáng kể.
+  \end{itemize}
+\item
+  \textbf{Giả thuyết Phản hồi Biến động (Volatility Feedback):}
+\end{enumerate}
+
+Lời giải thích này tập trung vào hành vi nhà đầu tư. - Khi biến động thị
+trường tăng lên (do bất kỳ lý do gì), các nhà đầu tư sẽ cảm thấy rủi ro
+cao hơn. - Để chấp nhận nắm giữ tài sản rủi ro này, họ yêu cầu một mức
+\textbf{phần bù rủi ro (risk premium)} cao hơn. - Để phần bù rủi ro tăng
+lên trong khi dòng tiền kỳ vọng không đổi, giá tài sản buộc phải
+\textbf{giảm xuống}. - Như vậy, sự gia tăng của biến động đã ``phản
+hồi'' ngược lại làm giá giảm thêm, tạo ra một vòng xoáy đi xuống.
+
+\begin{quote}
+\textbf{Góc nhìn của Nhà giao dịch (Trader):} ``Thị trường chứng khoán
+đi lên bằng thang bộ nhưng đi xuống bằng thang máy. Khi thị trường tăng
+(thang bộ), mọi thứ diễn ra từ từ, biến động thấp, nhà đầu tư bình tĩnh.
+Nhưng khi thị trường sập (thang máy), nỗi sợ hãi bao trùm, mọi người bán
+tháo cùng lúc, khiến giá rơi tự do và biến động bùng nổ ngay lập tức. Mô
+hình của anh phải bắt được cái `thang máy' này, nếu coi tin tốt và tin
+xấu như nhau là chết chắc.''
+\end{quote}
+
+\begin{quote}
+\textbf{Ý nghĩa đối với Mô hình hóa:} Hiệu ứng đòn bẩy cho thấy các mô
+hình GARCH thông thường (Symmetric GARCH) có một điểm yếu lớn: chúng coi
+một cú sốc +5\% và -5\% có tác động như nhau đến biến động ngày mai.
+Điều này sai thực tế. Để khắc phục, chúng ta cần các mô hình
+\textbf{GARCH phi đối xứng (Asymmetric GARCH)} như EGARCH hay GJR-GARCH,
+cho phép ``tin xấu'' có trọng số lớn hơn ``tin tốt'' trong việc dự báo
+rủi ro.
+\end{quote}
+
+\subsection{Tính dừng
+(Stationarity)}\label{tuxednh-dux1eebng-stationarity}
+
+Một chuỗi thời gian được gọi là \textbf{dừng (stationary)} nếu các đặc
+tính thống kê của nó (như trung bình, phương sai, và tự tương quan)
+không thay đổi theo thời gian. - \textbf{Chuỗi không dừng
+(Non-stationary):} Chuỗi giá cổ phiếu là một ví dụ điển hình. Giá có xu
+hướng tăng theo thời gian (trung bình thay đổi) và mức độ biến động của
+nó cũng có thể thay đổi. - \textbf{Chuỗi dừng (Stationary):} Chuỗi tỷ
+suất sinh lợi cổ phiếu thường được coi là dừng. Tỷ suất sinh lợi có xu
+hướng dao động quanh một mức trung bình cố định (thường gần bằng 0) và
+có phương sai tương đối ổn định trong một khoảng thời gian nhất định.
+
+Hầu hết các mô hình chuỗi thời gian cổ điển (như ARMA) đều yêu cầu dữ
+liệu đầu vào phải là chuỗi dừng. Do đó, việc kiểm tra tính dừng là một
+bước bắt buộc trong quy trình phân tích. Công cụ phổ biến nhất để làm
+việc này là \textbf{kiểm định nghiệm đơn vị Augmented Dickey-Fuller (ADF
+Test)}. - \textbf{Giả thuyết null (\(H_0\)):} Chuỗi có nghiệm đơn vị
+(unit root), tức là không dừng. - \textbf{Giả thuyết đối (\(H_a\)):}
+Chuỗi không có nghiệm đơn vị, tức là dừng. Chúng ta sẽ muốn bác bỏ giả
+thuyết \(H_0\), tức là tìm một giá trị p-value nhỏ (thường \textless{}
+0.05).
+
+\subsection{Hàm tự tương quan và tự tương quan riêng
+phần}\label{huxe0m-tux1ef1-tux1b0ux1a1ng-quan-vuxe0-tux1ef1-tux1b0ux1a1ng-quan-riuxeang-phux1ea7n}
+
+Đây là hai công cụ đồ thị giúp chúng ta ``nhìn'' vào cấu trúc bên trong
+của một chuỗi thời gian. - \textbf{Hàm tự tương quan (Autocorrelation
+Function - ACF):} Đo lường mức độ tương quan của chuỗi thời gian với
+chính nó ở các độ trễ (lags) khác nhau. Ví dụ, ACF ở độ trễ 1 đo lường
+tương quan giữa giá trị hôm nay (\(y_t\)) và giá trị hôm qua
+(\(y_{t-1}\)). - \textbf{Hàm tự tương quan riêng phần (Partial
+Autocorrelation Function - PACF):} Cũng đo lường tương quan giữa \(y_t\)
+và \(y_{t-k}\), nhưng nó loại bỏ ảnh hưởng của các giá trị trung gian
+(\(y_{t-1}, y_{t-2}, ..., y_{t-k+1}\)).
+
+Các biểu đồ ACF và PACF giúp chúng ta nhận diện cấu trúc phụ thuộc trong
+dữ liệu, là cơ sở để lựa chọn các mô hình dự báo như ARMA/ARIMA.
+
+\begin{quote}
+\textbf{Góc nhìn của Nhà phân tích định lượng (Quant):} ``Khi tôi nhận
+được một bộ dữ liệu chuỗi thời gian mới, tôi không vội vàng xây dựng mô
+hình ngay. Tôi hành động như một bác sĩ. Đầu tiên, tôi phải `khám tổng
+quát' cho bệnh nhân. Biểu đồ chuỗi thời gian cho tôi thấy `cụm biến
+động'. Kiểm định ADF cho tôi biết `bệnh nhân' có `khỏe mạnh' (dừng) hay
+không. Biểu đồ ACF/PACF giống như ảnh chụp X-quang, tiết lộ cấu trúc
+xương bên trong. Chỉ sau khi hoàn thành tất cả các bước chẩn đoán này,
+tôi mới có thể tự tin kê đơn -- tức là lựa chọn mô hình phù hợp.''
+\end{quote}
+
+\section{1.8. Vai trò của công cụ phái sinh trong quản trị rủi
+ro}\label{vai-truxf2-cux1ee7a-cuxf4ng-cux1ee5-phuxe1i-sinh-trong-quux1ea3n-trux1ecb-rux1ee7i-ro}
+
+Công cụ phái sinh (derivatives) là các hợp đồng tài chính mà giá trị của
+chúng phụ thuộc vào (hoặc bắt nguồn từ) giá trị của một tài sản cơ sở
+(underlying asset) như cổ phiếu, trái phiếu, hàng hóa, tỷ giá, hay lãi
+suất.
+
+Trong quản trị rủi ro, phái sinh không phải là công cụ để ``đánh bạc''
+(đầu cơ), mà là công cụ để \textbf{phòng vệ} (hedging). Cơ chế cơ bản
+của nó là chuyển giao rủi ro từ người không muốn nắm giữ nó sang người
+sẵn sàng chấp nhận nó (hoặc sang một người khác cần rủi ro ngược lại).
+
+\subsection{Các công cụ phái sinh chủ
+chốt}\label{cuxe1c-cuxf4ng-cux1ee5-phuxe1i-sinh-chux1ee7-chux1ed1t}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Hợp đồng Kỳ hạn (Forwards) và Tương lai (Futures):} Cho phép
+  khóa chặt một mức giá mua hoặc bán tài sản tại một thời điểm trong
+  tương lai.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Ứng dụng:} Một doanh nghiệp xuất khẩu sợ tỷ giá USD giảm sẽ
+    bán hợp đồng tương lai USD để khóa doanh thu tiền đồng.
+  \end{itemize}
+\item
+  \textbf{Hợp đồng Quyền chọn (Options):} Trao cho người mua quyền
+  (nhưng không bắt buộc) mua hoặc bán tài sản ở một mức giá cố định.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Ứng dụng:} Giống như mua bảo hiểm. Bạn trả phí (premium) để
+    được bảo vệ nếu giá đi ngược lại dự đoán, nhưng vẫn giữ được cơ hội
+    lợi nhuận nếu giá đi đúng hướng.
+  \end{itemize}
+\item
+  \textbf{Hợp đồng Hoán đổi (Swaps):} Thỏa thuận trao đổi các dòng tiền
+  trong tương lai. Phổ biến nhất là Hoán đổi Lãi suất (Interest Rate
+  Swap).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Ứng dụng:} Một doanh nghiệp vay lãi suất thả nổi (biến động)
+    lo sợ lãi suất tăng có thể hoán đổi sang lãi suất cố định để ổn định
+    chi phí vốn.
+  \end{itemize}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Góc nhìn của Nhà quản trị:} Câu hỏi chiến lược: \emph{``Chúng ta
+là công ty sản xuất cà phê hay là công ty đầu cơ giá cà phê?''}. Nếu câu
+trả lời là ``sản xuất'', thì việc giá cà phê nguyên liệu biến động là
+một rủi ro cần loại bỏ. Nhà quản trị sẽ dùng phái sinh để cố định chi
+phí đầu vào. Mục tiêu không phải là kiếm lời từ phái sinh, mà là để
+``mua sự an tâm'', giúp lợi nhuận kinh doanh cốt lõi trở nên ổn định và
+dự báo được.
+\end{quote}
+
+\begin{quote}
+\textbf{Bài học từ lịch sử:} Warren Buffett từng gọi phái sinh là ``Vũ
+khí hủy diệt hàng loạt về tài chính'' (Financial Weapons of Mass
+Destruction). Tại sao? Vì chúng là con dao hai lưỡi sắc bén nhất. Năm
+2008, tập đoàn bảo hiểm khổng lồ \textbf{AIG} đã sụp đổ vì bán các hợp
+đồng Hoán đổi rủi ro tín dụng (Credit Default Swaps - CDS) để bảo hiểm
+cho hàng tỷ đô la trái phiếu thế chấp. AIG đã thu phí bảo hiểm khổng lồ
+nhưng không hề dự phòng cho kịch bản tất cả các trái phiếu cùng vỡ nợ
+một lúc. Khi khủng hoảng xảy ra, công cụ vốn dĩ dùng để ``quản trị rủi
+ro'' đã trở thành nguyên nhân gây ra rủi ro hệ thống.
+\end{quote}
+
+\emph{Ví dụ:} Chiến lược phòng vệ bằng quyền chọn (protective put)
+
+Cách tốt nhất để hiểu vai trò ``bảo hiểm'' của phái sinh là nhìn vào
+biểu đồ lợi nhuận (Payoff Diagram).
+
+Giả sử bạn đang nắm giữ một cổ phiếu giá
+100\(. Bạn sợ giá giảm, nên bạn mua một **Quyền chọn Bán (Put Option)** với giá thực hiện (Strike Price) là 95\).
+
+\begin{itemize}
+\tightlist
+\item
+  Nếu giá cổ phiếu giảm xuống 50\$, quyền chọn bán sẽ bù đắp phần lỗ.
+\item
+  Nếu giá cổ phiếu tăng lên 150\$, bạn vẫn hưởng lãi (trừ đi phí mua
+  quyền chọn).
+\end{itemize}
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H1.5.png}}
+
+Biểu đồ trên cho thấy rằng việc mua quyền chọn bán đã tạo ra một ``sàn
+bảo vệ'' cho khoản đầu tư cổ phiếu của bạn. Dù giá cổ phiếu có giảm mạnh
+đến đâu, bạn cũng không bị lỗ quá mức (giới hạn bởi giá thực hiện của
+quyền chọn). Đây chính là bản chất của việc sử dụng phái sinh trong quản
+trị rủi ro: \textbf{bảo vệ khỏi những cú sốc tiêu cực trong khi vẫn giữ
+được cơ hội tăng trưởng.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đường nét đứt màu xám (Không phòng vệ):} Nếu giá giảm sâu (về
+  phía trái), bạn lỗ nặng. Rủi ro là tuyến tính.
+\item
+  \textbf{Đường liền màu xanh đậm (Đã phòng vệ):} Khi giá giảm xuống
+  dưới mức 95\$, đường lợi nhuận đi ngang. Khoản lỗ của bạn bị chặn lại
+  (giới hạn). Bạn không thể lỗ quá mức này bất kể thị trường sập mạnh
+  đến đâu. Đây chính là vai trò của phái sinh trong quản trị rủi ro:
+  \textbf{biến đổi hình dạng của rủi ro} từ tuyến tính sang phi tuyến
+  tính để bảo vệ vốn.
+\end{itemize}
+
+\section{1.9. Tóm tắt nội dung
+chương}\label{tuxf3m-tux1eaft-nux1ed9i-dung-chux1b0ux1a1ng}
+
+Chương 1 đã đặt nền móng toàn diện cho hành trình chinh phục lĩnh vực
+định lượng rủi ro tài chính. Dưới đây là những điểm cốt yếu mà bạn cần
+ghi nhớ:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Bản chất của Rủi ro:} Rủi ro là sự không chắc chắn của kết quả
+  tương lai, được định lượng bằng độ lệch chuẩn (\(\sigma\)) của lợi
+  nhuận xung quanh giá trị kỳ vọng. Rủi ro gồm hai phần: Hệ thống
+  (Systematic - không thể đa dạng hóa) và Phi hệ thống (Unsystematic -
+  có thể loại bỏ).
+\item
+  \textbf{Các loại Rủi ro Chính:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Thị trường:} Biến động bất lợi của giá, lãi suất, tỷ giá.
+  \item
+    \emph{Tín dụng:} Đối tác mất khả năng thanh toán.
+  \item
+    \emph{Thanh khoản:} Không thể chuyển đổi tài sản thành tiền hoặc
+    thiếu hụt dòng tiền.
+  \item
+    \emph{Hoạt động:} Lỗi từ con người, hệ thống, quy trình.
+  \end{itemize}
+\item
+  \textbf{Quy trình và Khung pháp lý:} Quản trị rủi ro là quy trình 5
+  bước lặp lại. Khung Basel (với 3 trụ cột) là chuẩn mực quốc tế bắt
+  buộc các ngân hàng phải tuân thủ để đảm bảo an toàn vốn.
+\item
+  \textbf{Thống kê Mô tả:} Các moment thống kê (Mean, Variance,
+  Skewness, Kurtosis) là ``bảng ADN'' của dữ liệu, giúp nhận diện các
+  đặc tính cơ bản trước khi mô hình hóa.
+\item
+  \textbf{Phân phối Đuôi dày (Heavy-tail):} Đây là đặc tính quan trọng
+  và nguy hiểm nhất. Dữ liệu tài chính thực tế có ``đuôi'' dày hơn nhiều
+  so với Phân phối Chuẩn. Điều này có nghĩa là các mô hình dựa trên phân
+  phối chuẩn sẽ \textbf{đánh giá thấp nghiêm trọng} xác suất xảy ra các
+  thảm họa tài chính (các sự kiện cực đoan nằm ở vùng đuôi).
+\item
+  \textbf{Đặc tính Chuỗi thời gian (Stylized Facts):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Hiệu ứng Cụm biến động (Volatility Clustering):} Biến động
+    không cố định mà thay đổi theo thời gian và tụ lại thành nhóm.
+  \item
+    \emph{Hiệu ứng Đòn bẩy (Leverage Effect):} Thị trường phản ứng mạnh
+    hơn với tin xấu (giá giảm) so với tin tốt (giá tăng).
+  \end{itemize}
+\item
+  \textbf{Giới hạn của Mô hình:} Mô hình định lượng chỉ là bản đồ, không
+  phải là lãnh thổ. Cần kết hợp với phân tích định tính để nhận diện các
+  yếu tố không quan sát được (tâm lý, chính trị) và tránh Rủi ro Mô
+  hình.
+\end{enumerate}
+
+\section{1.10. Case Studies}\label{case-studies}
+
+Phần này cung cấp 7 tình huống nghiên cứu (4 định tính và 3 định lượng)
+giúp người học kết nối lý thuyết với thực tiễn.
+
+\subsection{Nhóm A: Các bài học lịch sử và Phân tích định
+tính}\label{nhuxf3m-a-cuxe1c-buxe0i-hux1ecdc-lux1ecbch-sux1eed-vuxe0-phuxe2n-tuxedch-ux111ux1ecbnh-tuxednh}
+
+\textbf{Case Study 1: Khủng hoảng Tài chính Toàn cầu 2008 -- Sự thất bại
+của Rủi ro Mô hình} * \textbf{Bối cảnh:} Các ngân hàng đầu tư sử dụng mô
+hình Gaussian Copula để định giá các nghĩa vụ nợ được thế chấp (CDO). Mô
+hình giả định rằng giá nhà đất tại các bang khác nhau của Mỹ không có
+tương quan cao (tức là giá nhà ở Florida giảm không liên quan gì đến
+California). * \textbf{Sự kiện:} Khi bong bóng vỡ, giá nhà giảm đồng
+loạt trên toàn nước Mỹ (tương quan tiến về 1). Các mô hình định lượng
+đánh giá rủi ro là ``an toàn'' (Triple-A) bỗng chốc trở nên vô giá trị.
+* \textbf{Câu hỏi thảo luận:} Tại sao việc giả định sai về tương quan
+(Correlation) lại nguy hiểm hơn giả định sai về phương sai? Vai trò của
+``Rủi ro Mô hình'' ở đây là gì?
+
+\textbf{Case Study 2: Ngân hàng Barings (1995) -- Rủi ro Hoạt động điển
+hình} * \textbf{Bối cảnh:} Nick Leeson, một nhà giao dịch phái sinh tại
+Singapore, đã thực hiện các giao dịch đầu cơ trái phép vào chỉ số Nikkei
+225. * \textbf{Sự kiện:} Leeson kiêm nhiệm cả hai vai trò: người giao
+dịch (Front office) và người kiểm soát giao dịch (Back office), cho phép
+anh ta giấu các khoản lỗ vào một tài khoản bí mật (tài khoản 88888). Khi
+thị trường sập sau động đất Kobe, khoản lỗ vượt quá vốn chủ sở hữu của
+ngân hàng. * \textbf{Câu hỏi thảo luận:} Lỗ hổng nào trong quy trình
+``Kiểm soát và Giám sát'' (Bước 3 \& 4) đã cho phép sự việc này xảy ra?
+
+\textbf{Case Study 3: Long-Term Capital Management (1998) -- Thiên nga
+đen và Đòn bẩy} * \textbf{Bối cảnh:} Quỹ đầu cơ LTCM sở hữu đội ngũ gồm
+2 giải Nobel Kinh tế. Họ dùng các mô hình toán học phức tạp để kinh
+doanh chênh lệch giá (arbitrage) với đòn bẩy cực cao (25:1). *
+\textbf{Sự kiện:} Khủng hoảng nợ Nga xảy ra -- một sự kiện ``Thiên nga
+đen'' mà mô hình của họ cho rằng xác suất gần như bằng 0. Thanh khoản
+thị trường bốc hơi, LTCM sụp đổ và suýt kéo theo cả hệ thống tài chính
+Mỹ. * \textbf{Câu hỏi thảo luận:} Phân tích mối quan hệ giữa ``Đòn bẩy
+cao'' và ``Rủi ro thanh khoản''. Tại sao mô hình đúng trong 99\% trường
+hợp vẫn có thể giết chết bạn?
+
+\textbf{Case Study 4: Phân tích Khẩu vị Rủi ro của một Ngân hàng Việt
+Nam} * \textbf{Yêu cầu:} Tải Báo cáo thường niên mới nhất của một ngân
+hàng (ví dụ: Techcombank, VPBank, hoặc Vietcombank). Tìm đọc phần ``Quản
+trị Rủi ro''. * \textbf{Câu hỏi thảo luận:} 1. Ngân hàng xác định đâu là
+rủi ro trọng yếu nhất của họ? 2. Tìm các tuyên bố thể hiện ``Khẩu vị rủi
+ro'' (ví dụ: tỷ lệ CAR mục tiêu, tỷ lệ Nợ xấu trần). 3. Họ đang áp dụng
+Basel II hay Basel III?
+
+\subsection{Nhóm B: Thực hành Phân tích Định lượng với
+R}\label{nhuxf3m-b-thux1ef1c-huxe0nh-phuxe2n-tuxedch-ux111ux1ecbnh-lux1b0ux1ee3ng-vux1edbi-r}
+
+\textbf{Case Study 5: ``Bắt mạch'' VN-Index -- Phân tích Thống kê Mô tả}
+* \textbf{Dữ liệu:} Tải dữ liệu VN-Index 10 năm gần nhất. *
+\textbf{Nhiệm vụ:} 1. Tính toán 4 moment thống kê: Mean, SD, Skewness,
+Kurtosis. 2. Vẽ biểu đồ Histogram lợi suất chồng lên đường phân phối
+chuẩn. 3. \textbf{Câu hỏi:} Dựa vào độ lệch (Skewness) và độ nhọn
+(Kurtosis), hãy nhận xét về rủi ro đầu tư vào thị trường Việt Nam so với
+lý thuyết phân phối chuẩn.
+
+\textbf{Case Study 6: Kiểm tra ``Sức khỏe'' Chuỗi thời gian -- Tính dừng
+và Tự tương quan} * \textbf{Dữ liệu:} Sử dụng chuỗi giá và chuỗi lợi
+suất của cổ phiếu FPT. * \textbf{Nhiệm vụ:} 1. Thực hiện kiểm định ADF
+cho chuỗi Giá và chuỗi Lợi suất. Giải thích ý nghĩa của p-value trong
+từng trường hợp. 2. Vẽ biểu đồ ACF và PACF cho chuỗi lợi suất. 3.
+\textbf{Câu hỏi:} Tại sao chúng ta không thể chạy mô hình dự báo trực
+tiếp trên chuỗi giá (Price) mà phải dùng chuỗi lợi suất (Returns)?
+
+\textbf{Case Study 7: Săn tìm ``Cụm biến động'' và ``Hiệu ứng Đòn bẩy''
+trên thị trường Crypto} * \textbf{Dữ liệu:} Tải dữ liệu Bitcoin
+(BTC-USD) từ 2018 đến nay. * \textbf{Nhiệm vụ:} 1. Vẽ biểu đồ lợi suất
+theo thời gian để xác định các cụm biến động (Volatility Clustering).
+Gắn nhãn các sự kiện lớn (ví dụ: Covid-19, FTX sụp đổ). 2. Vẽ biểu đồ
+``Đường tác động tin tức'' (News Impact Curve) đơn giản (Scatter plot
+giữa \(R_{t-1}\) và \(|R_t|\)) và thêm đường xu hướng. 3. \textbf{Câu
+hỏi:} Thị trường Crypto có thể hiện hiệu ứng đòn bẩy (bất đối xứng)
+giống thị trường chứng khoán/ngoại hối không? Hay biến động tăng mạnh ở
+cả chiều tăng và giảm?
+
+\section{1.11. Bài tập Chương 1}\label{buxe0i-tux1eadp-chux1b0ux1a1ng-1}
+
+Phần bài tập được thiết kế chia làm hai phần: Lý thuyết (kiểm tra kiến
+thức nền tảng) và Thực hành (kỹ năng xử lý dữ liệu với R).
+
+\subsection{Phần A: Câu hỏi Lý thuyết (15
+câu)}\label{phux1ea7n-a-cuxe2u-hux1ecfi-luxfd-thuyux1ebft-15-cuxe2u}
+
+\textbf{I. Trắc nghiệm \& Định nghĩa (Chọn đáp án đúng hoặc điền từ)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Định nghĩa Rủi ro:} Trong tài chính, rủi ro được định nghĩa
+  tốt nhất là:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Khả năng mất tiền.
+  \item
+    Sự biến động của lợi nhuận xung quanh giá trị kỳ vọng.
+  \item
+    Xác suất xảy ra khủng hoảng kinh tế.
+  \item
+    Đầu tư vào các tài sản rủi ro cao.
+  \end{enumerate}
+\item
+  \textbf{Phân loại Rủi ro:} Loại rủi ro nào sau đây có thể được loại bỏ
+  hoặc giảm thiểu thông qua việc đa dạng hóa danh mục đầu tư?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Rủi ro Hệ thống (Systematic Risk).
+  \item
+    Rủi ro Phi hệ thống (Unsystematic Risk).
+  \item
+    Rủi ro Lãi suất.
+  \item
+    Rủi ro Thị trường.
+  \end{enumerate}
+\item
+  \textbf{Khẩu vị Rủi ro:} Sự khác biệt chính giữa ``Khẩu vị rủi ro''
+  (Risk Appetite) và ``Mức độ chấp nhận rủi ro'' (Risk Tolerance) là gì?
+\item
+  \textbf{Basel II:} Ba trụ cột (Three Pillars) của Hiệp ước Basel II
+  bao gồm những gì?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Rủi ro Tín dụng, Rủi ro Thị trường, Rủi ro Hoạt động.
+  \item
+    Yêu cầu vốn tối thiểu, Quy trình rà soát giám sát, Nguyên tắc thị
+    trường.
+  \item
+    VaR, ES, Stress Testing.
+  \item
+    Ngân hàng Trung ương, Ngân hàng Thương mại, Tổ chức Bảo hiểm.
+  \end{enumerate}
+\item
+  \textbf{Moment Thống kê:} Một phân phối có \textbf{Kurtosis (Độ nhọn)
+  \textgreater{} 3} được gọi là gì và nó hàm ý điều gì về rủi ro?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Platykurtic (Đuôi mỏng) - Rủi ro thấp.
+  \item
+    Mesokurtic (Chuẩn) - Rủi ro trung bình.
+  \item
+    Leptokurtic (Đuôi dày) - Xác suất xảy ra các sự kiện cực đoan cao
+    hơn phân phối chuẩn.
+  \end{enumerate}
+\item
+  \textbf{Skewness:} Nếu chuỗi lợi suất của một tài sản có
+  \textbf{Skewness (Độ lệch) âm}, điều này có nghĩa là:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Tài sản có xu hướng tăng giá nhiều hơn giảm giá.
+  \item
+    Tài sản có xác suất sụt giảm mạnh (crash) cao hơn xác suất tăng
+    trưởng đột biến.
+  \item
+    Phân phối là đối xứng.
+  \end{enumerate}
+\item
+  \textbf{Chuỗi thời gian:} Hiện tượng \textbf{``Volatility
+  Clustering''} (Cụm biến động) có nghĩa là gì?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Biến động là hằng số theo thời gian.
+  \item
+    Các giai đoạn biến động cao thường đi kèm với các giai đoạn biến
+    động cao khác.
+  \item
+    Biến động tăng khi giá tăng và giảm khi giá giảm.
+  \end{enumerate}
+\item
+  \textbf{Hiệu ứng Đòn bẩy:} Tại sao biến động thị trường thường tăng
+  mạnh hơn khi có tin tức xấu (giá giảm) so với khi có tin tức tốt (giá
+  tăng)?
+\item
+  \textbf{Tính dừng (Stationarity):} Tại sao trong phân tích tài chính,
+  chúng ta thường làm việc với chuỗi lợi suất (Returns) thay vì chuỗi
+  giá (Prices)?
+\item
+  \textbf{Phái sinh:} Mục đích chính của việc sử dụng công cụ phái sinh
+  trong quản trị rủi ro doanh nghiệp (Hedging) là gì?
+\end{enumerate}
+
+\textbf{II. Tự luận ngắn}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\tightlist
+\item
+  Giải thích tại sao việc giả định lợi suất tài chính tuân theo Phân
+  phối Chuẩn (Normal Distribution) có thể dẫn đến việc đánh giá thấp rủi
+  ro trong các cuộc khủng hoảng.
+\item
+  Phân tích mối quan hệ giữa Rủi ro Thanh khoản và Rủi ro Tín dụng. (Gợi
+  ý: Một khách hàng vỡ nợ ảnh hưởng thế nào đến dòng tiền của ngân
+  hàng?)
+\item
+  Rủi ro Mô hình (Model Risk) là gì? Hãy cho một ví dụ minh họa về hậu
+  quả của rủi ro mô hình.
+\item
+  Trong quy trình quản trị rủi ro 5 bước, bước nào quan trọng nhất? Tại
+  sao?
+\item
+  Hãy giải thích câu nói: ``Đa dạng hóa là bữa trưa miễn phí duy nhất
+  trong tài chính'' dưới góc độ của Rủi ro Hệ thống và Phi hệ thống.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phần B: Bài tập Thực hành với R (15
+bài)}\label{phux1ea7n-b-buxe0i-tux1eadp-thux1ef1c-huxe0nh-vux1edbi-r-15-buxe0i}
+
+\textbf{Yêu cầu chung:} Tạo một R Script hoặc Quarto file, sử dụng thư
+viện \texttt{quantmod}, \texttt{PerformanceAnalytics}, \texttt{ggplot2}
+để giải quyết các bài toán sau.
+
+\textbf{Dữ liệu:} Tải dữ liệu của 3 mã: \texttt{SPY} (S\&P 500 ETF),
+\texttt{GLD} (Gold ETF), và \texttt{BTC-USD} (Bitcoin) từ Yahoo Finance,
+giai đoạn từ \textbf{01/01/2018 đến nay}.
+
+\textbf{Nhóm 1: Xử lý dữ liệu và Thống kê mô tả}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tải dữ liệu giá đóng cửa điều chỉnh (Adjusted Close) của 3 mã trên.
+\item
+  Tính toán lợi suất logarit hàng ngày (Log Returns) cho cả 3 mã.
+\item
+  Tính toán bảng thống kê mô tả (Mean, SD, Skewness, Excess Kurtosis,
+  Min, Max) cho từng mã.
+\item
+  So sánh Độ lệch chuẩn (SD) của Bitcoin so với Vàng và S\&P 500. Tài
+  sản nào rủi ro nhất?
+\item
+  So sánh Kurtosis của 3 tài sản. Tài sản nào có ``đuôi'' dày nhất?
+\end{enumerate}
+
+\textbf{Nhóm 2: Trực quan hóa Phân phối}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Vẽ biểu đồ Histogram lợi suất của \texttt{SPY} kèm theo đường cong
+  phân phối chuẩn lý thuyết (có cùng mean và sd).
+\item
+  Vẽ biểu đồ mật độ xác suất (Density Plot) so sánh phân phối lợi suất
+  của 3 tài sản trên cùng một hình.
+\item
+  Sử dụng biểu đồ \textbf{Q-Q Plot} để kiểm tra tính chuẩn của lợi suất
+  \texttt{BTC-USD}. Nhận xét về sự sai lệch ở phần đuôi.
+\item
+  Vẽ biểu đồ Boxplot (Biểu đồ hộp) để so sánh sự phân tán lợi suất của 3
+  tài sản.
+\end{enumerate}
+
+\textbf{Nhóm 3: Phân tích Chuỗi thời gian}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{9}
+\tightlist
+\item
+  Thực hiện kiểm định \textbf{Jarque-Bera} cho 3 chuỗi lợi suất. Kết
+  luận xem chúng có tuân theo phân phối chuẩn không (với mức ý nghĩa
+  5\%)?
+\item
+  Thực hiện kiểm định \textbf{ADF (Augmented Dickey-Fuller)} cho chuỗi
+  GIÁ và chuỗi LỢI SUẤT của \texttt{GLD}. Giải thích kết quả.
+\item
+  Vẽ biểu đồ biến động lợi suất theo thời gian (Time Series Plot) cho
+  \texttt{SPY}. Quan sát và khoanh vùng các giai đoạn thể hiện
+  ``Volatility Clustering''.
+\end{enumerate}
+
+\textbf{Nhóm 4: Tương quan và Hiệu ứng Đòn bẩy}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{12}
+\tightlist
+\item
+  Vẽ biểu đồ ACF và PACF cho lợi suất bình phương (\(R^2\)) của
+  \texttt{SPY}. (Gợi ý: Lợi suất bình phương là đại diện cho biến động.
+  Nếu ACF của \(R^2\) cao, chứng tỏ có hiệu ứng cụm biến động).
+\item
+  Vẽ biểu đồ Scatter Plot để kiểm tra hiệu ứng đòn bẩy cho \texttt{SPY}:
+  Trục hoành là \(R_{t-1}\), Trục tung là \(|R_t|\). Thêm đường xu hướng
+  (smooth line).
+\item
+  Tính ma trận tương quan (Correlation Matrix) giữa lợi suất của 3 tài
+  sản. Nhận xét về lợi ích đa dạng hóa khi kết hợp Vàng vào danh mục
+  chứng khoán.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1.12. Tài liệu tham
+khảo}\label{tuxe0i-liux1ec7u-tham-khux1ea3o}
+
+Để nghiên cứu sâu hơn các chủ đề trong Chương 1, bạn đọc có thể tham
+khảo các nguồn tài liệu uy tín sau:
+
+\textbf{Sách giáo trình nòng cốt (Textbooks):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Hull, J. C. (2018).} \emph{Risk Management and Financial
+  Institutions} (5th Edition). Wiley.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Đọc thêm:} Chương 1 (Introduction) và Chương 2 (Banks). Sách
+    kinh điển về các định chế tài chính và Basel.
+  \end{itemize}
+\item
+  \textbf{Jorion, P. (2007).} \emph{Value at Risk: The New Benchmark for
+  Managing Financial Risk} (3rd Edition). McGraw-Hill.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Đọc thêm:} Chương 4 (The Greek Alphabet of Risk). Tài liệu
+    chuẩn mực về khái niệm VaR.
+  \end{itemize}
+\item
+  \textbf{Alexander, C. (2008).} \emph{Market Risk Analysis, Volume I:
+  Quantitative Methods in Finance}. Wiley.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Đọc thêm:} Phần về Time Series Analysis và Statistical
+    Distributions. Rất mạnh về toán học và định lượng.
+  \end{itemize}
+\item
+  \textbf{Ruppert, D., \& Matteson, D. S. (2015).} \emph{Statistics and
+  Data Analysis for Financial Engineering: with R examples} (2nd
+  Edition). Springer.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Đọc thêm:} Chương 2 (Returns) và Chương 4 (Exploratory Data
+    Analysis). Rất tốt cho việc học code R song song với lý thuyết.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Các tài liệu quy định (Regulatory Documents):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Basel Committee on Banking Supervision (BCBS).} (2010).
+  \emph{Basel III: A global regulatory framework for more resilient
+  banks and banking systems}. Bank for International Settlements (BIS).
+\end{enumerate}
+
+\textbf{Bài báo nghiên cứu kinh điển (Classic Papers):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{Mandelbrot, B. (1963).} The Variation of Certain Speculative
+  Prices. \emph{Journal of Business}. (Bài báo tiên phong về phân phối
+  đuôi dày).
+\item
+  \textbf{Black, F. (1976).} Studies of stock price volatility changes.
+  \emph{Proceedings of the 1976 Meetings of the American Statistical
+  Association}. (Bài báo gốc về Hiệu ứng Đòn bẩy).
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Đo lường rủi ro thị
+trường}\label{ux111o-lux1b0ux1eddng-rux1ee7i-ro-thux1ecb-trux1b0ux1eddng}
+
+\textbf{Mục tiêu chương}
+
+Sau khi hoàn thành chương này, người học có thể:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tính toán và diễn giải} thành thạo hai thước đo rủi ro quan
+  trọng nhất trong tài chính hiện đại: Giá trị chịu rủi ro
+  (Value-at-Risk - VaR) và Mức lỗ kỳ vọng (Expected Shortfall - ES).
+\item
+  \textbf{Phân biệt và áp dụng} được ba phương pháp tiếp cận chính để
+  tính VaR: Phương pháp Tham số (Parametric), Mô phỏng lịch sử
+  (Historical Simulation), và Mô phỏng Monte Carlo.
+\item
+  \textbf{Hiểu và vận dụng} được các mô hình kinh tế lượng tài chính
+  (ARCH/GARCH) để mô hình hóa sự thay đổi của biến động theo thời gian,
+  giải quyết bài toán ``Hiệu ứng cụm biến động''.
+\item
+  \textbf{Xây dựng hệ thống dự báo VaR Động (Dynamic VaR)} bằng ngôn ngữ
+  R, cho phép cập nhật ước lượng rủi ro hàng ngày dựa trên dữ liệu mới
+  nhất.
+\end{itemize}
+
+\section*{Giới thiệu}\label{giux1edbi-thiux1ec7u-1}
+\addcontentsline{toc}{section}{Giới thiệu}
+
+\markright{Giới thiệu}
+
+Ở Chương 1, chúng ta đã định nghĩa rủi ro là sự không chắc chắn và biết
+rằng thị trường tài chính chứa đựng những ``cái đuôi dày'' nguy hiểm.
+Nhưng đối với một giám đốc tài chính hay một nhà quản lý quỹ, nếu chỉ có
+được những thông tin định tính là chưa đủ. Họ cần một con số cụ thể. Họ
+cần trả lời được câu hỏi: \emph{``Sáng mai thức dậy, trong trường hợp
+thị trường diễn biến xấu, chúng ta có thể mất bao nhiêu tiền?''}.
+
+Chương 2 sẽ cung cấp cho bạn bộ công cụ để trả lời câu hỏi đó. Chúng ta
+sẽ bắt đầu với \textbf{Value-at-Risk (VaR)} - thước đo đã thống trị
+ngành quản trị rủi ro trong suốt 3 thập kỷ qua. Tuy nhiên, chúng ta cũng
+sẽ vạch trần những điểm mù chết người của VaR đã bị phơi bày trong cuộc
+khủng hoảng tài chính năm 2008, và giới thiệu người kế nhiệm hoàn hảo
+hơn của nó: \textbf{Expected Shortfall (ES)}.
+
+Không dừng lại ở các mô hình tĩnh, chương này còn đưa bạn đến với ``trái
+tim'' của kinh tế lượng tài chính: Họ mô hình \textbf{GARCH}. Đây là
+công cụ giúp chúng ta nắm bắt kịp thời nhịp đập của thị trường, điều này
+giúp chúng cho các nhà quản trị điều chỉnh mức độ rủi ro dự báo ngay khi
+biến động vừa chớm tăng, thay vì chờ đợi thảm họa xảy ra.
+
+\section{2.1. Các thước đo rủi ro cốt
+lõi}\label{cuxe1c-thux1b0ux1edbc-ux111o-rux1ee7i-ro-cux1ed1t-luxf5i}
+
+Để có thể trao đổi với nhau một cách hiệu quả về rủi ro, chúng ta cần
+một ngôn ngữ chung. Hai ``từ vựng'' quan trọng nhất trong ngôn ngữ này
+là VaR và ES.
+
+\subsection{2.1.1. Giá trị chịu rủi ro (Value-at-Risk -
+VaR)}\label{giuxe1-trux1ecb-chux1ecbu-rux1ee7i-ro-value-at-risk---var}
+
+\textbf{Định nghĩa:} Giá trị chịu rủi ro (Value-at-Risk - VaR) là mức
+tổn thất tối đa (dự kiến) của một danh mục đầu tư trong một khoảng thời
+gian cụ thể (\(T\)) với một độ tin cậy cho trước (\(\alpha\)).
+
+Nói cách khác, VaR trả lời câu hỏi: \emph{``Chúng ta chắc chắn
+\(\alpha\%\) rằng khoản lỗ sẽ không vượt quá con số nào?''}. Hoặc ngược
+lại: \emph{``Chỉ có \((1-\alpha)\%\) khả năng chúng ta lỗ nhiều hơn con
+số này''}.
+
+\textbf{Công thức}
+
+Chúng ta ký hiệu:
+
+\begin{itemize}
+\tightlist
+\item
+  \(P\): Giá trị danh mục đầu tư ban đầu (Position / Principal).
+\item
+  \(\sigma\): Độ biến động (độ lệch chuẩn) của tỷ suất sinh lợi.
+\item
+  \(\mu\): Tỷ suất sinh lợi kỳ vọng (thường giả định \(= 0\) trong tính
+  VaR ngắn hạn).
+\item
+  \(z_{\alpha}\): Giá trị tới hạn từ phân phối chuẩn (với độ tin cậy
+  95\%, \(z \approx -1.645\)).
+\end{itemize}
+
+\subsubsection{VaR Tương đối}\label{var-tux1b0ux1a1ng-ux111ux1ed1i}
+
+Đây là con số thể hiện rủi ro dưới dạng \textbf{tỷ lệ phần trăm (\%)}
+trên tổng vốn đầu tư. Nó trả lời câu hỏi: \emph{``Danh mục có thể sụt
+giảm bao nhiêu phần trăm?''}.
+\[VaR_{\%} = \mu + \sigma \times z_{\alpha}\] \emph{Nếu giả định
+\(\mu \approx 0\) (thận trọng), công thức rút gọn là:}
+\[VaR_{\%} = \sigma \times z_{\alpha}\]
+
+\subsubsection{VaR Tuyệt đối}\label{var-tuyux1ec7t-ux111ux1ed1i}
+
+Đây là con số thể hiện rủi ro dưới dạng \textbf{Số tiền (VNĐ/USD)} cụ
+thể. Nó trả lời câu hỏi: \emph{``Chúng ta có thể mất tối đa bao nhiêu
+tiền?''}. \[VaR_{\$} = P \times VaR_{\%}\] \emph{Hoặc viết đầy đủ}:
+\[VaR_{\$} = P \times (\mu + \sigma \times z_{\alpha})\]
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} Hãy tưởng tượng bạn là CEO của một quỹ
+đầu tư đang quản lý số vốn \textbf{500 triệu USD}. Cuối ngày, Giám đốc
+Rủi ro (CRO) đặt lên bàn bạn một báo cáo: \textbf{``VaR 1 ngày, độ tin
+cậy 99\% là -2\%, tương đương với -10 triệu USD''}.
+
+Hai con số này kể cho bạn hai câu chuyện khác nhau:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{VaR Tương đối (-2\%):} Cho bạn biết về \textbf{``Nhiệt độ thị
+  trường''}. Nó trả lời câu hỏi: \emph{Thị trường đang biến động mạnh
+  hay yếu?} Nếu hôm qua con số này chỉ là -1\% mà hôm nay nhảy lên -2\%,
+  nghĩa là rủi ro của danh mục đang tăng lên gấp đôi, dù số vốn bạn quản
+  lý không đổi.
+\item
+  \textbf{VaR Tuyệt đối (-10 triệu USD):} Cho bạn biết về \textbf{``Túi
+  tiền của bạn''}. Nó trả lời câu hỏi: \emph{Sáng mai thức dậy, chúng ta
+  có thể mất bao nhiêu tiền?} Con số này giúp bạn quyết định cần phải dự
+  trữ bao nhiêu tiền mặt (vốn đệm) trong két sắt để đảm bảo thanh khoản
+  và không bị phá sản nếu ngày mai là một ``ngày xấu trời'' (nằm trong
+  1\% rủi ro).
+\end{itemize}
+\end{quote}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ - Tính VaR cho 1 cổ phiếu}]
+
+\textbf{Kịch bản:} Bạn đang đầu tư \textbf{100 triệu VNĐ} vào cổ phiếu
+\textbf{Vinamilk (VNM)}. Qua phân tích dữ liệu quá khứ, bạn biết rằng:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tỷ suất sinh lợi trung bình theo ngày (\(\mu\)) xấp xỉ \textbf{0\%}
+  (Đây là giả định thận trọng thường dùng cho VaR ngày, chúng ta có thể
+  sử dụng giá trị tính toán từ số liệu thực tế).
+\item
+  Độ biến động (độ lệch chuẩn) hàng ngày của VNM là
+  \(\sigma = \mathbf{2\%}\).
+\item
+  Bạn muốn tính VaR cho ngày mai với độ tin cậy \textbf{95\%}.
+\end{enumerate}
+
+\end{tcolorbox}
+
+\textbf{Tính toán bằng tay}
+
+Trong ví dụ này, chúng ta tính toán dựa trên \textbf{Phương pháp Tham
+số} và giả định rằng lợi suất tuân theo \textbf{Phân phối Chuẩn}. Lưu ý
+rằng đây chỉ là phương pháp cơ bản nhất; các phương pháp tính toán khác
+(như Mô phỏng Lịch sử, Monte Carlo) và các giả định phân phối phức tạp
+hơn (như Student's t) sẽ được trình bày chi tiết ở phần sau của chương.
+
+Với giả định lợi suất trung bình (\(\mu\)) bằng 0, quy trình tính toán
+được chia làm hai bước:
+
+\textbf{Bước 1: tính VaR Tương đối (\(VaR_{\%}\))} Đây là mức sụt giảm
+tối đa dự kiến tính theo phần trăm. Công thức:
+\[VaR_{\%} = \sigma \times z_{\alpha}\]
+
+Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  Độ biến động (\(\sigma\)): \(2\%\).
+\item
+  Độ tin cậy \(95\%\) tương ứng với mức phân vị \(5\%\) (\(0.05\)). Tra
+  bảng phân phối chuẩn tắc, ta có giá trị tới hạn
+  \(z_{0.05} \approx \mathbf{-1.645}\).
+\end{itemize}
+
+Thay số: \[VaR_{\%} = 2\% \times (-1.645) = \mathbf{-3.29\%}\]
+
+\textbf{Bước 2: Tính VaR Tuyệt đối (\(VaR_{\$}\))} Đây là số tiền lỗ tối
+đa dự kiến dựa trên số vốn đầu tư. Công thức:
+\[VaR_{\$} = \text{Vốn đầu tư} \times VaR_{\%}\]
+
+Thay số:
+\[VaR_{\$} = 100,000,000 \times (-3.29\%) = \mathbf{-3,290,000 \text{ VNĐ}}\]
+
+\textbf{Ý nghĩa:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Số tương đối:} Tỷ suất sinh lợi ngày mai của bạn sẽ không thấp
+  hơn \textbf{-3.29\%} với độ tin cậy 95\%.
+\item
+  \textbf{Số tuyệt đối:} Khoản lỗ ngày mai sẽ không vượt quá
+  \textbf{3,290,000 VNĐ} với độ tin cậy 95\% và được minh họa bởi đồ thị
+  sau:
+\end{itemize}
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H2.1.1.png}}
+
+Chúng ta có thể sử dụng R để việc tính toán trong ví dụ trên nhanh
+chóng, chính xác và hiệu quả hơn:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(scales)}
+
+\CommentTok{\# 1. Khai báo thông số đầu vào}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FloatTok{100e6}       \CommentTok{\# Vốn đầu tư: 100 triệu}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FloatTok{0.02}    \CommentTok{\# Độ biến động: 2\%}
+\NormalTok{conf\_level }\OtherTok{\textless{}{-}} \FloatTok{0.95} \CommentTok{\# Độ tin cậy: 95\%}
+
+\CommentTok{\# 2. Tính toán Z{-}score và VaR}
+\CommentTok{\# qnorm là hàm tìm giá trị phân vị (Quantile) của phân phối chuẩn}
+\NormalTok{z\_score }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ conf\_level) }\CommentTok{\# Kết quả sẽ là {-}1.644854}
+\NormalTok{VaR\_pct }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{*}\NormalTok{ z\_score       }\CommentTok{\# VaR theo \% ({-}3.29\%)}
+\NormalTok{VaR\_value }\OtherTok{\textless{}{-}}\NormalTok{ P }\SpecialCharTok{*}\NormalTok{ VaR\_pct         }\CommentTok{\# VaR theo tiền}
+
+\CommentTok{\# In kết quả}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Z{-}score (95\%):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(z\_score, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR (\%):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(VaR\_pct }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{4}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR (Tiền):"}\NormalTok{, }\FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(VaR\_value, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark=}\StringTok{","}\NormalTok{), }\StringTok{"VNĐ}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ - Tính VaR cho danh mục}]
+
+Giả sử bạn là giám đốc đầu tư quản lý một danh mục trị giá \textbf{10 tỷ
+VNĐ}, bao gồm 3 cổ phiếu blue-chip: \textbf{HPG, FPT, và MWG}.
+
+\textbf{Thông tin đầu vào:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tỷ trọng (\(w\)):} HPG (50\%), FPT (30\%), MWG (20\%).
+\item
+  \textbf{Độ biến động ngày (\(\sigma\)):} HPG (2.5\%), FPT (1.5\%), MWG
+  (3.0\%).
+\item
+  \textbf{Tương quan (\(\rho\)):} Giả sử tương quan giữa các cặp cổ
+  phiếu đều là \textbf{0.4}.
+\item
+  \textbf{Yêu cầu:} Tính VaR 1 ngày với độ tin cậy \textbf{95\%}.
+\end{enumerate}
+
+\end{tcolorbox}
+
+\textbf{Tính toán bằng tay}
+
+Để tính VaR cho danh mục, trước hết ta cần xác định độ lệch chuẩn của
+toàn bộ danh mục (\(\sigma_p\)) để nắm bắt hiệu ứng đa dạng hóa. Quá
+trình tính toán được thực hiện theo trình tự sau:
+
+\textbf{Bước 1:} Tính phương sai và độ lệch chuẩn của danh mục
+(\(\sigma_p\))
+
+Công thức tính phương sai cho danh mục gồm 3 tài sản:
+\[\sigma_p^2 = \sum_{i=1}^3 \sum_{j=1}^3 w_i w_j \sigma_i \sigma_j \rho_{ij}\]
+
+Triển khai cụ thể các thành phần:
+\[\sigma_p^2 = \underbrace{(w_1\sigma_1)^2 + (w_2\sigma_2)^2 + (w_3\sigma_3)^2}_{\text{Phương sai riêng}} + \underbrace{2w_1w_2\sigma_1\sigma_2\rho_{12} + 2w_1w_3\sigma_1\sigma_3\rho_{13} + 2w_2w_3\sigma_2\sigma_3\rho_{23}}_{\text{Hiệp phương sai (Tương tác)}}\]
+
+Thay số vào công thức:
+
+\begin{itemize}
+\tightlist
+\item
+  Thành phần riêng:
+  \((0.5 \times 0.025)^2 + (0.3 \times 0.015)^2 + (0.2 \times 0.03)^2 = 0.00015625 + 0.00002025 + 0.000036 = \mathbf{0.0002125}\)
+\item
+  Thành phần tương tác (với \(\rho = 0.4\)):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    HPG-FPT:
+    \(2 \times 0.5 \times 0.3 \times 0.025 \times 0.015 \times 0.4 = 0.000045\)
+  \item
+    HPG-MWG:
+    \(2 \times 0.5 \times 0.2 \times 0.025 \times 0.03 \times 0.4 = 0.00006\)
+  \item
+    FPT-MWG:
+    \(2 \times 0.3 \times 0.2 \times 0.015 \times 0.03 \times 0.4 = 0.0000216\)
+  \item
+    Tổng tương tác = \(\mathbf{0.0001266}\)
+  \end{itemize}
+\end{itemize}
+
+Tổng phương sai danh mục:
+\[\sigma_p^2 = 0.0002125 + 0.0001266 = 0.0003391\]
+
+Độ lệch chuẩn danh mục:
+\[\sigma_p = \sqrt{0.0003391} \approx 0.01841 \text{ (hay } \mathbf{1.841\%})\]
+
+\textbf{Bước 2:} Tính VaR Tương đối (\(VaR_{\%}\))
+
+Với độ tin cậy 95\%, ta có giá trị tới hạn \(z_{0.95} \approx -1.645\).
+Áp dụng \(\sigma_p\) vừa tính được:
+\[VaR_{\%} = \sigma_p \times z_{0.95}\]
+\[VaR_{\%} = 1.841\% \times (-1.645) \approx \mathbf{-3.03\%}\]
+
+\textbf{Bước 3:} Tính VaR Tuyệt đối (\(VaR_{\$}\))
+
+Với giá trị danh mục ban đầu (\(P\)) là 10 tỷ VNĐ:
+
+\[VaR_{\$} = P \times VaR_{\%}\]
+\[VaR_{\$} = 10,000,000,000 \times (-3.03\%) = \mathbf{-303,000,000 \text{ VNĐ}}\]
+
+\textbf{Kết luận:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Số tương đối:} Với độ tin cậy 95\%, tỷ suất sinh lợi ngày mai
+  của danh mục dự kiến sẽ từ \textbf{-3.03\% trở lên}.
+\item
+  \textbf{Số tuyệt đối:} Với độ tin cậy 95\%, danh mục này dự kiến sẽ
+  chịu khoản lỗ không vượt quá \textbf{303 triệu VNĐ} (các kịch bản còn
+  lại là lỗ ít hơn, hòa vốn hoặc có lãi).
+\end{itemize}
+
+\textbf{Góc nhìn Nhà quản trị (Về lợi ích của Đa dạng hóa):}
+
+Hãy phân tích kết quả trên để thấy ``quyền năng'' của việc phân bổ danh
+mục:
+
+\begin{itemize}
+\item
+  \textbf{Về VaR Tương đối:} Nếu bạn chỉ tính trung bình cộng có trọng
+  số độ lệch chuẩn của từng cổ phiếu, rủi ro sẽ là:
+  \(0.5(2.5\%) + 0.3(1.5\%) + 0.2(3.0\%) = \mathbf{2.3\%}\). Tuy nhiên,
+  độ lệch chuẩn thực tế của danh mục chỉ là \textbf{1.84\%}.
+  \(\rightarrow\) Nhờ đa dạng hóa, \textbf{VaR Tương đối} của bạn giảm
+  từ mức giả định -3.78\% xuống chỉ còn \textbf{-3.03\%}.
+\item
+  \textbf{Về VaR Tuyệt đối:} Nếu cộng gộp rủi ro riêng lẻ của từng tài
+  sản, tổng rủi ro vốn có thể lên tới khoảng 378 triệu VNĐ. Nhưng thực
+  tế, \textbf{VaR Tuyệt đối} của cả danh mục chỉ là \textbf{303 triệu
+  VNĐ}.
+\item
+  \textbf{Kết luận:} Khoản chênh lệch \textbf{75 triệu VNĐ} ``biến mất''
+  khỏi rủi ro chính là lợi ích cụ thể của đa dạng hóa (do hệ số tương
+  quan \(\rho < 1\)). Đây là minh chứng cho tính chất \textbf{Cộng dưới
+  (Sub-additivity)} trong quản trị rủi ro: \emph{VaR Tuyệt đối của một
+  danh mục luôn nhỏ hơn hoặc bằng tổng VaR Tuyệt đối của các tài sản
+  thành phần.}
+\end{itemize}
+
+Việc tính toán trên có thể thực hiện trong R như sau:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Khai báo dữ liệu đầu vào}
+\NormalTok{w }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.3}\NormalTok{, }\FloatTok{0.2}\NormalTok{)        }\CommentTok{\# Tỷ trọng: HPG, FPT, MWG}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{0.025}\NormalTok{, }\FloatTok{0.015}\NormalTok{, }\FloatTok{0.03}\NormalTok{) }\CommentTok{\# Độ biến động}
+\NormalTok{rho }\OtherTok{\textless{}{-}} \FloatTok{0.4}                   \CommentTok{\# Hệ số tương quan chung}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FloatTok{10e9}                    \CommentTok{\# Giá trị danh mục: 10 tỷ}
+
+\CommentTok{\# 2. Tạo Ma trận Hiệp phương sai (Covariance Matrix)}
+\CommentTok{\# Công thức: Cov(i,j) = sigma\_i * sigma\_j * rho\_ij}
+\CommentTok{\# Tạo ma trận tương quan trước}
+\NormalTok{Correlation\_Matrix }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(rho, }\AttributeTok{nrow=}\DecValTok{3}\NormalTok{, }\AttributeTok{ncol=}\DecValTok{3}\NormalTok{)}
+
+\CommentTok{\# Gán giá trị cho đường chéo chính}
+\FunctionTok{diag}\NormalTok{(Correlation\_Matrix) }\OtherTok{\textless{}{-}} \DecValTok{1}
+
+\CommentTok{\# Tạo ma trận đường chéo của độ lệch chuẩn}
+\NormalTok{SD\_Matrix }\OtherTok{\textless{}{-}} \FunctionTok{diag}\NormalTok{(sigma)}
+
+\CommentTok{\# Tính Ma trận Hiệp phương sai: Sigma = SD * Corr * SD}
+\NormalTok{Cov\_Matrix }\OtherTok{\textless{}{-}}\NormalTok{ SD\_Matrix }\SpecialCharTok{\%*\%}\NormalTok{ Correlation\_Matrix }\SpecialCharTok{\%*\%}\NormalTok{ SD\_Matrix}
+
+\FunctionTok{print}\NormalTok{(}\StringTok{"Ma trận Hiệp phương sai (Covariance Matrix):"}\NormalTok{)}
+\FunctionTok{print}\NormalTok{(Cov\_Matrix)}
+
+\CommentTok{\# 3. Tính Phương sai và Độ lệch chuẩn Danh mục}
+\CommentTok{\# Công thức ma trận: Variance = w\_T * Cov\_Matrix * w}
+\CommentTok{\# Trong R, phép nhân ma trận dùng toán tử \%*\%}
+\NormalTok{port\_variance }\OtherTok{\textless{}{-}} \FunctionTok{t}\NormalTok{(w) }\SpecialCharTok{\%*\%}\NormalTok{ Cov\_Matrix }\SpecialCharTok{\%*\%}\NormalTok{ w}
+\NormalTok{port\_sd }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{as.numeric}\NormalTok{(port\_variance))}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Độ lệch chuẩn danh mục:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(port\_sd }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{4}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+
+\CommentTok{\# 4. Tính VaR 95\%}
+\NormalTok{z\_score }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.05}\NormalTok{) }\CommentTok{\# \textasciitilde{} {-}1.645}
+\NormalTok{VaR\_percent }\OtherTok{\textless{}{-}}\NormalTok{ port\_sd }\SpecialCharTok{*}\NormalTok{ z\_score}
+\NormalTok{VaR\_value }\OtherTok{\textless{}{-}}\NormalTok{ VaR\_percent }\SpecialCharTok{*}\NormalTok{ P}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR 95\% (tỷ lệ):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(VaR\_percent }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{4}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR 95\% (giá trị):"}\NormalTok{, }\FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(VaR\_value, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark=}\StringTok{","}\NormalTok{), }\StringTok{"VNĐ}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2.1.2. Mức lỗ kỳ vọng (Expected Shortfall -
+ES)}\label{mux1ee9c-lux1ed7-kux1ef3-vux1ecdng-expected-shortfall---es}
+
+\textbf{Hạn chế của VaR:} VaR có một điểm mù lớn: Nó chỉ cho biết
+``ngưỡng'' rủi ro, nhưng \textbf{không cho biết điều gì xảy ra nếu vượt
+qua ngưỡng đó}. Nếu VaR là 10 triệu USD, thì khi ``ngày xấu trời'' xảy
+ra, chúng ta sẽ lỗ 11 triệu USD hay 1 tỷ USD thì sao? VaR hoàn toàn im
+lặng trong những tình huống này. Đối với các hiện tượng có phân phối
+đuôi dày, sự im lặng này rất nguy hiểm.
+
+\textbf{Định nghĩa ES:} Mức lỗ kỳ vọng (Expected Shortfall còn gọi là
+Conditional VaR - CVaR) là \textbf{giá trị trung bình} của các khoản lỗ
+\textbf{trong trường hợp khoản lỗ đó đã vượt quá mức VaR}. Công thức
+tổng quát: \[ES_{\alpha} = E[L \mid L > VaR_{\alpha}]\]
+
+\emph{Trong đó:} \(L\) là mức lỗ (có thể là \% hoặc số tiền) với điều
+kiện \(L > VaR_{\alpha}\), điều này ám chỉ rằng chúng ta chỉ tính trung
+bình cho các kịch bản rủi ro nằm ngoài ngưỡng an toàn (vùng đuôi). Chúng
+ta có thể hiểu ES theo hai khía cạnh:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{ES tương đối (\(ES_{\%}\)):} Là giá trị trung bình của
+  \emph{tỷ suất sinh lợi} trong những ngày tồi tệ nhất (cụ thể là khi tỷ
+  suất sinh lợi thực tế thấp hơn ngưỡng \(VaR_{\%}\)).
+  \[ES_{\%} = \sigma \times \frac{\phi(z_{\alpha})}{1-\alpha}\] Trong
+  đó:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\sigma\): Độ biến động.
+  \item
+    \(1-\alpha\): Phần đuôi rủi ro.
+  \item
+    \(\phi(z_{\alpha})\): Hàm mật độ xác suất chuẩn tại \(z_{\alpha}\).
+  \end{itemize}
+\item
+  \textbf{ES tuyệt đối (\(ES_{\$}\)):} Là giá trị trung bình của
+  \emph{số tiền tổn thất} trong những khoảng thời gian tồi tệ nhất
+  (khoản lỗ thực tế vượt quá ngưỡng \(VaR_{\$}\)).
+  \[ES_{\$} = \text{Vốn đầu tư} \times ES_{\%}\]
+\end{itemize}
+
+\begin{quote}
+\textbf{Góc nhìn nhà quản trị (so sánh VaR và ES):} Hãy tưởng tượng việc
+quản trị rủi ro như xây dựng một con đê chắn sóng bảo vệ thành phố (ngân
+hàng) của bạn.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{VaR} chỉ cho bạn biết con đê cần xây cao bao nhiêu mét để chặn
+  được 99\% các con sóng. Nó xác định một \textbf{ngưỡng an toàn}.
+\item
+  \textbf{ES} đi xa hơn khi trả lời câu hỏi về hậu quả: \emph{``Trong
+  tình huống xấu nhất (1\%) khi sóng thần tràn qua đê, thảm họa sẽ
+  nghiêm trọng đến mức nào?''}. Cụ thể:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{ES Tương đối (\(ES_{\%}\)):} Cho biết \textbf{cường độ} của
+    thảm họa. Ví dụ: Mực nước ngập lụt trung bình sẽ cao thêm bao nhiêu
+    mét? (Tỷ lệ sụt giảm trung bình của danh mục).
+  \item
+    \textbf{ES Tuyệt đối (\(ES_{\$}\)):} Cho biết \textbf{thiệt hại kinh
+    tế}. Ví dụ: Thành phố sẽ mất bao nhiêu tiền để khắc phục hậu quả?
+    (Số vốn bằng tiền thực tế cần dự phòng để không bị phá sản).
+  \end{itemize}
+\end{itemize}
+
+Rõ ràng, để tồn tại qua khủng hoảng, việc biết trước ``chi phí thiệt hại
+trung bình'' (\(ES_{\$}\)) hữu ích hơn nhiều so với việc chỉ biết ``xác
+suất vỡ đê''. Chính vì vậy, Ủy ban Basel đã quyết định chuyển từ VaR
+sang ES trong hiệp ước Basel III.
+\end{quote}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ - Tính mức lỗ kỳ vọng cho cổ phiếu Vinamilk (VNM)}]
+
+\textbf{Kịch bản:} Vẫn là khoản đầu tư \textbf{100 triệu VNĐ} vào VNM.
+
+\begin{itemize}
+\tightlist
+\item
+  Độ biến động ngày: \(\sigma = 2\%\).
+\item
+  Giả định lợi suất tuân theo phân phối chuẩn (để dễ tính toán bằng công
+  thức).
+\item
+  Ở mục trước, ta đã tính được \textbf{VaR 95\% = -3.29 triệu VNĐ}
+  (tương ứng với \(z = -1.645\)).
+\end{itemize}
+
+\textbf{Vấn đề của VaR:} VaR nói rằng: ``Có 5\% xác suất chúng ta lỗ
+\textbf{lớn hơn 3.29 triệu}''. Nhưng là bao nhiêu? 4 triệu? Hay 10
+triệu? VaR không trả lời được. Mức lỗ kỳ vọng sẽ trả lời câu hỏi này.
+
+\end{tcolorbox}
+
+\textbf{Tính mức lỗ kỳ vọng} bằng phương pháp tham số
+
+Nếu chấp nhận giả định tỷ suất sinh lợi tuân theo phân phối chuẩn, quy
+trình tính Mức lỗ kỳ vọng (ES) được thực hiện như sau:
+
+\textbf{Bước 1:} Tính ES Tương đối (\(ES_{\%}\)) Công thức xác định mức
+lỗ kỳ vọng tính theo phần trăm:
+\[ES_{\%} = \sigma \times \frac{\phi(z_{\alpha})}{1-\alpha}\] Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\sigma = 2\%\) (Độ biến động).
+\item
+  \(1-\alpha = 0.05\) (Phần đuôi rủi ro 5\%).
+\item
+  \(\phi(z_{\alpha})\) là giá trị hàm mật độ xác suất chuẩn tại
+  \(z_{0.05} = -1.645\). Tra bảng ta có \(\phi(-1.645) \approx 0.103\).
+\end{itemize}
+
+Thay số:
+\[ES_{\%} = 2\% \times \frac{0.103}{0.05} = 2\% \times 2.06 = \mathbf{4.12\%}\]
+
+\textbf{Bước 2:} Tính ES Tuyệt đối (\(ES_{\$}\)) Công thức xác định mức
+lỗ kỳ vọng tính theo số tiền:
+\[ES_{\$} = \text{Vốn đầu tư} \times ES_{\%}\]
+
+Thay số:
+\[ES_{\$} = 100,000,000 \times 4.12\% = \mathbf{4,120,000 \text{ VNĐ}}\]
+
+\emph{Lưu ý}: Với phân phối chuẩn, \(ES\) thường gấp khoảng \textbf{1.25
+lần} \(VaR\) (trong ví dụ này: \(4.12 \approx 1.25 \times 3.29\)).
+
+\textbf{Kết luận:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Về mặt tương đối:} Nếu thị trường rơi vào vùng rủi ro (top 5\%
+  ngày xấu nhất), danh mục dự kiến sẽ sụt giảm trung bình
+  \textbf{4.12\%}.
+\item
+  \textbf{Về mặt tuyệt đối:} Nếu khoản lỗ vượt quá ngưỡng VaR (3.29
+  triệu), thì trung bình số tiền bạn mất sẽ là khoảng \textbf{4.12 triệu
+  VNĐ}.
+\end{itemize}
+
+\textbf{So sánh với VaR:}
+
+\begin{itemize}
+\tightlist
+\item
+  VaR chúng ta tính trước đó là \textbf{3.29 triệu}.
+\item
+  Mức lỗ kỳ vọng là \textbf{4.12 triệu}.
+\item
+  Điều này cho ta thấy Mức lỗ kỳ vọng luôn đánh giá rủi ro cao hơn (thận
+  trọng hơn) so với VaR, vì nó tính trung bình cả cái đuôi dài phía sau.
+\end{itemize}
+
+\textbf{Tính mức lỗ kỳ vọng bằng R}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# THÔNG SỐ ĐẦU VÀO (VÍ DỤ VINAMILK)}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FloatTok{100e6}       \CommentTok{\# Vốn đầu tư: 100 triệu VNĐ}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FloatTok{0.02}    \CommentTok{\# Độ biến động ngày: 2\%}
+\NormalTok{mu }\OtherTok{\textless{}{-}} \DecValTok{0}          \CommentTok{\# Giả định lợi suất trung bình = 0}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FloatTok{0.95}    \CommentTok{\# Độ tin cậy 95\%}
+\NormalTok{p }\OtherTok{\textless{}{-}} \DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha   }\CommentTok{\# Phần đuôi rủi ro (0.05)}
+
+\CommentTok{\# 1. Tìm Z{-}score tại ngưỡng 5\%}
+\NormalTok{z\_score }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(p, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{) }\CommentTok{\# \textasciitilde{} {-}1.645}
+
+\CommentTok{\# 2. Tính giá trị hàm mật độ xác suất (PDF) tại điểm Z{-}score}
+\CommentTok{\# Hàm dnorm() trả về chiều cao của đường cong phân phối chuẩn tại điểm z}
+\NormalTok{pdf\_z }\OtherTok{\textless{}{-}} \FunctionTok{dnorm}\NormalTok{(z\_score)}
+
+\CommentTok{\# 3. Áp dụng công thức ES (cho tỷ lệ \%)}
+\CommentTok{\# ES (\%) = Sigma * [PDF(z) / alpha\_tail]}
+\NormalTok{ES\_pct\_manual }\OtherTok{\textless{}{-}} \SpecialCharTok{{-}}\DecValTok{1} \SpecialCharTok{*}\NormalTok{ sigma }\SpecialCharTok{*}\NormalTok{ (pdf\_z }\SpecialCharTok{/}\NormalTok{ p) }
+\CommentTok{\# (Nhân với {-}1 để biểu thị đây là khoản lỗ)}
+
+\CommentTok{\# 4. Quy đổi ra tiền}
+\NormalTok{ES\_value\_manual }\OtherTok{\textless{}{-}}\NormalTok{ P }\SpecialCharTok{*}\NormalTok{ ES\_pct\_manual}
+
+\CommentTok{\# In kết quả Cách 1}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"{-}{-}{-} CÁCH 1: TÍNH THỦ CÔNG THEO CÔNG THỨC {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Z{-}score:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(z\_score, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Hệ số chuẩn hóa (PDF/p):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(pdf\_z }\SpecialCharTok{/}\NormalTok{ p, }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"ES (\%) :"}\NormalTok{, }\FunctionTok{round}\NormalTok{(ES\_pct\_manual }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{4}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"ES (Tiền):"}\NormalTok{, }\FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(ES\_value\_manual, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark=}\StringTok{","}\NormalTok{), }\StringTok{"VNĐ}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ - Tính mức lỗ kỳ cho danh mục đầu tư}]
+
+Sử dụng lại dữ liệu trong mục 2.1.1. Giả sử bạn là giám đốc đầu tư và
+đang quản lý một danh mục trị giá \textbf{10 tỷ VNĐ}, bao gồm 3 cổ phiếu
+blue-chip: \textbf{HPG, FPT, và MWG}.
+
+\textbf{Thông tin đầu vào:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tỷ trọng (\(w\)):} HPG (50\%), FPT (30\%), MWG (20\%).
+\item
+  \textbf{Độ biến động ngày (\(\sigma\)):} HPG (2.5\%), FPT (1.5\%), MWG
+  (3.0\%).
+\item
+  \textbf{Tương quan (\(\rho\)):} Giả sử tương quan giữa các cặp cổ
+  phiếu đều là \textbf{0.4}.
+\item
+  \textbf{Yêu cầu:} Tính Mức lỗ Kỳ vọng (ES) 1 ngày với độ tin cậy
+  \textbf{95\%}.
+\end{enumerate}
+
+\end{tcolorbox}
+
+\textbf{Tính toán bằng tay}
+
+Quy trình tính toán gồm 3 bước chính:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tính độ lệch chuẩn của danh mục (\(\sigma_p\)).
+\item
+  Tính hệ số điều chỉnh rủi ro đuôi (ES Multiplier).
+\item
+  Tính giá trị ES cuối cùng.
+\end{enumerate}
+
+\textbf{Bước 1:} Tính độ lệch chuẩn danh mục (\(\sigma_p\))
+
+Công thức phương sai danh mục 3 tài sản:
+\[\sigma_p^2 = \underbrace{\sum_{i=1}^3 (w_i\sigma_i)^2}_{\text{Phần riêng}} + \underbrace{\sum_{i \neq j} w_i w_j \sigma_i \sigma_j \rho_{ij}}_{\text{Phần tương tác}}\]
+Thay số: \[\sigma_p^2 = 0.0002125 + 0.0001266 = 0.0003391\]
+\[\sigma_p = \sqrt{0.0003391} \approx \mathbf{1.8415\%}\] \textbf{Bước
+2:} Tính Hệ số điều chỉnh ES (ES Multiplier)
+
+Khác với VaR chỉ dùng Z-score, ES cần tính trung bình của vùng đuôi.
+Công thức hệ số điều chỉnh cho phân phối chuẩn là:
+
+\[\text{ES Multiplier} = \frac{\phi(z_{\alpha})}{1-\alpha}\] Trong đó:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Ngưỡng xác suất đuôi (\(1-\alpha\)):} Với độ tin cậy 95\%,
+  vùng đuôi là \(5\%\) hay \textbf{0.05}.
+\item
+  \textbf{Giá trị Z tới hạn (\(z_{0.05}\)):} Tra bảng phân phối chuẩn,
+  ta có \(z \approx \mathbf{-1.645}\).
+\item
+  \textbf{Mật độ xác suất tại Z (\(\phi(z)\)):} Công thức hàm mật độ
+  chuẩn tắc: \(\phi(z) = \frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}z^2}\) Tại
+  \(z = -1.645\):
+  \[\phi(-1.645) \approx \frac{1}{2.5066} \times e^{-1.353} \approx 0.3989 \times 0.2584 \approx \mathbf{0.1031}\]
+\item
+  \textbf{Tính Hệ số:}
+  \[\text{Multiplier} = \frac{0.1031}{0.05} = \mathbf{2.062}\]
+  \textbf{Bước 3:} Tính mức lỗ kỳ vọng (ES)
+\end{enumerate}
+
+Cuối cùng, ta nhân độ lệch chuẩn danh mục với hệ số vừa tìm được.
+
+\textbf{Tính theo tỷ lệ \% (số tương đối):}
+\[ES_{\%} = \sigma_p \times \text{Multiplier}\]
+\[ES_{\%} = 1.8415\% \times 2.062 \approx \mathbf{3.797\%}\]
+\textbf{Tính theo giá trị tiền tệ (số tuyệt đối):}
+\[ES_{\$} = 3.797\% \times 10,000,000,000 \text{ VNĐ} \approx \mathbf{379,700,000 \text{ VNĐ}}\]
+\textbf{Kết luận và Diễn giải}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Kết quả:} Mức lỗ kỳ vọng (ES 95\%) của danh mục là
+  \textbf{379.7 triệu đồng}.
+\item
+  \textbf{Ý nghĩa:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    VaR 95\% (như đã tính ở ví dụ trước) là khoảng 303 triệu đồng. Điều
+    này nghĩa là chúng ta có 5\% khả năng lỗ \emph{lớn hơn} 303 triệu.
+  \item
+    ES 95\% cho biết: \textbf{Trong trường hợp xấu nhất (khi khoản lỗ đã
+    vượt quá 303 triệu), thì mức lỗ trung bình mà chúng ta phải gánh
+    chịu sẽ là khoảng 380 triệu đồng.}
+  \end{itemize}
+\item
+  \textbf{Bài học quản trị:} Nếu ngân hàng chỉ trích lập dự phòng vốn
+  dựa trên VaR (303 triệu), họ sẽ thiếu hụt khoảng 77 triệu khi khủng
+  hoảng thực sự xảy ra. ES giúp bù đắp khoảng thiếu hụt này.
+\end{enumerate}
+
+\subsection{So sánh giữa VaR và
+ES}\label{so-suxe1nh-giux1eefa-var-vuxe0-es}
+
+Chúng ta sẽ vẽ đồ thị phân phối lỗ để thấy rõ vị trí của VaR và ES.
+Chúng ta sẽ sử dụng phân phối Student's t (đuôi dày) để thấy sự khác
+biệt rõ rệt (nếu dùng phân phối chuẩn, VaR và ES sẽ nằm khá gần nhau).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\CommentTok{\# 1. Thiết lập thông số}
+\CommentTok{\# Giả sử danh mục có tỷ suất sinh lợi suất trung bình = 0, độ lệch chuẩn = 1}
+\CommentTok{\# Sử dụng phân phối t với df=4 (Đuôi dày điển hình)}
+\NormalTok{df\_param }\OtherTok{\textless{}{-}} \DecValTok{4}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FloatTok{0.95}  \CommentTok{\# Độ tin cậy 95\%}
+
+\CommentTok{\# Tạo dữ liệu mô phỏng phân phối LỖ (Loss Distribution)}
+\CommentTok{\# Lưu ý: Trong quản trị rủi ro, ta thường vẽ "Phân phối Lỗ" (số dương là lỗ)}
+\CommentTok{\# hoặc "Phân phối Lợi nhuận" (số âm là lỗ). Ở đây ta dùng Phân phối Lợi nhuận (Returns).}
+\NormalTok{x\_values }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{6}\NormalTok{, }\DecValTok{6}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{1000}\NormalTok{)}
+\NormalTok{y\_values }\OtherTok{\textless{}{-}} \FunctionTok{dt}\NormalTok{(x\_values, }\AttributeTok{df =}\NormalTok{ df\_param)}
+\NormalTok{df\_plot }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x\_values, }\AttributeTok{y =}\NormalTok{ y\_values)}
+
+\CommentTok{\# 2. Tính toán VaR và ES theo lý thuyết}
+\CommentTok{\# VaR là phân vị thứ 5\% (0.05) của phân phối lợi nhuận}
+\NormalTok{VaR\_value }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha, }\AttributeTok{df =}\NormalTok{ df\_param) }
+
+\CommentTok{\# ES là trung bình của phần đuôi bên trái VaR}
+\CommentTok{\# Công thức tích phân số để tính ES: (1/alpha) * integral({-}Inf to VaR) of x*f(x) dx}
+\CommentTok{\# Hoặc dùng hàm mô phỏng đơn giản:}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{simulated\_returns }\OtherTok{\textless{}{-}} \FunctionTok{rt}\NormalTok{(}\DecValTok{1000000}\NormalTok{, }\AttributeTok{df =}\NormalTok{ df\_param)}
+\NormalTok{ES\_value }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(simulated\_returns[simulated\_returns }\SpecialCharTok{\textless{}}\NormalTok{ VaR\_value])}
+
+\CommentTok{\# 3. Vẽ đồ thị}
+\FunctionTok{ggplot}\NormalTok{(df\_plot, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{y =}\NormalTok{ y)) }\SpecialCharTok{+}
+  \CommentTok{\# Vẽ đường phân phối}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{size =} \FloatTok{1.2}\NormalTok{, }\AttributeTok{color =} \StringTok{"navy"}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Tô màu vùng đuôi rủi ro (Vùng lỗ vượt quá VaR)}
+  \FunctionTok{geom\_area}\NormalTok{(}\AttributeTok{data =} \FunctionTok{subset}\NormalTok{(df\_plot, x }\SpecialCharTok{\textless{}}\NormalTok{ VaR\_value), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ y), }\AttributeTok{fill =} \StringTok{"red"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.4}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Vẽ đường VaR}
+  \FunctionTok{geom\_vline}\NormalTok{(}\AttributeTok{xintercept =}\NormalTok{ VaR\_value, }\AttributeTok{color =} \StringTok{"darkred"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }\AttributeTok{x =}\NormalTok{ VaR\_value, }\AttributeTok{y =} \FloatTok{0.35}\NormalTok{, }\AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"VaR (95\%)}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }\FunctionTok{round}\NormalTok{(VaR\_value, }\DecValTok{2}\NormalTok{)), }
+           \AttributeTok{color =} \StringTok{"darkred"}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{vjust =} \DecValTok{0}\NormalTok{, }\AttributeTok{hjust =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Vẽ đường ES}
+  \FunctionTok{geom\_vline}\NormalTok{(}\AttributeTok{xintercept =}\NormalTok{ ES\_value, }\AttributeTok{color =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dotted"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }\AttributeTok{x =}\NormalTok{ ES\_value, }\AttributeTok{y =} \FloatTok{0.25}\NormalTok{, }\AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"ES (95\%)}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }\FunctionTok{round}\NormalTok{(ES\_value, }\DecValTok{2}\NormalTok{)), }
+           \AttributeTok{color =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{vjust =} \DecValTok{0}\NormalTok{, }\AttributeTok{hjust =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Chú thích vùng đuôi}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }\AttributeTok{x =} \SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\AttributeTok{y =} \FloatTok{0.05}\NormalTok{, }\AttributeTok{label =} \StringTok{"Vùng Thua lỗ}\SpecialCharTok{\textbackslash{}n}\StringTok{(Tail Loss)"}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Trang trí}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"So sánh VaR và Expected Shortfall (ES)"}\NormalTok{,}
+    \AttributeTok{subtitle =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"Phân phối Student\textquotesingle{}s t (df="}\NormalTok{, df\_param, }\StringTok{"). ES nằm sâu hơn về phía đuôi lỗ so với VaR."}\NormalTok{),}
+    \AttributeTok{x =} \StringTok{"Lợi nhuận / Thua lỗ (Returns)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Mật độ xác suất"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{14}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+        \AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H2.1.png}}
+
+\textbf{Diễn giải biểu đồ:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Trục hoành:} Biểu diễn lợi suất. Càng về bên trái (số âm lớn),
+  mức lỗ càng nặng.
+\item
+  \textbf{Đường gạch đứt màu đỏ (VaR):} Đây là ranh giới phân chia giữa
+  ``những ngày bình thường'' (95\% bên phải) và ``những ngày tồi tệ''
+  (5\% bên trái). Tại độ tin cậy 95\%, VaR xấp xỉ -2.13. Nghĩa là xác
+  suất lỗ lớn hơn 2.13 là 5\%.
+\item
+  \textbf{Vùng tô màu đỏ:} Đại diện cho 5\% kịch bản tồi tệ nhất. VaR
+  không quan tâm chuyện gì xảy ra trong vùng này.
+\item
+  \textbf{Đường chấm bi màu xanh (ES):} Đây là \textbf{trọng tâm} của
+  vùng màu đỏ. ES xấp xỉ -3.38. Điều này có nghĩa là: \emph{``Nếu ngày
+  mai là một ngày tồi tệ (rơi vào nhóm 5\% xấu nhất), thì trung bình
+  chúng ta sẽ lỗ khoảng 3.38''}.
+\item
+  \textbf{Kết luận:} ES luôn có giá trị tuyệt đối lớn hơn VaR
+  (\(|ES| > |VaR|\)). ES phản ánh trung thực hơn mức độ nghiêm trọng của
+  rủi ro đuôi.
+\end{itemize}
+
+\section{2.2. Các Phương pháp Tính toán
+VaR/ES}\label{cuxe1c-phux1b0ux1a1ng-phuxe1p-tuxednh-touxe1n-vares}
+
+Biết định nghĩa VaR là một chuyện, nhưng làm thế nào để tính ra con số
+đó từ một mớ dữ liệu hỗn độn lại là chuyện khác. Trong thực tế, có ba
+phương pháp tiếp cận chính để ước lượng VaR và ES. Mỗi phương pháp giống
+như một lăng kính khác nhau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Phương pháp Tham số} (Parametric Method): Dùng công thức toán
+  học (Giả định hình dáng phân phối).
+\item
+  \textbf{Mô phỏng Lịch sử} (Historical Simulation): Dùng dữ liệu quá
+  khứ (Giả định lịch sử lặp lại).
+\item
+  \textbf{Mô phỏng Monte Carlo} (Monte Carlo Simulation): Dùng máy tính
+  tạo ra hàng ngàn kịch bản khác nhau với một quy luật được chọn trước.
+\end{enumerate}
+
+\subsection{2.2.1. Phương pháp tham
+số}\label{phux1b0ux1a1ng-phuxe1p-tham-sux1ed1}
+
+\emph{Còn được gọi là phương pháp Phương sai - Hiệp phương sai
+(Variance-Covariance Method).}
+
+\textbf{Cơ chế:} Phương pháp này giả định rằng tỷ suất sinh lợi của danh
+mục tuân theo một phân phối xác suất cụ thể đã biết trước (thường là
+phân phối Chuẩn hoặc Student). Khi đó, VaR chỉ đơn giản là một công thức
+toán học dựa trên tham số của các phân phối tương ứng, \(\mu\) và
+\(\sigma\) đối với phân phối chuẩn và \(\nu\) (bậc tự do) đối với phân
+phối student.
+
+\textbf{Công thức tính VaR đối với phân phối chuẩn:}
+\[VaR_{\alpha} = \mu + \sigma \cdot z_{\alpha}\] Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mu\): Tỷ suất sinh lợi kỳ vọng của danh mục.
+\item
+  \(\sigma\): Độ lệch chuẩn của danh mục.
+\item
+  \(z_{\alpha}\): Giá trị tới hạn (critical value) từ bảng phân phối
+  chuẩn tắc (ví dụ: với độ tin cậy 95\%, \(z_{0.05} \approx -1.645\)).
+\end{itemize}
+
+\textbf{Công thức tính VaR đối với phân phối Student - cho trường hợp
+đuôi dày):}
+\[VaR_{\alpha} = \mu + \sigma \cdot t_{\alpha, \nu} \cdot \sqrt{\frac{\nu-2}{\nu}}\]
+Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mu\): Tỷ suất sinh lợi trung bình của danh mục.
+\item
+  \(\sigma\): Độ lệch chuẩn của danh mục.
+\item
+  \(t_{\alpha, \nu}\): Giá trị tới hạn (critical value) từ bảng phân
+  phối Student's t ứng với độ tin cậy \(\alpha\) và bậc tự do \(\nu\).
+\item
+  \(\nu\): Bậc bậc tự do (degrees of freedom) của phân phối t.
+\end{itemize}
+
+Trong công thức này \(\sqrt{\frac{\nu-2}{\nu}}\) gọi là hệ số điều
+chỉnh.
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} ``Đây là phương pháp `Nhanh và Gọn'. Chỉ
+cần biết Mean và độ biến động (Volatility) là tính ra ngay VaR. Các báo
+cáo rủi ro hàng ngày (Risk Dashboard) thường dùng cách này vì tốc độ xử
+lý nhanh. Tuy nhiên, hãy cẩn thận: nếu thị trường không tuân theo hình
+chuông (phân phối chuẩn) mà có đuôi dày, phương pháp này sẽ đánh giá
+thấp rủi ro một cách nguy hiểm.''
+\end{quote}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ - Tính VaR cho danh mục đầu tư}]
+
+\textbf{Thông tin về danh mục:} Bạn quản lý một danh mục trị giá
+\textbf{10 tỷ VNĐ} gồm 3 cổ phiếu (HPG, FPT, MWG). Dựa trên dữ liệu quá
+khứ, chúng ta đã tính toán được các thông số cốt lõi sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Độ lệch chuẩn danh mục (\(\sigma_p\)):} \(\mathbf{1.8415\%}\)
+  (đã tính ở phần trước).
+\item
+  \textbf{Tỷ suất sinh lợi trung bình (\(\mu\)):} Giả định bằng
+  \(\mathbf{0\%}\) (để thận trọng).
+\item
+  \textbf{Yêu cầu:} Tính VaR 1 ngày với độ tin cậy \textbf{99\%} cho 2
+  kịch bản sau:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kịch bản A:} Giả định thị trường bình ổn (phân phối chuẩn).
+\item
+  \textbf{Kịch bản B:} Giả định thị trường có biến động mạnh/đuôi dày
+  (phân phối Student với bậc tự do \(\nu = 4\)).
+\end{itemize}
+
+\end{tcolorbox}
+
+\textbf{Kịch bản A: Phân phối chuẩn}
+
+Công thức: \[VaR^{Norm} = \sigma_p \times z_{0.99}\]
+
+\begin{itemize}
+\tightlist
+\item
+  Tra bảng chuẩn tắc (Z-table) với độ tin cậy 99\% (đuôi 1\%):
+  \(z_{0.01} \approx \mathbf{-2.326}\).
+\item
+  Tính VaR:
+  \[VaR^{Norm}_{\%} = 1.8415\% \times (-2.326) \approx \mathbf{-4.28\%}\]
+  \[VaR^{Norm}_{\$} = 10 \text{ tỷ} \times (-4.28\%) = \mathbf{-428 \text{ triệu VNĐ}}\]
+\end{itemize}
+
+\textbf{Kịch bản B: Phân phối student} với bậc tự do \(\nu = 4\).
+
+Công thức:
+\[VaR^{Student} = \sigma_p \times t_{0.99, 4} \times \sqrt{\frac{\nu-2}{\nu}}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tra bảng t:} Với độ tin cậy 99\% và \(df=4\), giá trị tới hạn
+  là \(t_{0.01, 4} \approx \mathbf{-3.747}\). \emph{(Lưu ý: \(|-3.747|\)
+  lớn hơn nhiều so với \(|-2.326|\) của phân phối chuẩn, thể hiện đuôi
+  dày).}
+\item
+  \textbf{Tính Hệ số điều chỉnh (Scaling Factor):}
+  \[\text{Scale} = \sqrt{\frac{4-2}{4}} = \sqrt{0.5} \approx \mathbf{0.7071}\]
+\item
+  \textbf{Tính VaR:}
+  \[VaR^{Student}_{\%} = 1.8415\% \times (-3.747) \times 0.7071 \approx \mathbf{-4.88\%}\]
+  \[VaR^{Student}_{\$} = 10 \text{ tỷ} \times (-4.88\%) = \mathbf{-488 \text{ triệu VNĐ}}\]
+\end{itemize}
+
+\textbf{Bước 2: So sánh và Nhận xét}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2083}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2083}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2083}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2083}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phương pháp
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Z/t-score
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Hệ số điều chỉnh
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+VaR Tương đối (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+VaR Tuyệt đối (VNĐ)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Phân phối Chuẩn} & -2.326 & 1.000 & \textbf{-4.28\%} &
+\textbf{-428 triệu} \\
+\textbf{Phân phối Student's t} & -3.747 & 0.707 & \textbf{-4.88\%} &
+\textbf{-488 triệu} \\
+\textbf{Chênh lệch} & & & \textbf{0.60\%} & \textbf{60 triệu} \\
+\end{longtable}
+
+\begin{quote}
+\textbf{Góc nhìn quản trị rủi ro:} Nếu bạn tin vào sách giáo khoa cũ
+(phân phối chuẩn), bạn sẽ báo cáo với sếp rằng cần dự phòng \textbf{428
+triệu}. Nhưng thực tế thị trường có ``đuôi dày'' (student). Rủi ro thực
+sự là \textbf{488 triệu}. \(\rightarrow\) bạn đang \textbf{thiếu hụt vốn
+60 triệu} (khoảng 14\%). Trong những đợt khủng hoảng, con số chênh lệch
+này chính là nguyên nhân khiến các định chế tài chính mất thanh khoản.
+\end{quote}
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H2.2.1.png}}
+Việ tính toán trên có thể được thực hiện bằng R như sau:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Thông số đầu vào}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FloatTok{10e9}         \CommentTok{\# 10 tỷ VNĐ}
+\NormalTok{sigma\_p }\OtherTok{\textless{}{-}} \FloatTok{0.018415} \CommentTok{\# 1.8415\% (Đã tính từ ví dụ trước)}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FloatTok{0.99}     \CommentTok{\# Độ tin cậy 99\%}
+\NormalTok{nu }\OtherTok{\textless{}{-}} \DecValTok{4}           \CommentTok{\# Bậc tự do (Mô phỏng đuôi dày)}
+\NormalTok{prob }\OtherTok{\textless{}{-}} \DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha }\CommentTok{\# 0.01 (Đuôi 1\%)}
+
+\CommentTok{\# 2. Tính VaR Phân phối Chuẩn (Normal)}
+\NormalTok{z\_score }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(prob) }\CommentTok{\# \textasciitilde{} {-}2.326}
+\NormalTok{VaR\_Normal\_pct }\OtherTok{\textless{}{-}}\NormalTok{ sigma\_p }\SpecialCharTok{*}\NormalTok{ z\_score}
+\NormalTok{VaR\_Normal\_val }\OtherTok{\textless{}{-}}\NormalTok{ VaR\_Normal\_pct }\SpecialCharTok{*}\NormalTok{ P}
+
+\CommentTok{\# 3. Tính VaR Phân phối Student\textquotesingle{}s t}
+\NormalTok{t\_score }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(prob, }\AttributeTok{df =}\NormalTok{ nu) }\CommentTok{\# \textasciitilde{} {-}3.747}
+\NormalTok{scaling\_factor }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{((nu }\SpecialCharTok{{-}} \DecValTok{2}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ nu) }\CommentTok{\# \textasciitilde{} 0.707}
+\NormalTok{VaR\_Student\_pct }\OtherTok{\textless{}{-}}\NormalTok{ sigma\_p }\SpecialCharTok{*}\NormalTok{ t\_score }\SpecialCharTok{*}\NormalTok{ scaling\_factor}
+\NormalTok{VaR\_Student\_val }\OtherTok{\textless{}{-}}\NormalTok{ VaR\_Student\_pct }\SpecialCharTok{*}\NormalTok{ P}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2.2.2. Phương pháp mô phỏng lịch
+sử}\label{phux1b0ux1a1ng-phuxe1p-muxf4-phux1ecfng-lux1ecbch-sux1eed}
+
+\textbf{Cơ chế:} Phương pháp này không quan tâm đến các giả định về phân
+phối hay công thức tính toán. Nó giả định rằng những gì đã xảy ra trong
+quá khứ là bản đại diện hoàn hảo cho tương lai.
+
+\textbf{Quy trình thực hiện:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Thu thập chuỗi tỷ suất sinh lợi lịch sử của danh mục (ví dụ: 500 ngày
+  gần nhất).
+\item
+  Sắp xếp các lợi suất này từ thấp nhất (lỗ nặng nhất) đến cao nhất (lãi
+  lớn nhất).
+\item
+  VaR với độ tin cậy \(\alpha\) chính là con số nằm ở vị trí phân vị thứ
+  \((1-\alpha)\).
+\end{enumerate}
+
+\textbf{Ví dụ:} Nếu bạn có 100 ngày dữ liệu. Bạn muốn tính VaR 95\% (tức
+là phân vị 5\% tồi tệ nhất). Bạn chỉ cần lấy giá trị lỗ lớn thứ 5 trong
+dãy số đã sắp xếp.
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} ``Phương pháp này rất trực quan và dễ
+giải thích với hội đồng quản trị: \emph{`Chúng ta dự báo rủi ro dựa trên
+những gì đã thực sự xảy ra trong quá khứ'}. Nó tự động nắm bắt được
+`đuôi dày' và các sự kiện cực đoan đã từng xuất hiện. Nhưng điểm yếu
+chết người là: Nếu tương lai xuất hiện một cuộc khủng hoảng chưa từng có
+trong lịch sử (như Covid-19), phương pháp này sẽ hoàn toàn bị động (điều
+này giống như việc chúng ta nhìn kiếng chiếu hậu để lái xe).''
+\end{quote}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ - Tính VaR bằng phương pháp mô phỏng lịch sử}]
+
+\textbf{Kịch bản:} Bạn quản lý một danh mục đầu tư trị giá \textbf{10 tỷ
+VNĐ}. Thay vì dùng công thức phức tạp hay giả định phân phối chuẩn, bạn
+quyết định dùng phương pháp mô phỏng lịch sử với các tham số sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Cửa sổ lịch sử (\(N\)):} \textbf{100 ngày} giao dịch gần nhất.
+\item
+  \textbf{Độ tin cậy (\(\alpha\)):} \textbf{95\%}.
+\end{enumerate}
+
+\end{tcolorbox}
+
+\textbf{Bước 1: Thu thập và Sắp xếp dữ liệu}
+
+Bạn thu thập dữ liệu và tính toán tỷ suất sinh lợi của 100 ngày vừa qua
+và sắp xếp theo thứ tự từ thấp đến cao (từ lỗ nặng nhất đến lãi cao
+nhất). Dưới đây là bảng trích xuất \textbf{5 ngày tồi tệ nhất} trong
+khoảng thời gian 100 ngày:
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Thứ hạng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ngày
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Tỷ suất sinh lợi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diễn giải
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{1} & 25/09/2023 & \textbf{-6.5\%} & Ngày thị trường giảm sâu
+nhất trong kỳ \\
+\textbf{2} & 18/10/2023 & \textbf{-5.2\%} & Tồi tệ thứ 2 \\
+\textbf{3} & 03/10/2023 & \textbf{-4.8\%} & Tồi tệ thứ 3 \\
+\textbf{4} & 22/09/2023 & \textbf{-3.5\%} & Tồi tệ thứ 4 \\
+\textbf{5} & \textbf{17/10/2023} & \textbf{-3.0\%} & \textbf{Tồi tệ thứ
+5 (Ngưỡng VaR 95\%)} \\
+6 & 15/12/2023 & -2.8\% & \ldots{} \\
+\ldots{} & \ldots{} & \ldots{} & \ldots{} \\
+\end{longtable}
+
+\textbf{Bước 2: Xác định vị trí VaR} Với độ tin cậy 95\% (mức rủi ro
+5\%), vị trí lấy mẫu là:
+\[\text{Vị trí} = 100 \text{ quan sát} \times 5\% = \mathbf{5}\]
+\(\rightarrow\) Chúng ta lấy giá trị lợi suất tại \textbf{Thứ hạng 5}.
+
+\textbf{Bước 3: Xác định kết quả}
+
+\begin{itemize}
+\item
+  \textbf{VaR Tương đối (\(VaR_{\%}\)):} Nhìn vào bảng, giá trị ở dòng
+  thứ 5 là \textbf{-3.0\%}. \[VaR_{\%} = \mathbf{-3.0\%}\]
+\item
+  \textbf{VaR Tuyệt đối (\(VaR_{\$}\)):}
+  \[VaR_{\$} = 10 \text{ tỷ} \times (-3.0\%) = \mathbf{-300 \text{ triệu VNĐ}}\]
+\end{itemize}
+
+\begin{quote}
+\textbf{Kết luận:} Dựa trên những biến động thực tế đã xảy ra trong 100
+ngày qua, chúng ta dự báo rằng ngày mai danh mục sẽ không lỗ quá
+\textbf{300 triệu VNĐ} với xác suất 95\%.
+\end{quote}
+
+Quy trình trên có thể thực hiện bằng R như sau:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(quantmod)}
+
+\CommentTok{\# 1. Lấy dữ liệu VNM}
+\CommentTok{\# Lấy đúng 100 ngày giao dịch gần nhất để khớp với ví dụ thủ công}
+\FunctionTok{getSymbols}\NormalTok{(}\StringTok{"VNM"}\NormalTok{, }\AttributeTok{src =} \StringTok{"yahoo"}\NormalTok{, }\AttributeTok{from =} \StringTok{"2023{-}08{-}01"}\NormalTok{, }\AttributeTok{to =} \FunctionTok{Sys.Date}\NormalTok{())}
+\NormalTok{returns }\OtherTok{\textless{}{-}} \FunctionTok{dailyReturn}\NormalTok{(VNM, }\AttributeTok{type =} \StringTok{"log"}\NormalTok{)}
+\NormalTok{returns }\OtherTok{\textless{}{-}} \FunctionTok{tail}\NormalTok{(returns, }\DecValTok{100}\NormalTok{) }\CommentTok{\# Chỉ lấy 100 ngày cuối cùng}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FloatTok{10e9} \CommentTok{\# Vốn 10 tỷ}
+
+\CommentTok{\# 2. Quy trình Sắp xếp (Sorting)}
+\CommentTok{\# Sắp xếp lợi suất từ thấp nhất đến cao nhất}
+\NormalTok{sorted\_returns }\OtherTok{\textless{}{-}} \FunctionTok{sort}\NormalTok{(}\FunctionTok{as.numeric}\NormalTok{(returns))}
+
+\CommentTok{\# 3. Hiển thị "Top 5 ngày tồi tệ nhất" (Giống bảng ví dụ trên)}
+\NormalTok{top\_5\_worst }\OtherTok{\textless{}{-}} \FunctionTok{head}\NormalTok{(sorted\_returns, }\DecValTok{5}\NormalTok{)}
+\FunctionTok{names}\NormalTok{(top\_5\_worst) }\OtherTok{\textless{}{-}} \FunctionTok{paste}\NormalTok{(}\StringTok{"Rank"}\NormalTok{, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{)}
+
+\FunctionTok{print}\NormalTok{(}\StringTok{"{-}{-}{-} 5 MỨC LỢI SUẤT THẤP NHẤT TRONG 100 NGÀY {-}{-}{-}"}\NormalTok{)}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{round}\NormalTok{(top\_5\_worst }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\# In ra \%}
+
+\CommentTok{\# 4. Xác định VaR 95\%}
+\CommentTok{\# Vì N=100, VaR 95\% chính là giá trị ở Rank 5}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FloatTok{0.95}
+\NormalTok{position }\OtherTok{\textless{}{-}} \DecValTok{100} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha) }\CommentTok{\# = 5}
+
+\NormalTok{VaR\_relative }\OtherTok{\textless{}{-}}\NormalTok{ sorted\_returns[position]}
+\NormalTok{VaR\_absolute }\OtherTok{\textless{}{-}}\NormalTok{ P }\SpecialCharTok{*}\NormalTok{ VaR\_relative}
+
+\CommentTok{\# In kết quả}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{{-}{-}{-} KẾT QUẢ VAR (MÔ PHỎNG LỊCH SỬ) {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Vị trí lấy mẫu: Rank"}\NormalTok{, position, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR Tương đối (\%):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(VaR\_relative }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR Tuyệt đối (Tiền):"}\NormalTok{, }\FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(VaR\_absolute, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark=}\StringTok{","}\NormalTok{), }\StringTok{"VNĐ}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2.2.3. Phương pháp mô phỏng monte
+carlo}\label{phux1b0ux1a1ng-phuxe1p-muxf4-phux1ecfng-monte-carlo}
+
+\textbf{Cơ chế:} Thay vì nhìn vào quá khứ, chúng ta dùng máy tính để
+``tưởng tượng'' ra hàng ngàn (hoặc hàng triệu) kịch bản tương lai có thể
+xảy ra với quy trình như sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Đưa ra một giả định về quy luật biến động của giá tài sản (thường là
+  **chuyển động Brown hình học).
+\item
+  Dùng máy tính tạo ra hàng ngàn kịch bản (chuỗi giá ngẫu nhiên) dựa
+  trên quy luật đó.
+\item
+  Tính toán tỷ suất sinh lợi cho từng kịch bản.
+\item
+  Xác định VaR từ phân phối của các kết quả mô phỏng đó.
+\end{enumerate}
+
+\begin{quote}
+\textbf{Góc nhìn của chuyên gia phân tích định lượng:} ``Đây là vũ khí
+hạng nặng. Monte Carlo cho phép chúng ta mô hình hóa những thứ phức tạp
+nhất, ví dụ như các quyền chọn phi tuyến tính hay các trái phiếu có cấu
+trúc lạ. Tuy nhiên, nó chạy rất chậm và kết quả phụ thuộc hoàn toàn vào
+mô hình sinh ngẫu nhiên số ngẫu nhiên.''
+\end{quote}
+
+\begin{tcolorbox}[enhanced jigsaw, opacityback=0, colframe=quarto-callout-important-color-frame, bottomrule=.15mm, breakable, bottomtitle=1mm, rightrule=.15mm, arc=.35mm, left=2mm, toprule=.15mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, titlerule=0mm, colback=white, coltitle=black, opacitybacktitle=0.6, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ví dụ minh họa - Tính VaR bằng phương pháp mô phỏng monte carlo}]
+
+\textbf{Kịch bản:} Vẫn là khoản đầu tư \textbf{10 tỷ VNĐ} vào cổ phiếu
+\textbf{Vinamilk (VNM)}.
+
+\begin{itemize}
+\tightlist
+\item
+  Độ biến động theo ngày: \(\sigma = 2\%\).
+\item
+  Lợi suất kỳ vọng: \(\mu = 0\%\).
+\item
+  \textbf{Mô hình giả định:} Giá cổ phiếu tuân theo \textbf{chuyển động
+  Brown hình học}.
+\end{itemize}
+
+\end{tcolorbox}
+
+Máy tính sẽ tạo một số ngẫu nhiên rất nhiều lần, mỗi số tự nhiên được
+tạo ra chính là một kịch bản của ngày mai.
+
+\textbf{Công thức sinh kịch bản (đơn giản hóa cho 1 ngày):}
+\[R_{sim} = \mu + \sigma \times Z_{random}\] Trong đó \(Z_{random}\) là
+một số ngẫu nhiên được máy tính sinh ra từ phân phối chuẩn tắc
+\(N(0,1)\).
+
+Hãy xem thử \textbf{3 kịch bản} (trong số hàng nghìn kịch bản) mà máy
+tính có thể tạo ra:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Kịch bản 1 (Ngày đẹp trời):} Máy tính sinh ngẫu nhiên số
+  \(Z = 1.2\) (Tin tốt).
+  \(\rightarrow R_1 = 0\% + 2\% \times 1.2 = \mathbf{+2.4\%}\).
+  \(\rightarrow\) Lãi 240 triệu.
+\item
+  \textbf{Kịch bản 2 (Ngày bình thường):} Máy tính sinh ngẫu nhiên số
+  \(Z = -0.1\) (Biến động nhẹ).
+  \(\rightarrow R_2 = 0\% + 2\% \times (-0.1) = \mathbf{-0.2\%}\).
+  \(\rightarrow\) Lỗ 20 triệu.
+\item
+  \textbf{Kịch bản 3 (Ngày thảm họa):} Máy tính sinh ngẫu nhiên số
+  \(Z = -2.5\) (Tin cực xấu).
+  \(\rightarrow R_3 = 0\% + 2\% \times (-2.5) = \mathbf{-5.0\%}\).
+  \(\rightarrow\) \textbf{Lỗ 500 triệu.}
+\end{enumerate}
+
+\textbf{Tính VaR:} Sau khi máy tính chạy xong \textbf{10,000 kịch bản}
+như trên, chúng ta sẽ có một danh sách bao gồm 10,000 mức tỷ suất lợi
+giả lập. Sau đó, làm tương tự phương pháp lịch sử: \textbf{Sắp xếp}
+chúng lại và và lấy giá trị tại mức phân vị \textbf{5\% tồi tệ nhất},
+đây chính là VaR.
+
+Quá trình trên có thể được thực hiện bằng R như sau:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(scales)}
+
+\CommentTok{\# 1. Thông số đầu vào}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FloatTok{10e9}        \CommentTok{\# Vốn 10 tỷ}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FloatTok{0.02}    \CommentTok{\# Độ biến động 2\%}
+\NormalTok{mu }\OtherTok{\textless{}{-}} \DecValTok{0}          \CommentTok{\# Kỳ vọng 0\%}
+\NormalTok{n\_sims }\OtherTok{\textless{}{-}} \DecValTok{10000}  \CommentTok{\# Số lượng kịch bản mô phỏng (Số vũ trụ song song)}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FloatTok{0.95}    \CommentTok{\# Độ tin cậy}
+
+\CommentTok{\# 2. Chạy Mô phỏng (Simulating)}
+\CommentTok{\# Sinh ra 10,000 số ngẫu nhiên Z}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{) }\CommentTok{\# Cố định hạt giống để kết quả không đổi khi chạy lại}
+\NormalTok{Z\_random }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(n\_sims, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{)}
+
+\CommentTok{\# Tính lợi suất giả lập cho từng kịch bản}
+\NormalTok{simulated\_returns }\OtherTok{\textless{}{-}}\NormalTok{ mu }\SpecialCharTok{+}\NormalTok{ sigma }\SpecialCharTok{*}\NormalTok{ Z\_random}
+
+\CommentTok{\# Tính giá trị Lãi/Lỗ (PnL) giả lập}
+\NormalTok{simulated\_pnl }\OtherTok{\textless{}{-}}\NormalTok{ P }\SpecialCharTok{*}\NormalTok{ simulated\_returns}
+
+\CommentTok{\# 3. Tính VaR từ dữ liệu mô phỏng}
+\CommentTok{\# Cắt đuôi 5\% của dữ liệu vừa tạo ra}
+\NormalTok{VaR\_MC\_relative }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(simulated\_returns, }\AttributeTok{probs =} \DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha)}
+\NormalTok{VaR\_MC\_absolute }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(simulated\_pnl, }\AttributeTok{probs =} \DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha)}
+
+\CommentTok{\# In kết quả}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"{-}{-}{-} KẾT QUẢ MONTE CARLO (10,000 KỊCH BẢN) {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR Tương đối (\%):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(VaR\_MC\_relative }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"VaR Tuyệt đối ($):"}\NormalTok{, }\FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(VaR\_MC\_absolute, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark=}\StringTok{","}\NormalTok{), }\StringTok{"VNĐ}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+
+\CommentTok{\# 4. Trực quan hóa "Vũ trụ song song"}
+\NormalTok{df\_sim }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{PnL =}\NormalTok{ simulated\_pnl)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{So sánh 3 Phương pháp Tính
+VaR}\label{so-suxe1nh-3-phux1b0ux1a1ng-phuxe1p-tuxednh-var}
+
+Chúng ta sẽ tính VaR 95\% cho quỹ \textbf{VanEck Vietnam ETF (VNM)} bằng
+cả 3 phương pháp để thấy sự khác biệt trong kết quả ước lượng.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# BƯỚC 1: THIẾT LẬP MÔI TRƯỜNG VÀ TẢI DỮ LIỆU}
+
+\FunctionTok{library}\NormalTok{(quantmod)}
+\FunctionTok{library}\NormalTok{(PerformanceAnalytics)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(scales)}
+
+\CommentTok{\# Tải dữ liệu VanEck Vietnam ETF (VNM) từ Yahoo Finance}
+\CommentTok{\# Lấy dữ liệu đủ dài (2018{-}nay) để bao gồm cả Covid{-}19 và giai đoạn 2022}
+\FunctionTok{getSymbols}\NormalTok{(}\StringTok{"VNM"}\NormalTok{, }\AttributeTok{src =} \StringTok{"yahoo"}\NormalTok{, }\AttributeTok{from =} \StringTok{"2018{-}01{-}01"}\NormalTok{, }\AttributeTok{to =} \FunctionTok{Sys.Date}\NormalTok{())}
+
+\CommentTok{\# Tính lợi suất logarit hàng ngày}
+\NormalTok{returns }\OtherTok{\textless{}{-}} \FunctionTok{dailyReturn}\NormalTok{(VNM, }\AttributeTok{type =} \StringTok{"log"}\NormalTok{)}
+\NormalTok{returns }\OtherTok{\textless{}{-}} \FunctionTok{na.omit}\NormalTok{(returns) }\CommentTok{\# Loại bỏ giá trị NA nếu có}
+
+\CommentTok{\# BƯỚC 2: TÍNH TOÁN VAR THEO 3 PHƯƠNG PHÁP}
+
+\CommentTok{\# Thiết lập tham số}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FloatTok{0.99}          \CommentTok{\# Độ tin cậy 99\% (Để làm lộ rõ đuôi dày)}
+\NormalTok{p }\OtherTok{\textless{}{-}} \DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha         }\CommentTok{\# Mức phân vị 1\%}
+\NormalTok{portfolio\_value }\OtherTok{\textless{}{-}} \FloatTok{1e9} \CommentTok{\# Giả định danh mục 1 tỷ VNĐ}
+
+\CommentTok{\# {-}{-}{-} Phương pháp 1: Tham số (Parametric / Normal VaR) {-}{-}{-}}
+\CommentTok{\# Giả định phân phối Chuẩn}
+\NormalTok{mu }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(returns)}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(returns)}
+\NormalTok{VaR\_Parametric }\OtherTok{\textless{}{-}}\NormalTok{ mu }\SpecialCharTok{+}\NormalTok{ sigma }\SpecialCharTok{*} \FunctionTok{qnorm}\NormalTok{(p)}
+
+\CommentTok{\# {-}{-}{-} Phương pháp 2: Mô phỏng Lịch sử (Historical Simulation) {-}{-}{-}}
+\CommentTok{\# Lấy phân vị thực tế từ dữ liệu quá khứ}
+\NormalTok{VaR\_Historical }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(returns, }\AttributeTok{probs =}\NormalTok{ p)}
+
+\CommentTok{\# {-}{-}{-} Phương pháp 3: Mô phỏng Monte Carlo (Simple) {-}{-}{-}}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{) }\CommentTok{\# Cố định hạt giống ngẫu nhiên để kết quả tái lập được}
+\NormalTok{n\_sims }\OtherTok{\textless{}{-}} \DecValTok{10000}
+\CommentTok{\# Giả lập 10,000 ngày dựa trên phân phối chuẩn}
+\NormalTok{sim\_returns }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(n\_sims, }\AttributeTok{mean =}\NormalTok{ mu, }\AttributeTok{sd =}\NormalTok{ sigma)}
+\NormalTok{VaR\_MonteCarlo }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(sim\_returns, }\AttributeTok{probs =}\NormalTok{ p)}
+
+\CommentTok{\# BƯỚC 3: TỔNG HỢP VÀ HIỂN THỊ KẾT QUẢ SỐ LIỆU}
+
+\NormalTok{results }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Phuong\_Phap =} \FunctionTok{c}\NormalTok{(}\StringTok{"1. Tham số (Normal)"}\NormalTok{, }\StringTok{"2. Lịch sử (Thực tế)"}\NormalTok{, }\StringTok{"3. Monte Carlo (Normal)"}\NormalTok{),}
+  \AttributeTok{VaR\_Percent =} \FunctionTok{c}\NormalTok{(}\FunctionTok{as.numeric}\NormalTok{(VaR\_Parametric), }\FunctionTok{as.numeric}\NormalTok{(VaR\_Historical), }\FunctionTok{as.numeric}\NormalTok{(VaR\_MonteCarlo))}
+\NormalTok{)}
+
+\CommentTok{\# Tính ra tiền}
+\NormalTok{results}\SpecialCharTok{$}\NormalTok{VaR\_VND }\OtherTok{\textless{}{-}}\NormalTok{ results}\SpecialCharTok{$}\NormalTok{VaR\_Percent }\SpecialCharTok{*}\NormalTok{ portfolio\_value}
+
+\CommentTok{\# In bảng kết quả đẹp mắt}
+\FunctionTok{print}\NormalTok{(knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(results, }\AttributeTok{digits =} \DecValTok{4}\NormalTok{, }
+                   \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Phương Pháp"}\NormalTok{, }\StringTok{"VaR (\%)"}\NormalTok{, }\StringTok{"VaR (VNĐ)"}\NormalTok{),}
+                   \AttributeTok{format.args =} \FunctionTok{list}\NormalTok{(}\AttributeTok{big.mark =} \StringTok{","}\NormalTok{),}
+                   \AttributeTok{caption =} \StringTok{"Bảng so sánh kết quả VaR 99\% (1 ngày)"}\NormalTok{))}
+
+\CommentTok{\# In nhận xét nhanh ra màn hình console}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{{-}{-}{-} NHẬN XÉT NHANH {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{diff\_val }\OtherTok{\textless{}{-}} \FunctionTok{abs}\NormalTok{(VaR\_Parametric }\SpecialCharTok{{-}}\NormalTok{ VaR\_Historical)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Chênh lệch giữa Lý thuyết và Thực tế:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(diff\_val }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{4}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Điều này tương đương việc đánh giá sai:"}\NormalTok{, }\FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(diff\_val }\SpecialCharTok{*}\NormalTok{ portfolio\_value, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark=}\StringTok{","}\NormalTok{), }\StringTok{"VNĐ trên danh mục 1 tỷ.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+
+\CommentTok{\# BƯỚC 4: TRỰC QUAN HÓA (VẼ BIỂU ĐỒ)}
+
+\CommentTok{\# 1. Chuyển đổi dữ liệu sang Dataframe để vẽ (Khắc phục lỗi \textquotesingle{}Returns\textquotesingle{} not found)}
+\NormalTok{df\_viz }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\FunctionTok{coredata}\NormalTok{(returns))}
+\CommentTok{\# QUAN TRỌNG: Đặt tên cột tường minh}
+\FunctionTok{colnames}\NormalTok{(df\_viz) }\OtherTok{\textless{}{-}} \StringTok{"Returns"}
+
+\CommentTok{\# 2. Vẽ đồ thị}
+\FunctionTok{ggplot}\NormalTok{(df\_viz, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Returns)) }\SpecialCharTok{+}
+  \CommentTok{\# Lớp 1: Histogram nền}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ ..density..), }\AttributeTok{bins =} \DecValTok{100}\NormalTok{, }\AttributeTok{fill =} \StringTok{"\#E6F3FF"}\NormalTok{, }\AttributeTok{color =} \StringTok{"gray70"}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Lớp 2: Đường mật độ phân phối}
+  \FunctionTok{geom\_density}\NormalTok{(}\AttributeTok{color =} \StringTok{"navy"}\NormalTok{, }\AttributeTok{size =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Lớp 3: Đường VaR Lịch sử (Thực tế {-} Màu Xanh lá)}
+  \FunctionTok{geom\_vline}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{xintercept =}\NormalTok{ VaR\_Historical, }\AttributeTok{color =} \StringTok{"VaR Lịch sử (Thực tế)"}\NormalTok{), }
+             \AttributeTok{linetype =} \StringTok{"solid"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Lớp 4: Đường VaR Tham số (Lý thuyết {-} Màu Đỏ)}
+  \FunctionTok{geom\_vline}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{xintercept =}\NormalTok{ VaR\_Parametric, }\AttributeTok{color =} \StringTok{"VaR Normal (Lý thuyết)"}\NormalTok{), }
+             \AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Lớp 5: Mũi tên và chú thích khoảng chênh lệch (Gap)}
+  \CommentTok{\# Vẽ mũi tên nối 2 đường}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"segment"}\NormalTok{, }\AttributeTok{x =}\NormalTok{ VaR\_Parametric, }\AttributeTok{xend =}\NormalTok{ VaR\_Historical, }
+           \AttributeTok{y =} \DecValTok{5}\NormalTok{, }\AttributeTok{yend =} \DecValTok{5}\NormalTok{, }
+           \AttributeTok{arrow =} \FunctionTok{arrow}\NormalTok{(}\AttributeTok{length =} \FunctionTok{unit}\NormalTok{(}\FloatTok{0.3}\NormalTok{, }\StringTok{"cm"}\NormalTok{)), }\AttributeTok{color =} \StringTok{"purple"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Ghi chú thích}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }\AttributeTok{x =}\NormalTok{ (VaR\_Parametric }\SpecialCharTok{+}\NormalTok{ VaR\_Historical)}\SpecialCharTok{/}\DecValTok{2}\NormalTok{, }\AttributeTok{y =} \DecValTok{8}\NormalTok{, }
+           \AttributeTok{label =} \StringTok{"Khoảng Rủi ro}\SpecialCharTok{\textbackslash{}n}\StringTok{bị bỏ sót (Fat Tail)"}\NormalTok{, }
+           \AttributeTok{color =} \StringTok{"purple"}\NormalTok{, }\AttributeTok{size =} \DecValTok{4}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Trang trí biểu đồ}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{name =} \StringTok{"Chú thích"}\NormalTok{, }
+                     \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"VaR Normal (Lý thuyết)"} \OtherTok{=} \StringTok{"red"}\NormalTok{, }\StringTok{"VaR Lịch sử (Thực tế)"} \OtherTok{=} \StringTok{"darkgreen"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{labels =} \FunctionTok{percent\_format}\NormalTok{()) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Minh họa sự thất bại của Phân phối Chuẩn (Normal VaR)"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Tại độ tin cậy 99\%, mô hình Chuẩn (Đỏ) báo lỗ thấp hơn nhiều so với Thực tế (Xanh).}\SpecialCharTok{\textbackslash{}n}\StringTok{Khoảng cách màu tím chính là rủi ro đuôi dày."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Lợi suất hàng ngày (VNM)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Mật độ xác suất"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{14}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+    \AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{),}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H2.2.png}}
+
+\textbf{Diễn giải kết quả:} Khi chạy đoạn code trên với dữ liệu
+\texttt{VNM}, bạn sẽ quan sát thấy một kết quả rất điển hình trong quản
+trị rủi ro:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{VaR Tham số (Normal VaR):} Đường nét đứt màu đỏ. Con số này
+  thường thấp hơn (về giá trị tuyệt đối), tức là nó báo mức lỗ ít nghiêm
+  trọng hơn. Đó là vì phương pháp này giả định phân phối là hình chuông
+  chuẩn, bỏ qua các sự kiện cực đoan (đuôi dày).
+\item
+  \textbf{VaR Lịch sử (Historical VaR):} Đường nét liền màu xanh lá. Con
+  số này thường lớn hơn (nằm sâu hơn về bên trái), báo mức lỗ nặng hơn.
+  Tại sao? Vì dữ liệu lịch sử của \texttt{VNM} đã ghi nhận những ngày
+  sụt giảm rất mạnh (ví dụ đợt Covid-19 hay đợt sụt giảm 2022). Phương
+  pháp này ``nhớ'' được các sự kiện đó.
+\item
+  \textbf{Kết luận quan trọng:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Nếu bạn dùng \textbf{VaR Tham số (Normal)} để báo cáo vốn, bạn có
+    thể đang \textbf{đánh giá thấp rủi ro} (Underestimating Risk).
+  \item
+    \textbf{VaR Lịch sử} trong trường hợp này là một thước đo thận trọng
+    và thực tế hơn, vì nó phản ánh đúng bản chất ``đuôi dày'' của thị
+    trường Việt Nam.
+  \end{itemize}
+\end{enumerate}
+
+\section{2.3. Mô hình hóa biến động (Volatility
+Modeling)}\label{muxf4-huxecnh-huxf3a-biux1ebfn-ux111ux1ed9ng-volatility-modeling}
+
+Trong các phương pháp tính VaR truyền thống (như chúng ta vừa làm ở mục
+2.2), độ lệch chuẩn (\(\sigma\)) thường được tính toán dựa trên một bộ
+dữ liệu lịch sử nên độ lệch chuẩn này không đổi trong suốt giai đoạn dự
+báo.
+
+Tuy nhiên, chương 1 đã chỉ ra rằng có sự hiện diện của \textbf{``Hiệu
+ứng cụm biến động''} (Volatility Clustering), nghĩa là thị trường có
+những giai đoạn bình lặng và những giai đoạn \textbf{bão tố} xen kẽ
+nhau. Nếu dùng một con số \(\sigma\) trung bình cho cả hai giai đoạn,
+chúng ta sẽ:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Đánh giá quá cao rủi ro trong giai đoạn bình lặng (lãng phí vốn).
+\item
+  Đánh giá quá thấp rủi ro trong giai đoạn bão tố (nguy cơ phá sản).
+\end{enumerate}
+
+Để khắc phục điều này, chúng ta cần các mô hình thuộc họ
+\textbf{ARCH/GARCH} sẽ được trình như bên dưới đây.
+
+\subsection{2.3.1. Mô hình GARCH}\label{muxf4-huxecnh-garch}
+
+\textbf{Ý tưởng cốt lõi:}Biến động của ngày hôm nay (\(\sigma_t^2\)) phụ
+thuộc vào:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Biến động dài hạn của thị trường (\(\omega\)).
+\item
+  Thông tin mới nhất hay cú sốc của ngày hôm qua
+  (\(\varepsilon_{t-1}^2\) - thành phần ARCH).
+\item
+  Dự báo biến động của chính ngày hôm qua (\(\sigma_{t-1}^2\) - thành
+  phần GARCH, hay ``ký ức'' của thị trường).
+\end{enumerate}
+
+\textbf{Mô hình GARCH(1,1) tiêu chuẩn:} Đây là mô hình phổ biến nhất
+trong tài chính (``The Workhorse of Finance''):
+
+\[\sigma_t^2 = \omega + \alpha \cdot \varepsilon_{t-1}^2 + \beta \cdot \sigma_{t-1}^2\]
+
+Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\alpha\) (Alpha): Đo lường phản ứng với tin tức mới. \(\alpha\) càng
+  lớn, thị trường càng ``giật mình'' mạnh trước các cú sốc.
+\item
+  \(\beta\) (Beta): Đo lường tính bền vững (persistence). \(\beta\) càng
+  lớn, các cú sốc càng lâu tan (biến động kéo dài).
+\item
+  Điều kiện dừng: \(\alpha + \beta < 1\). Tổng \((\alpha + \beta)\) càng
+  gần 1, tính bền vững càng cao.
+\end{itemize}
+
+\begin{quote}
+\textbf{Góc nhìn Nhà quản trị:} ``Hãy tưởng tượng GARCH giống như dự báo
+thời tiết. Nếu hôm qua bão to (biến động lớn), khả năng cao hôm nay biển
+vẫn còn động. GARCH giúp chúng ta cập nhật mức độ rủi ro hàng ngày. Khi
+thị trường bắt đầu nổi sóng, GARCH sẽ lập tức nâng mức VaR lên để cảnh
+báo, thay vì chờ đợi trung bình 100 ngày phản ánh điều đó.''
+\end{quote}
+
+\subsection{2.3.2. Mô hình GARCH Phi đối xứng (Asymmetric
+GARCH)}\label{muxf4-huxecnh-garch-phi-ux111ux1ed1i-xux1ee9ng-asymmetric-garch}
+
+Mô hình GARCH(1,1) tiêu chuẩn coi tin tốt và tin xấu có tác động như
+nhau (đối xứng). Nhưng Chương 1 đã chỉ ra \textbf{``Hiệu ứng đòn bẩy''}:
+Tin xấu thường gây biến động mạnh hơn.
+
+Để nắm bắt điều này, chúng ta sử dụng các biến thể nâng cao:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{EGARCH (Exponential GARCH):} Mô hình hóa logarit của phương
+  sai, cho phép bắt được các tác động bất đối xứng.
+\item
+  \textbf{GJR-GARCH:} Thêm một biến giả (dummy variable) để trọng số hóa
+  các cú sốc âm (tin xấu) nặng hơn các cú sốc dương.
+\end{itemize}
+
+\subsection{2.3.3. VaR Động (Dynamic
+VaR)}\label{var-ux111ux1ed9ng-dynamic-var}
+
+Khi đã có chuỗi \(\sigma_t\) dự báo từ GARCH, chúng ta có thể tính VaR
+cho từng ngày trong quá khứ và tương lai:
+
+\[VaR_{t+1} = \mu_{t+1} + \sigma_{t+1} \cdot z_{\alpha}\]
+
+Kết quả là một đường VaR linh hoạt, ``uốn lượn'' theo diễn biến thị
+trường, bám sát các cụm biến động.
+
+\subsection{Thực hành R: Xây dựng Mô hình GARCH và VaR
+Động}\label{thux1ef1c-huxe0nh-r-xuxe2y-dux1ef1ng-muxf4-huxecnh-garch-vuxe0-var-ux111ux1ed9ng}
+
+Chúng ta sẽ sử dụng thư viện \textbf{\texttt{rugarch}} - thư viện mạnh
+mẽ nhất trong R để phân tích GARCH. Chúng ta vẫn tiếp tục với dữ liệu
+\textbf{VNM ETF}.
+
+\emph{(Lưu ý: Bạn có thể cần cài đặt gói này:
+\texttt{install.packages("rugarch")})}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(quantmod)}
+\FunctionTok{library}\NormalTok{(rugarch) }\CommentTok{\# Thư viện chuyên dụng cho GARCH}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\CommentTok{\# 1. Chuẩn bị dữ liệu (Tiếp tục sử dụng VNM từ phần trước)}
+\CommentTok{\# Đảm bảo biến \textquotesingle{}returns\textquotesingle{} đã có từ các bước trước}
+\CommentTok{\# Nếu chưa có, chạy lại:}
+\CommentTok{\# getSymbols("VNM", src="yahoo", from="2020{-}01{-}01", to="2023{-}12{-}31")}
+\CommentTok{\# returns \textless{}{-} dailyReturn(VNM, type="log")}
+
+\CommentTok{\# 2. Thiết lập Cấu trúc Mô hình (Model Specification)}
+\CommentTok{\# Chúng ta chọn mô hình GARCH(1,1) cơ bản}
+\CommentTok{\# Phân phối sai số: \textquotesingle{}sstd\textquotesingle{} (Skewed Student{-}t) để bắt cả Đuôi dày và Độ lệch}
+\NormalTok{spec }\OtherTok{\textless{}{-}} \FunctionTok{ugarchspec}\NormalTok{(}
+  \AttributeTok{variance.model =} \FunctionTok{list}\NormalTok{(}\AttributeTok{model =} \StringTok{"sGARCH"}\NormalTok{, }\AttributeTok{garchOrder =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)),}
+  \AttributeTok{mean.model =} \FunctionTok{list}\NormalTok{(}\AttributeTok{armaOrder =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{include.mean =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{distribution.model =} \StringTok{"sstd"} 
+\NormalTok{)}
+
+\CommentTok{\# 3. Ước lượng mô hình (Fitting)}
+\NormalTok{garch\_fit }\OtherTok{\textless{}{-}} \FunctionTok{ugarchfit}\NormalTok{(}\AttributeTok{spec =}\NormalTok{ spec, }\AttributeTok{data =}\NormalTok{ returns)}
+
+\CommentTok{\# Xem kết quả ước lượng}
+\CommentTok{\# Chú ý các tham số alpha1 và beta1 trong bảng kết quả}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{coef}\NormalTok{(garch\_fit))}
+
+\CommentTok{\# 4. Trích xuất chuỗi biến động (Sigma) và tính VaR Động}
+\CommentTok{\# Lấy chuỗi độ lệch chuẩn điều kiện (Conditional Sigma)}
+\NormalTok{sigma\_t }\OtherTok{\textless{}{-}} \FunctionTok{sigma}\NormalTok{(garch\_fit)}
+
+\CommentTok{\# Tính VaR 99\% Động}
+\CommentTok{\# VaR\_t = Mean + Sigma\_t * Quantile(0.01) của phân phối sstd}
+\CommentTok{\# rugarch hỗ trợ tính toán quantile tự động qua hàm \textquotesingle{}quantile\textquotesingle{}}
+\NormalTok{var\_99\_dynamic }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(garch\_fit, }\AttributeTok{probs =} \FloatTok{0.01}\NormalTok{)}
+
+\CommentTok{\# 5. Trực quan hóa}
+\CommentTok{\# Tạo dataframe để vẽ}
+\NormalTok{df\_plot }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{Date =} \FunctionTok{index}\NormalTok{(returns),}
+  \AttributeTok{Returns =} \FunctionTok{coredata}\NormalTok{(returns),}
+  \AttributeTok{VaR\_Dynamic =} \FunctionTok{as.numeric}\NormalTok{(var\_99\_dynamic)}
+\NormalTok{)}
+\FunctionTok{colnames}\NormalTok{(df\_plot) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Date"}\NormalTok{, }\StringTok{"Returns"}\NormalTok{, }\StringTok{"VaR\_Dynamic"}\NormalTok{)}
+
+\FunctionTok{ggplot}\NormalTok{(df\_plot, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Date)) }\SpecialCharTok{+}
+  \CommentTok{\# Vẽ chuỗi lợi suất (Màu xám)}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ Returns), }\AttributeTok{color =} \StringTok{"gray70"}\NormalTok{, }\AttributeTok{size =} \FloatTok{0.5}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Vẽ điểm vi phạm (Nơi lỗ thực tế vượt quá VaR)}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{data =} \FunctionTok{subset}\NormalTok{(df\_plot, Returns }\SpecialCharTok{\textless{}}\NormalTok{ VaR\_Dynamic),}
+             \FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ Returns), }\AttributeTok{color =} \StringTok{"red"}\NormalTok{, }\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Vẽ đường VaR Động (Màu Xanh đậm)}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ VaR\_Dynamic), }\AttributeTok{color =} \StringTok{"darkblue"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Trang trí}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Mô hình VaR Động (GARCH{-}based VaR)"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Đường VaR (Xanh) tự động mở rộng khi thị trường biến động (Covid{-}19, 2022)}\SpecialCharTok{\textbackslash{}n}\StringTok{và thu hẹp khi thị trường bình ổn."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =} \StringTok{"Lợi suất / VaR"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{14}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+    \AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{),}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{./images/H2.3.png}}
+
+\textbf{Diễn giải Code và Kết quả:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{ugarchspec}}: Đây là bước thiết kế bản vẽ cho mô hình.
+  Chúng ta chọn \texttt{sGARCH} (Standard GARCH) và phân phối
+  \texttt{sstd} (Student-t có độ lệch) vì chúng ta biết dữ liệu tài
+  chính có đuôi dày và lệch.
+\item
+  \textbf{\texttt{ugarchfit}}: Máy tính tìm ra bộ tham số
+  (\(\omega, \alpha, \beta\)) tối ưu nhất khớp với dữ liệu VNM.
+\item
+  \textbf{Kết quả đồ thị}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Đường màu xanh (VaR Động):} Khác hẳn với đường thẳng cố định
+    của VaR Tĩnh. Đường này ``nhảy múa'' theo thị trường.
+  \item
+    \textbf{Giai đoạn Covid-19 (Đầu 2020):} Đường xanh cắm sâu xuống
+    dưới (VaR tăng vọt) để phản ánh rủi ro cực độ.
+  \item
+    \textbf{Giai đoạn 2021:} Khi thị trường êm ả, đường xanh co lại gần
+    số 0 hơn.
+  \item
+    \textbf{Các chấm đỏ:} Là những ngày ``vỡ VaR'' (VaR Breach). Mặc dù
+    đã dùng mô hình động, thỉnh thoảng thị trường vẫn gây bất ngờ, nhưng
+    số lượng điểm đỏ sẽ ít hơn và được kiểm soát tốt hơn so với mô hình
+    tĩnh.
+  \end{itemize}
+\end{enumerate}
+
+\section{2.4. Tóm tắt nội dung
+chương}\label{tuxf3m-tux1eaft-nux1ed9i-dung-chux1b0ux1a1ng-1}
+
+Chương 2 đã trang bị cho bạn những công cụ định lượng quan trọng nhất để
+đo lường rủi ro thị trường với những nội dung chính sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Từ định tính sang định lượng:} Chúng ta đã chuyển hóa sự lo
+  ngại mơ hồ về rủi ro thành hai con số cụ thể:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{VaR} (Value-at-Risk): Ngưỡng lỗ tối đa với độ tin cậy
+    \(\alpha\). (Ví dụ: ``99\% chắc chắn không lỗ quá 10 tỷ'').
+  \item
+    \textbf{ES} (Expected Shortfall): Mức lỗ trung bình nếu thảm họa xảy
+    ra. (Ví dụ: ``Nếu vỡ trận, trung bình sẽ lỗ 15 tỷ'').
+  \end{itemize}
+\item
+  \textbf{Ba phương pháp tính VaR:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Phương pháp tham số}: Nhanh, gọn, nhưng dễ sai nếu giả định
+    phân phối chuẩn gặp phải ``đuôi dày''.
+  \item
+    \emph{Phương pháp mô phỏng lịch sử}: Thực tế, bắt được đuôi dày,
+    nhưng thụ động (phụ thuộc dữ liệu quá khứ).
+  \item
+    \emph{Phương pháp mô phỏng monte carlo:} Linh hoạt nhất, xử lý được
+    các cấu trúc phức tạp, nhưng tốn kém tài nguyên tính toán.
+  \end{itemize}
+\item
+  \textbf{Sự chuyển dịch từ tĩnh sang Động:} Rủi ro không đứng yên.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Biến động thị trường có tính chất chia cụm (Volatility Clustering).
+  \item
+    Mô hình \textbf{GARCH} giúp dự báo sự biến động (thay đổi) của độ
+    lệch chuẩn theo thời gian (\(\sigma_t\)), từ đó tạo ra đường
+    \textbf{VaR động} bám sát nhịp đập thị trường.
+  \end{itemize}
+\end{enumerate}
+
+\section{2.5 Case studies}\label{case-studies-1}
+
+Bộ Case Study này được chia làm 2 nhóm: \textbf{Nhóm thảo luận} để rèn
+tư duy quản trị, và \textbf{Nhóm thực hành} để rèn kỹ năng mô hình hóa
+với R.
+
+\subsection{PHẦN A: CASE STUDY THẢO LUẬN \& TƯ DUY QUẢN TRỊ (ĐỊNH
+TÍNH)}\label{phux1ea7n-a-case-study-thux1ea3o-luux1eadn-tux1b0-duy-quux1ea3n-trux1ecb-ux111ux1ecbnh-tuxednh}
+
+\textbf{Case 1: ``Ngày Thứ Hai Đen Tối'' (1987) -- Sự sụp đổ của Phân
+phối Chuẩn} * \textbf{Bối cảnh:} Ngày 19/10/1987, chỉ số Dow Jones giảm
+\textbf{22.6\%} chỉ trong một phiên. Nếu tính theo độ lệch chuẩn lịch sử
+lúc đó, đây là một sự kiện \textbf{20-Sigma}. * \textbf{Vấn đề:} Theo
+phân phối chuẩn, một sự kiện 20-Sigma có xác suất xảy ra là \(1\) trên
+\(10^{50}\) năm (lâu hơn tuổi thọ vũ trụ). Nhưng nó đã xảy ra. *
+\textbf{Câu hỏi thảo luận:} 1. Tại sao các mô hình quản trị rủi ro dựa
+trên phân phối chuẩn thời đó (như Portfolio Insurance) lại thất bại hoàn
+toàn? 2. Sự kiện này minh họa cho khái niệm ``Đuôi dày'' (Fat-tail) như
+thế nào?
+
+\textbf{Case 2: Cuộc chuyển đổi lịch sử - Từ VaR sang ES trong Basel
+III} * \textbf{Bối cảnh:} Sau khủng hoảng 2008, Ủy ban Basel nhận thấy
+VaR không đủ để đảm bảo an toàn vốn. Trong tài liệu \emph{Fundamental
+Review of the Trading Book (FRTB)}, họ yêu cầu các ngân hàng chuyển sang
+dùng \textbf{Expected Shortfall (ES)} với độ tin cậy 97.5\%. *
+\textbf{Vấn đề:} Các ngân hàng phàn nàn rằng ES khó tính toán hơn, khó
+backtest hơn (vì nó là một giá trị trung bình chứ không phải một
+ngưỡng). * \textbf{Câu hỏi thảo luận:} 1. Tại sao Basel lại chấp nhận sự
+phức tạp để đổi lấy ES? ES khắc phục điểm mù nào của VaR? 2. Tại sao ES
+được gọi là một ``Thước đo rủi ro nhất quán'' (Coherent Risk Measure)
+còn VaR thì không? (Gợi ý: Tính cộng dưới - Sub-additivity).
+
+\textbf{Case 3: Giá Dầu Âm (Tháng 4/2020) -- Thảm họa của Mô phỏng Lịch
+sử} * \textbf{Bối cảnh:} Ngày 20/04/2020, giá dầu WTI tương lai lần đầu
+tiên trong lịch sử rớt xuống mức âm (\(-37 USD/thùng\)). * \textbf{Vấn
+đề:} Hầu hết các mô hình \textbf{Mô phỏng Lịch sử (Historical
+Simulation)} của các quỹ đầu tư đều lấy dữ liệu 3-5 năm gần nhất. Trong
+lịch sử đó, chưa bao giờ có giá âm. Do đó, mô hình báo cáo VaR là một
+con số ``bình thường''. * \textbf{Câu hỏi thảo luận:} 1. Hạn chế lớn
+nhất của phương pháp Mô phỏng Lịch sử được bộc lộ ở đây là gì? 2. Nếu
+bạn là Giám đốc Rủi ro, bạn sẽ điều chỉnh mô hình như thế nào khi gặp
+một tài sản chưa từng có tiền lệ?
+
+\textbf{Case 4: Vụ bê bối ``London Whale'' (JP Morgan 2012) -- Thao túng
+Mô hình} * \textbf{Bối cảnh:} JP Morgan lỗ 6 tỷ USD từ các giao dịch
+phái sinh. Trước đó, để tránh vi phạm hạn mức rủi ro (Risk Limit), các
+trader đã yêu cầu bộ phận rủi ro đổi mô hình tính VaR mới. * \textbf{Vấn
+đề:} Mô hình mới giả định độ biến động thấp hơn và tương quan thấp hơn,
+khiến con số VaR giảm 50\% ``trên giấy tờ'', trong khi rủi ro thực tế
+đang tăng vọt. * \textbf{Câu hỏi thảo luận:} 1. VaR có khách quan không
+hay phụ thuộc vào người thiết lập? 2. Vai trò của bộ phận ``Thẩm định Mô
+hình'' (Model Validation) độc lập quan trọng như thế nào trong trường
+hợp này?
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{PHẦN B: CASE STUDY THỰC HÀNH VỚI R (ĐỊNH
+LƯỢNG)}\label{phux1ea7n-b-case-study-thux1ef1c-huxe0nh-vux1edbi-r-ux111ux1ecbnh-lux1b0ux1ee3ng}
+
+\textbf{Case 5: ``Cuộc chiến các Mô hình'' trên thị trường Việt Nam} *
+\textbf{Dữ liệu:} Tải dữ liệu \texttt{VNM} (VanEck Vietnam ETF) 5 năm
+gần nhất. * \textbf{Nhiệm vụ:} 1. Tính VaR 99\% theo 3 phương pháp:
+Normal, Student-t (với \(\nu\) ước lượng), và Historical. 2. So sánh kết
+quả: Phương pháp nào cho VaR lớn nhất (thận trọng nhất)? Phương pháp nào
+cho VaR nhỏ nhất? 3. \textbf{Gợi ý:} Sử dụng code so sánh đã học, thêm
+phần tính Student-t VaR (tham số).
+
+\textbf{Case 6: Bitcoin và Thách thức Đuôi dày (Fat-tail Challenge)} *
+\textbf{Dữ liệu:} Tải dữ liệu Bitcoin (\texttt{BTC-USD}). *
+\textbf{Nhiệm vụ:} 1. Vẽ biểu đồ Q-Q Plot (Quantile-Quantile) cho lợi
+suất Bitcoin so với phân phối chuẩn. 2. Quan sát phần đuôi: Các điểm dữ
+liệu thực tế lệch khỏi đường thẳng chuẩn như thế nào? 3. Tính Kurtosis.
+Nếu Kurtosis \textgreater{} 3, hãy thử khớp (fit) dữ liệu với Phân phối
+Student-t để tìm bậc tự do \(\nu\) tối ưu.
+
+\textbf{Case 7: Dự báo Bão -- GARCH trong đại dịch Covid-19} *
+\textbf{Dữ liệu:} Chỉ số S\&P 500 (\texttt{\^{}GSPC}) giai đoạn
+2019-2021. * \textbf{Nhiệm vụ:} 1. Dùng phương pháp cửa sổ trượt
+(Rolling Window) 30 ngày để tính độ lệch chuẩn (\(\sigma\)). 2. Dùng mô
+hình GARCH(1,1) để dự báo độ lệch chuẩn (\(\sigma_t\)). 3. Vẽ hai đường
+\(\sigma\) này lên cùng đồ thị. 4. \textbf{Câu hỏi:} Vào tháng 3/2020
+(khi thị trường sập), mô hình nào phản ứng nhanh hơn với sự gia tăng đột
+ngột của rủi ro?
+
+\textbf{Case 8: Hiệu ứng Đòn bẩy -- Tại sao thị trường ``Đi thang
+máy''?} * \textbf{Dữ liệu:} Một cổ phiếu công nghệ biến động mạnh (ví
+dụ: Tesla - \texttt{TSLA} hoặc FPT). * \textbf{Nhiệm vụ:} 1. Chạy mô
+hình \textbf{Standard GARCH (sGARCH)}. 2. Chạy mô hình
+\textbf{Exponential GARCH (eGARCH)} hoặc \textbf{GJR-GARCH}. 3. So sánh
+chỉ số thông tin (AIC/BIC) xem mô hình nào tốt hơn. 4. Xem xét hệ số đòn
+bẩy (\(\gamma\) trong GJR hoặc \(\alpha\) trong eGARCH). Nếu nó có ý
+nghĩa thống kê, hãy giải thích tác động của tin xấu đến biến động.
+
+\textbf{Case 9: Đa dạng hóa Danh mục -- 1+1 \textless{} 2} * \textbf{Dữ
+liệu:} Hai tài sản có tương quan thấp hoặc âm (Ví dụ: Cổ phiếu Công nghệ
+\texttt{XLK} và Vàng \texttt{GLD}). * \textbf{Nhiệm vụ:} 1. Tính VaR
+95\% riêng lẻ cho từng tài sản. 2. Tạo một danh mục 50/50. Tính VaR 95\%
+cho danh mục này. 3. Kiểm chứng tính chất:
+\(VaR_{port} < VaR_{XLK} + VaR_{GLD}\). 4. Lượng hóa ``Lợi ích đa dạng
+hóa'' bằng tiền.
+
+\textbf{Case 10: Backtesting -- Kiểm tra sự trung thực của Mô hình} *
+\textbf{Dữ liệu:} VN-Index hoặc VNM ETF (2 năm gần nhất). *
+\textbf{Nhiệm vụ:} 1. Xây dựng mô hình VaR Động (GARCH) với độ tin cậy
+95\%. 2. Đếm số ngày mà khoản lỗ thực tế vượt quá VaR dự báo (Số lần vi
+phạm). 3. Tính tỷ lệ vi phạm (Failure Rate). 4. \textbf{Đánh giá:} Nếu
+tỷ lệ này xấp xỉ 5\%, mô hình tốt. Nếu \textgreater{} 7\% hoặc
+\textless{} 3\%, mô hình có vấn đề gì? (Gợi ý: Dùng
+\texttt{Kupiec\ Test} trong thư viện \texttt{rugarch} để có kết luận
+thống kê).
+
+\section{2.6. Bài tập Chương 2}\label{buxe0i-tux1eadp-chux1b0ux1a1ng-2}
+
+\subsection{Phần A: Trắc nghiệm \& Lý thuyết (15
+câu)}\label{phux1ea7n-a-trux1eafc-nghiux1ec7m-luxfd-thuyux1ebft-15-cuxe2u}
+
+\textbf{I. Trắc nghiệm (Chọn đáp án đúng nhất)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Ý nghĩa của VaR:} Một danh mục có
+  \(VaR(1 \text{ ngày}, 99\%) = \$1 \text{ triệu}\). Điều này có nghĩa
+  là:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Chúng ta chắc chắn sẽ lỗ 1 triệu đô la vào ngày mai.
+  \item
+    Khoản lỗ tối đa vào ngày mai là 1 triệu đô la.
+  \item
+    Có 99\% xác suất khoản lỗ ngày mai sẽ không vượt quá 1 triệu đô la.
+  \item
+    Có 1\% xác suất khoản lỗ ngày mai sẽ nhỏ hơn 1 triệu đô la.
+  \end{enumerate}
+\item
+  \textbf{So sánh VaR và ES:} Tại sao Ủy ban Basel (Basel III) lại
+  chuyển từ VaR sang Expected Shortfall (ES)?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Vì ES dễ tính toán hơn.
+  \item
+    Vì ES phản ánh được mức độ nghiêm trọng của rủi ro đuôi (Tail Risk)
+    và có tính chất cộng dưới (Sub-additivity).
+  \item
+    Vì VaR luôn đánh giá quá cao rủi ro.
+  \item
+    Vì ES không phụ thuộc vào giả định phân phối.
+  \end{enumerate}
+\item
+  \textbf{Phương pháp Tham số:} Điểm yếu lớn nhất của việc tính VaR bằng
+  phương pháp Tham số với giả định Phân phối Chuẩn (Normal Distribution)
+  là gì?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Tốn nhiều thời gian tính toán.
+  \item
+    Không thể áp dụng cho danh mục nhiều tài sản.
+  \item
+    Đánh giá thấp rủi ro khi thị trường có phân phối đuôi dày
+    (Fat-tail).
+  \item
+    Luôn cho kết quả cao hơn phương pháp Lịch sử.
+  \end{enumerate}
+\item
+  \textbf{Mô phỏng Lịch sử:} Để tính VaR 95\% bằng phương pháp Mô phỏng
+  Lịch sử với 500 ngày dữ liệu, bạn cần lấy giá trị lỗ lớn thứ bao nhiêu
+  trong chuỗi dữ liệu đã sắp xếp?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Thứ 5.
+  \item
+    Thứ 25.
+  \item
+    Thứ 50.
+  \item
+    Thứ 95.
+  \end{enumerate}
+\item
+  \textbf{GARCH:} Trong mô hình GARCH(1,1):
+  \(\sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2\),
+  tham số \(\beta\) đại diện cho điều gì?
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Mức biến động dài hạn.
+  \item
+    Phản ứng tức thời với tin tức mới (cú sốc).
+  \item
+    Tính bền vững (Persistence) của biến động (trí nhớ của thị trường).
+  \item
+    Lợi suất kỳ vọng.
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{II. Tự luận ngắn}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Hãy giải thích sự khác biệt giữa \textbf{VaR Tương đối} và \textbf{VaR
+  Tuyệt đối}. Khi nào thì nhà quản trị nên quan tâm đến số tuyệt đối
+  hơn?
+\item
+  Tại sao việc cộng tổng VaR của từng cổ phiếu lại (\(VaR_A + VaR_B\))
+  thường không bằng VaR của cả danh mục (\(VaR_{A+B}\))? Điều kiện nào
+  để dấu bằng xảy ra?
+\item
+  \textbf{Hiệu ứng Đòn bẩy (Leverage Effect)} trong biến động là gì? Mô
+  hình GARCH tiêu chuẩn có bắt được hiệu ứng này không? Nếu không, cần
+  dùng mô hình nào?
+\item
+  Nếu bạn sử dụng Phân phối Student's t để tính VaR tham số, tại sao bạn
+  cần nhân với một ``Hệ số điều chỉnh'' (Scaling Factor)?
+\item
+  Trong bối cảnh đại dịch Covid-19 vừa qua, phương pháp tính VaR nào
+  (Tham số, Lịch sử, Monte Carlo) bộc lộ điểm yếu lớn nhất? Tại sao?
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phần B: Bài tập Tính toán Thủ công (5
+bài)}\label{phux1ea7n-b-buxe0i-tux1eadp-tuxednh-touxe1n-thux1ee7-cuxf4ng-5-buxe0i}
+
+\emph{Yêu cầu: Trình bày các bước tính toán chi tiết.}
+
+\textbf{Bài 1: VaR Cổ phiếu đơn lẻ} Bạn nắm giữ 10,000 cổ phiếu XYZ với
+giá thị trường hiện tại là 50,000 VNĐ/cổ phiếu. - Độ biến động ngày
+(\(\sigma\)) của XYZ là 1.5\%. - Giả định phân phối chuẩn và lợi suất
+trung bình bằng 0. - \textbf{Tính:} VaR Tuyệt đối (số tiền) cho ngày mai
+với độ tin cậy 95\% (\(z_{0.95} \approx -1.645\)) và 99\%
+(\(z_{0.99} \approx -2.326\)).
+
+\textbf{Bài 2: Expected Shortfall (ES)} Tiếp tục với cổ phiếu XYZ ở Bài
+1. - \textbf{Tính:} Mức lỗ kỳ vọng (ES) Tuyệt đối 1 ngày với độ tin cậy
+95\%. - \emph{Biết rằng:} Giá trị hàm mật độ chuẩn
+\(\phi(-1.645) \approx 0.103\).
+
+\textbf{Bài 3: VaR Danh mục 2 Tài sản} Một danh mục gồm 50\% vốn vào Cổ
+phiếu A (\(\sigma_A = 2\%\)) và 50\% vốn vào Cổ phiếu B
+(\(\sigma_B = 3\%\)). - \textbf{Trường hợp 1:} Tương quan
+\(\rho_{AB} = 1\). Tính độ lệch chuẩn danh mục. - \textbf{Trường hợp 2:}
+Tương quan \(\rho_{AB} = 0.2\). Tính độ lệch chuẩn danh mục. -
+\textbf{Câu hỏi:} Tính VaR Tương đối (95\%) cho cả 2 trường hợp và so
+sánh lợi ích đa dạng hóa.
+
+\textbf{Bài 4: Mô phỏng Lịch sử (Mini version)} Cho chuỗi 10 lợi suất
+ngày gần nhất của một tài sản (đã sắp xếp từ thấp đến cao):
+\texttt{-4.5\%,\ -3.2\%,\ -2.1\%,\ -1.0\%,\ -0.5\%,\ 0.2\%,\ 0.8\%,\ 1.1\%,\ 1.5\%,\ 2.0\%}
+- \textbf{Tính:} VaR Tương đối với độ tin cậy \textbf{80\%} và
+\textbf{90\%}.
+
+\textbf{Bài 5: Quy đổi thời gian (Scaling Time)} Bạn đã tính được VaR 1
+ngày của danh mục là 1 tỷ VNĐ. - Giả định biến động theo quy luật căn
+bậc hai của thời gian (Square-root-of-time rule). - \textbf{Tính:} VaR
+10 ngày (VaR dùng cho tính vốn theo Basel).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phần C: Bài tập Thực hành với R (10
+bài)}\label{phux1ea7n-c-buxe0i-tux1eadp-thux1ef1c-huxe0nh-vux1edbi-r-10-buxe0i}
+
+\textbf{Dữ liệu:} Sử dụng dữ liệu mã \textbf{\texttt{FPT.VN}} (Công ty
+FPT) từ Yahoo Finance, giai đoạn từ \textbf{01/01/2018 đến nay}.
+
+\textbf{Yêu cầu chung:} Viết script R, sử dụng các thư viện
+\texttt{quantmod}, \texttt{PerformanceAnalytics}, \texttt{rugarch},
+\texttt{ggplot2}.
+
+\textbf{Nhóm 1: Tính toán VaR/ES Tĩnh}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tải và Xử lý:} Tải dữ liệu giá điều chỉnh của \texttt{FPT.VN}.
+  Tính chuỗi lợi suất logarit ngày.
+\item
+  \textbf{Thống kê mô tả:} Vẽ Histogram lợi suất FPT và đường cong phân
+  phối chuẩn tương ứng. Nhận xét về độ nhọn (Kurtosis) và đuôi của phân
+  phối.
+\item
+  \textbf{So sánh 3 phương pháp:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Tính VaR 99\% theo phương pháp Tham số (Normal).
+  \item
+    Tính VaR 99\% theo phương pháp Lịch sử.
+  \item
+    Tính VaR 99\% theo phương pháp Monte Carlo (10,000 lần mô phỏng).
+  \item
+    \emph{So sánh:} Phương pháp nào cho kết quả rủi ro cao nhất?
+  \end{itemize}
+\item
+  \textbf{Tính ES:} Sử dụng hàm \texttt{ETL()} trong
+  \texttt{PerformanceAnalytics} để tính ES 99\% (Historical ES). So sánh
+  nó với con số VaR 99\% Lịch sử vừa tính. Chênh lệch là bao nhiêu?
+\end{enumerate}
+
+\textbf{Nhóm 2: Mô hình hóa Biến động (GARCH)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Kiểm tra hiệu ứng ARCH:} Bình phương chuỗi lợi suất của FPT
+  (\(R^2\)). Vẽ biểu đồ ACF của chuỗi bình phương này. Bạn có thấy sự tự
+  tương quan không? (Đây là dấu hiệu của cụm biến động).
+\item
+  \textbf{GARCH Cơ bản:} Dùng \texttt{rugarch} để ước lượng mô hình
+  \textbf{GARCH(1,1)} với phân phối chuẩn (\texttt{norm}). In ra các
+  tham số \(\alpha\) và \(\beta\). Tổng \(\alpha + \beta\) bằng bao
+  nhiêu? Nó nói lên điều gì về tính bền vững của biến động FPT?
+\item
+  \textbf{GARCH Nâng cao:} Ước lượng lại mô hình GARCH(1,1) nhưng đổi
+  phân phối sai số sang \textbf{Student-t có độ lệch (\texttt{sstd})}.
+  So sánh chỉ số AIC/BIC với mô hình ở câu 6. Mô hình nào tốt hơn?
+\item
+  \textbf{Dynamic VaR Plot:} Trích xuất chuỗi \(\sigma_t\) từ mô hình
+  tốt nhất (ở câu 7). Tính chuỗi VaR 99\% động. Vẽ đồ thị so sánh Lợi
+  suất thực tế và đường VaR động theo thời gian.
+\item
+  \textbf{Hiệu ứng Đòn bẩy:} Chạy mô hình \textbf{EGARCH(1,1)} hoặc
+  \textbf{GJR-GARCH(1,1)} cho FPT. Kiểm tra xem các hệ số đòn bẩy có ý
+  nghĩa thống kê không? Tin xấu ảnh hưởng đến biến động FPT như thế nào
+  so với tin tốt?
+\end{enumerate}
+
+\textbf{Nhóm 3: Backtesting (Kiểm định sau)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{9}
+\tightlist
+\item
+  \textbf{Kupiec Test:} Sử dụng mô hình VaR Động (GARCH) ở câu 8.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Đếm số lần thực tế giá FPT giảm sâu hơn mức VaR dự báo (Exceptions).
+  \item
+    Tính tỷ lệ vi phạm (Failure Rate).
+  \item
+    Dùng hàm \texttt{VaRTest} trong \texttt{rugarch} để kiểm định xem mô
+    hình có đạt yêu cầu với độ tin cậy 99\% không?
+  \end{itemize}
+\end{enumerate}
+
+
+
+
+\end{document}

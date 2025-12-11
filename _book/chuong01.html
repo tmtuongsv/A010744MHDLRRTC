@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chuong02.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="no-copy.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chuong01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">LỜI GIỚI THIỆU{.unnumbered}</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Đo lường rủi ro thị trường</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#giới-thiệu" id="toc-giới-thiệu" class="nav-link active" data-scroll-target="#giới-thiệu"><span class="header-section-number">2.1</span> 1.1 Giới thiệu</a></li>
+  <li><a href="#định-nghĩa-rủi-ro" id="toc-định-nghĩa-rủi-ro" class="nav-link" data-scroll-target="#định-nghĩa-rủi-ro"><span class="header-section-number">2.2</span> 1.2. Định nghĩa rủi ro</a></li>
+  <li><a href="#phân-loại-rủi-ro" id="toc-phân-loại-rủi-ro" class="nav-link" data-scroll-target="#phân-loại-rủi-ro"><span class="header-section-number">2.3</span> 1.3. Phân loại rủi ro</a>
+  <ul class="collapse">
+  <li><a href="#rủi-ro-thị-trường" id="toc-rủi-ro-thị-trường" class="nav-link" data-scroll-target="#rủi-ro-thị-trường"><span class="header-section-number">2.3.1</span> Rủi ro thị trường</a></li>
+  <li><a href="#rủi-ro-tín-dụng-credit-risk" id="toc-rủi-ro-tín-dụng-credit-risk" class="nav-link" data-scroll-target="#rủi-ro-tín-dụng-credit-risk"><span class="header-section-number">2.3.2</span> Rủi ro Tín dụng (Credit Risk)</a></li>
+  <li><a href="#rủi-ro-thanh-khoản" id="toc-rủi-ro-thanh-khoản" class="nav-link" data-scroll-target="#rủi-ro-thanh-khoản"><span class="header-section-number">2.3.3</span> Rủi ro thanh khoản</a></li>
+  <li><a href="#rủi-ro-hoạt-động-operational-risk" id="toc-rủi-ro-hoạt-động-operational-risk" class="nav-link" data-scroll-target="#rủi-ro-hoạt-động-operational-risk"><span class="header-section-number">2.3.4</span> Rủi ro Hoạt động (Operational Risk)</a></li>
+  <li><a href="#các-loại-rủi-ro-khác" id="toc-các-loại-rủi-ro-khác" class="nav-link" data-scroll-target="#các-loại-rủi-ro-khác"><span class="header-section-number">2.3.5</span> Các loại rủi ro khác</a></li>
+  </ul></li>
+  <li><a href="#quy-trình-quản-trị-rủi-ro-và-khẩu-vị-rủi-ro" id="toc-quy-trình-quản-trị-rủi-ro-và-khẩu-vị-rủi-ro" class="nav-link" data-scroll-target="#quy-trình-quản-trị-rủi-ro-và-khẩu-vị-rủi-ro"><span class="header-section-number">2.4</span> 1.4. Quy trình quản trị rủi ro và khẩu vị rủi ro</a>
+  <ul class="collapse">
+  <li><a href="#quy-trình-quản-trị-rủi-ro-5-bước" id="toc-quy-trình-quản-trị-rủi-ro-5-bước" class="nav-link" data-scroll-target="#quy-trình-quản-trị-rủi-ro-5-bước"><span class="header-section-number">2.4.1</span> Quy trình quản trị rủi ro 5 bước</a></li>
+  <li><a href="#khẩu-vị-rủi-ro-và-mức-độ-chấp-nhận-rủi-ro" id="toc-khẩu-vị-rủi-ro-và-mức-độ-chấp-nhận-rủi-ro" class="nav-link" data-scroll-target="#khẩu-vị-rủi-ro-và-mức-độ-chấp-nhận-rủi-ro"><span class="header-section-number">2.4.2</span> Khẩu vị rủi ro và mức độ chấp nhận rủi ro</a></li>
+  </ul></li>
+  <li><a href="#khung-pháp-lý-quốc-tế-trong-quản-trị-rủi-ro" id="toc-khung-pháp-lý-quốc-tế-trong-quản-trị-rủi-ro" class="nav-link" data-scroll-target="#khung-pháp-lý-quốc-tế-trong-quản-trị-rủi-ro"><span class="header-section-number">2.5</span> 1.5. Khung pháp lý quốc tế trong quản trị rủi ro</a>
+  <ul class="collapse">
+  <li><a href="#lịch-sử-phát-triển-của-hiệp-ước-basel" id="toc-lịch-sử-phát-triển-của-hiệp-ước-basel" class="nav-link" data-scroll-target="#lịch-sử-phát-triển-của-hiệp-ước-basel"><span class="header-section-number">2.5.1</span> Lịch sử phát triển của hiệp ước Basel</a></li>
+  <li><a href="#ba-trụ-cột-three-pillars-của-basel-ii" id="toc-ba-trụ-cột-three-pillars-của-basel-ii" class="nav-link" data-scroll-target="#ba-trụ-cột-three-pillars-của-basel-ii"><span class="header-section-number">2.5.2</span> Ba trụ cột (Three Pillars) của Basel II</a></li>
+  </ul></li>
+  <li><a href="#công-cụ-thống-kê-cho-phân-tích-rủi-ro" id="toc-công-cụ-thống-kê-cho-phân-tích-rủi-ro" class="nav-link" data-scroll-target="#công-cụ-thống-kê-cho-phân-tích-rủi-ro"><span class="header-section-number">2.6</span> 1.6. Công cụ thống kê cho phân tích rủi ro</a>
+  <ul class="collapse">
+  <li><a href="#các-moment-thống-kê" id="toc-các-moment-thống-kê" class="nav-link" data-scroll-target="#các-moment-thống-kê"><span class="header-section-number">2.6.1</span> Các Moment thống kê</a></li>
+  <li><a href="#các-phân-phối-xác-suất-phổ-biến" id="toc-các-phân-phối-xác-suất-phổ-biến" class="nav-link" data-scroll-target="#các-phân-phối-xác-suất-phổ-biến"><span class="header-section-number">2.6.2</span> Các phân phối xác suất phổ biến</a></li>
+  </ul></li>
+  <li><a href="#dữ-liệu-chuỗi-thời-gian-trong-tài-chính" id="toc-dữ-liệu-chuỗi-thời-gian-trong-tài-chính" class="nav-link" data-scroll-target="#dữ-liệu-chuỗi-thời-gian-trong-tài-chính"><span class="header-section-number">2.7</span> 1.7. Dữ liệu chuỗi thời gian trong tài chính</a>
+  <ul class="collapse">
+  <li><a href="#các-đặc-tính-phổ-biến-của-chuỗi-thời-gian-tài-chính" id="toc-các-đặc-tính-phổ-biến-của-chuỗi-thời-gian-tài-chính" class="nav-link" data-scroll-target="#các-đặc-tính-phổ-biến-của-chuỗi-thời-gian-tài-chính"><span class="header-section-number">2.7.1</span> Các đặc tính phổ biến của chuỗi thời gian tài chính</a></li>
+  <li><a href="#tính-dừng-stationarity" id="toc-tính-dừng-stationarity" class="nav-link" data-scroll-target="#tính-dừng-stationarity"><span class="header-section-number">2.7.2</span> Tính dừng (Stationarity)</a></li>
+  <li><a href="#hàm-tự-tương-quan-và-tự-tương-quan-riêng-phần" id="toc-hàm-tự-tương-quan-và-tự-tương-quan-riêng-phần" class="nav-link" data-scroll-target="#hàm-tự-tương-quan-và-tự-tương-quan-riêng-phần"><span class="header-section-number">2.7.3</span> Hàm tự tương quan và tự tương quan riêng phần</a></li>
+  </ul></li>
+  <li><a href="#vai-trò-của-công-cụ-phái-sinh-trong-quản-trị-rủi-ro" id="toc-vai-trò-của-công-cụ-phái-sinh-trong-quản-trị-rủi-ro" class="nav-link" data-scroll-target="#vai-trò-của-công-cụ-phái-sinh-trong-quản-trị-rủi-ro"><span class="header-section-number">2.8</span> 1.8. Vai trò của công cụ phái sinh trong quản trị rủi ro</a>
+  <ul class="collapse">
+  <li><a href="#các-công-cụ-phái-sinh-chủ-chốt" id="toc-các-công-cụ-phái-sinh-chủ-chốt" class="nav-link" data-scroll-target="#các-công-cụ-phái-sinh-chủ-chốt"><span class="header-section-number">2.8.1</span> Các công cụ phái sinh chủ chốt</a></li>
+  </ul></li>
+  <li><a href="#tóm-tắt-nội-dung-chương" id="toc-tóm-tắt-nội-dung-chương" class="nav-link" data-scroll-target="#tóm-tắt-nội-dung-chương"><span class="header-section-number">2.9</span> 1.9. Tóm tắt nội dung chương</a></li>
+  <li><a href="#case-studies" id="toc-case-studies" class="nav-link" data-scroll-target="#case-studies"><span class="header-section-number">2.10</span> 1.10. Case Studies</a>
+  <ul class="collapse">
+  <li><a href="#nhóm-a-các-bài-học-lịch-sử-và-phân-tích-định-tính" id="toc-nhóm-a-các-bài-học-lịch-sử-và-phân-tích-định-tính" class="nav-link" data-scroll-target="#nhóm-a-các-bài-học-lịch-sử-và-phân-tích-định-tính"><span class="header-section-number">2.10.1</span> Nhóm A: Các bài học lịch sử và Phân tích định tính</a></li>
+  <li><a href="#nhóm-b-thực-hành-phân-tích-định-lượng-với-r" id="toc-nhóm-b-thực-hành-phân-tích-định-lượng-với-r" class="nav-link" data-scroll-target="#nhóm-b-thực-hành-phân-tích-định-lượng-với-r"><span class="header-section-number">2.10.2</span> Nhóm B: Thực hành Phân tích Định lượng với R</a></li>
+  </ul></li>
+  <li><a href="#bài-tập-chương-1" id="toc-bài-tập-chương-1" class="nav-link" data-scroll-target="#bài-tập-chương-1"><span class="header-section-number">2.11</span> 1.11. Bài tập Chương 1</a>
+  <ul class="collapse">
+  <li><a href="#phần-a-câu-hỏi-lý-thuyết-15-câu" id="toc-phần-a-câu-hỏi-lý-thuyết-15-câu" class="nav-link" data-scroll-target="#phần-a-câu-hỏi-lý-thuyết-15-câu"><span class="header-section-number">2.11.1</span> Phần A: Câu hỏi Lý thuyết (15 câu)</a></li>
+  <li><a href="#phần-b-bài-tập-thực-hành-với-r-15-bài" id="toc-phần-b-bài-tập-thực-hành-với-r-15-bài" class="nav-link" data-scroll-target="#phần-b-bài-tập-thực-hành-với-r-15-bài"><span class="header-section-number">2.11.2</span> Phần B: Bài tập Thực hành với R (15 bài)</a></li>
+  </ul></li>
+  <li><a href="#tài-liệu-tham-khảo" id="toc-tài-liệu-tham-khảo" class="nav-link" data-scroll-target="#tài-liệu-tham-khảo"><span class="header-section-number">2.12</span> 1.12. Tài liệu tham khảo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Mục tiêu chương</strong></p>
+<p>Sau khi hoàn thành chương này, người học có thể:</p>
+<ul>
+<li><strong>Định nghĩa và phân biệt</strong> được các loại rủi ro tài chính và phi tài chính phổ biến.</li>
+<li><strong>Trình bày</strong> được quy trình 5 bước cơ bản trong quy trình quản trị rủi ro.</li>
+<li><strong>Hiểu được vai trò</strong> của ba trụ cột chính trong khung pháp lý Basel và ý nghĩa của các trụ cột này đối với hệ thống ngân hàng.</li>
+<li><strong>Áp dụng</strong> được các công cụ thống kê cơ bản để mô tả đặc điểm phân phối của chuỗi tỷ suất sinh lợi.</li>
+<li><strong>Nhận diện</strong> được các đặc tính phổ biến của dãy số thời gian trong tài chính và thực hiện các phân tích sơ bộ.</li>
+</ul>
+<section id="giới-thiệu" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="giới-thiệu"><span class="header-section-number">2.1</span> 1.1 Giới thiệu</h2>
+<p>Trong lĩnh vực tài chính, rủi ro và lợi nhuận là hai mặt không thể tách rời của một đồng xu. Các quyết định đầu tư, cấp tín dụng hay vận hành một định chế tài chính đều hàm chứa rủi ro. Do đó, chúng ta không thể né tránh hoặc bỏ qua rủi ro, mà ngược lại rủi ro là một yếu tố phải được thấu hiểu, đo lường và quản trị một cách khoa học. Một hệ thống quản trị rủi ro hiệu quả không chỉ giúp tổ chức tồn tại qua những giai đoạn thị trường biến động, mà còn là chìa khóa để nắm bắt cơ hội và tạo ra lợi thế cạnh tranh bền vững.</p>
+<p>Chương 1 này sẽ dẫn dắt người học đến cánh cửa đầu tiên để đi vào lĩnh vực <em>định lượng rủi ro</em> cho các hoạt động tài chính. Ở đây người học sẽ được trang bị những khái niệm nền tảng về <em>rủi ro</em> và <em>đo lường rủi ro</em>. Chúng ta sẽ bắt đầu bằng việc trả lời câu hỏi cốt lõi: “Rủi ro là gì và có những loại rủi ro nào?”. Tiếp theo, chúng ta sẽ khám phá khung sườn để quản trị rủi ro một cách có hệ thống thông qua quy trình 5 bước và các quy định mang tính toàn cầu của Hiệp ước Basel.</p>
+<p>Cuối cùng, và cũng là quan trọng nhất đối với một giáo trình định lượng, chương này sẽ giới thiệu đến người học những công cụ thống kê phục vụ cho việc phân tích dãy số thời gian. Đây chính là bộ công cụ thiết yếu mà chúng ta sẽ sử dụng xuyên suốt cuốn giáo trình để <em>định lượng</em> những khái niệm rủi ro tưởng chừng như vô hình. Với sự hỗ trợ của ngôn ngữ lập trình R, chúng ta sẽ không chỉ học về lý thuyết mà chúng ta còn thực hiện phân tích dữ liệu tài chính thực tế ngay từ những bước đầu tiên. Có thể nói, Chương 1 sẽ trang bị cho bạn la bàn và bản đồ cần thiết cho hành trình khám phá các mô hình rủi ro phức tạp hơn ở các chương sau.</p>
+</section>
+<section id="định-nghĩa-rủi-ro" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="định-nghĩa-rủi-ro"><span class="header-section-number">2.2</span> 1.2. Định nghĩa rủi ro</h2>
+<p>Trong lĩnh vực tài chính, <strong>rủi ro (risk)</strong> được định nghĩa là sự không chắc chắn (uncertainty) về kết quả trong tương lai, dẫn đến khả năng sai lệch giữa lợi nhuận thực tế và lợi nhuận kỳ vọng. Nói một cách đơn giản, rủi ro là khả năng một khoản đầu tư hoặc một quyết định tài chính sẽ không mang lại kết quả như mong đợi, thậm chí gây ra sự thua lỗ.</p>
+<p>Chúng ta có sẽ chuyển từ ngôn ngữ tài chính sang ngôn ngữ toán học như sau: Hãy xem xét lợi nhuận (return) của một tài sản trong chu kỳ tiếp theo, lợi nhuận này ký hiệu là <span class="math inline">\(R\)</span>. Vì tương lai là bất định, nên <span class="math inline">\(R\)</span> không phải là một con số cố định mà là một <strong>biến ngẫu nhiên</strong> (random variable). Biến ngẫu nhiên này có giá trị kỳ vọng (lợi nhuận mà chúng ta mong đợi nhất), ký hiệu là <span class="math inline">\(E[R]\)</span>.</p>
+<p>Khi đó, rủi ro chính là sự không chắc chắn về giá trị mà <span class="math inline">\(R\)</span> sẽ nhận, hay nói cách khác, là sự phân tán của các giá trị <span class="math inline">\(R\)</span> có thể xảy ra xung quanh giá trị kỳ vọng <span class="math inline">\(E[R]\)</span>.</p>
+<p><span class="math display">\[\text{Rủi ro} \propto \text{Sự phân tán của các giá trị mà R có thể nhận} \text{ xung quanh kỳ vọng của R} (E[R])\]</span></p>
+<p>Có nhiều loại thước đo rủi ro, tuy nhiên thước đo nền tảng và phổ biến nhất chính là <strong>phương sai</strong> (variance) và <strong>độ lệch chuẩn</strong> (standard deviation).</p>
+<p><strong>Độ lệch chuẩn</strong>, ký hiệu là <span class="math inline">\(\sigma\)</span>, đo lường mức độ phân tán trung bình của các kết quả có thể xảy ra so với giá trị kỳ vọng. Nó được tính bằng căn bậc hai của phương sai:</p>
+<p><span class="math display">\[\sigma_R = \sqrt{E\left[ (R - E[R])^2 \right]}\]</span></p>
+<p>Trong đó:</p>
+<ul>
+<li><span class="math inline">\(R\)</span> là biến ngẫu nhiên đại diện cho lợi nhuận.</li>
+<li><span class="math inline">\(E[R]\)</span> là lợi nhuận kỳ vọng.</li>
+<li><span class="math inline">\(\sigma_R\)</span> (độ lệch chuẩn) chính là một thước đo định lượng cho rủi ro. <strong>Độ lệch chuẩn càng lớn, mức độ phân tán của lợi nhuận càng rộng, và do đó, rủi ro càng cao.</strong></li>
+</ul>
+<p>Hình bên dưới là phân phối xác suất về lợi nhuận của hai tài sản: Tài sản A (có rủi ro thấp với <span class="math inline">\(\sigma = 3\%\)</span>) và Tài sản B (có rủi ro cao với <span class="math inline">\(\sigma = 8\%\)</span>). Cả hai đều có cùng mức lợi nhuận kỳ vọng là 2%.</p>
+<p><img src="./images/H1.1.png" class="img-fluid"></p>
+<p>Như hình minh họa cho thấy, đường cong phân phối xác suất của tài sản B (màu đỏ) rộng và phẳng hơn nhiều so với đường cong phân phối xác suất của tài sản A (màu xanh). Điều này có nghĩa là các kết quả lợi nhuận của B có khả năng sai lệch khỏi mức kỳ vọng 2% nhiều hơn. Quan trọng hơn, phần diện tích nằm bên dưới đường cong B nằm ở vùng lợi nhuận âm (vùng tô màu đỏ) lớn hơn đáng kể so với phần diệc tích nằm phía bên dưới đường cong A, cho thấy xác suất thua lỗ của Tài sản B cao hơn.</p>
+<p>Một trong những cách phân loại rủi ro cơ bản nhất trong lý thuyết tài chính là chia chúng thành hai nhóm: Rủi ro hệ thống và rủi ro phi hệ thống.</p>
+<ul>
+<li><strong>Rủi ro Hệ thống (Systematic Risk):</strong> Còn được gọi là rủi ro thị trường hoặc rủi ro không thể đa dạng hóa được. Đây là loại rủi ro ảnh hưởng đ bộ thị trường hoặc một bộ phận lớn của thị trường. Nó xuất phát từ các yếu tố kinh tế vĩ mô, chính trị, xã hội mà không một doanh nghiệp hay nhà đầu tư cá nhân nào có thể kiểm soát được. Loại rủi ro này không thể bị triệt.
+<ul>
+<li><em>Ví dụ:</em> Lạm phát tăng cao, thay đổi lãi suất của ngân hàng trung ương, khủng hoảng kinh tế, bất ổn chính trị.</li>
+<li><em>Đặc điểm:</em> Không thể loại bỏ hoàn toàn bằng cách đa dạng hóa danh mục đầu tư.</li>
+</ul></li>
+<li><strong>Rủi ro Phi hệ thống (Unsystematic risk):</strong> Còn được gọi là rủi ro đặc thù, rủi ro công ty hoặc rủi ro có thể đa dạng hóa được. Đây là loại rủi ro chỉ ảnh hưởng đến một công ty, một ngành hoặc một loại tài sản cụ thể. Nó xuất phát từ các yếu tố vi mô, nội tại của chính tổ chức đó.
+<ul>
+<li><em>Ví dụ:</em> Ban lãnh đạo đưa ra quyết định sai lầm, sản phẩm mới thất bại, xảy ra đình công, vướng vào một vụ kiện lớn.</li>
+<li><em>Đặc điểm:</em> Có thể được giảm thiểu hoặc loại bỏ thông qua việc đa dạng hóa danh mục đầu tư một cách hiệu quả.</li>
+</ul></li>
+</ul>
+<p>Mối quan hệ giữa rủi ro hệ thống và rủi ro phi hệ thống được thể hiện bởi công thức sau: <span class="math display">\[\text{Tổng rủi ro} = \text{Rủi ro hệ thống} + \text{Rủi ro phi hệ thống}\]</span> Đây cũng là nền tảng của lý thuyết Danh mục hiện đại (Modern Portfolio Theory) do Harry Markowitz phát triển vào những năm 1950.</p>
+</section>
+<section id="phân-loại-rủi-ro" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="phân-loại-rủi-ro"><span class="header-section-number">2.3</span> 1.3. Phân loại rủi ro</h2>
+<p>Trong quản trị rủi ro hiện đại, các định chế tài chính thường phân loại rủi ro theo nguồn gốc phát sinh để có thể đo lường và quản lý một cách chuyên biệt. Dưới đây là các loại rủi ro chính mà chúng ta sẽ nghiên cứu trong giáo trình này.</p>
+<section id="rủi-ro-thị-trường" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="rủi-ro-thị-trường"><span class="header-section-number">2.3.1</span> Rủi ro thị trường</h3>
+<p>Rủi ro thị trường (market risk) là rủi ro thua lỗ phát sinh từ những biến động bất lợi của các yếu tố trên thị trường tài chính. Loại rủi ro này ảnh hưởng chủ yếu đến các khoản mục trong danh mục kinh doanh (trading book) và danh mục đầu tư (investment portfolio) của một tổ chức. Rủi ro thị trường bao gồm: rủi ro lãi suất, rủi ro giá cổ phiếu, rủi ro tỷ giá hối đoái, và rủi ro giá hàng hóa.</p>
+<blockquote class="blockquote">
+<p><strong>Với nhà quản trị</strong>, Câu hỏi trọng tâm mà họ luôn luôn phải tìm câu trả lời là: <em>“Điều gì sẽ xảy ra với tài sản của chúng ta nếu thị trường biến động bất lợi?”</em>. Câu hỏi này buộc họ phải lường trước các kịch bản như VN-Index giảm 100 điểm, lãi suất tăng 1%, hay tỷ giá USD/VND biến động mạnh sẽ ảnh hưởng đến danh mục đầu tư như thế nào.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Bài học từ Lịch sử:</strong> Cuộc khủng hoảng tài chính toàn cầu năm 2008 là minh chứng điển hình cho sức tàn phá của rủi ro thị trường. Sự sụp đổ của các thị trường tài sản (bao gồm tài sản tài chính và bất động sản) đã khiến các danh mục đầu tư, dù được đa dạng hóa tốt đến đâu, cũng phải chịu những khoản lỗ nặng nề, cho thấy sự hiện diện của một loại rủi ro mang tính hệ thống mà không ai có thể né tránh.</p>
+</blockquote>
+</section>
+<section id="rủi-ro-tín-dụng-credit-risk" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="rủi-ro-tín-dụng-credit-risk"><span class="header-section-number">2.3.2</span> Rủi ro Tín dụng (Credit Risk)</h3>
+<p>Đây là rủi ro thua lỗ khi một đối tác (người vay, nhà phát hành trái phiếu, đối tác trong hợp đồng phái sinh) không thể thực hiện được nghĩa vụ trả nợ của mình. Đây là loại rủi ro trọng yếu và lâu đời nhất đối với các ngân hàng thương mại.</p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> Câu hỏi cốt lõi ở đây là: <em>“Liệu đối tác có trả nợ cho chúng ta đúng hạn và đầy đủ hay không?”</em>. Rủi ro tín dụng là khả năng câu trả lời cho câu hỏi trên là “không”, dẫn đến tổn thất trực tiếp cho tổ chức.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Bài học từ Lịch sử:</strong> Cuộc khủng hoảng tài chính châu Á năm 1997 bắt nguồn phần lớn từ rủi ro tín dụng. Việc các ngân hàng cho vay ồ ạt mà không đánh giá đúng khả năng trả nợ của doanh nghiệp đã tạo ra một quả bom nổ chậm. Khi kinh tế suy thoái, hàng loạt doanh nghiệp phá sản, kéo theo sự sụp đổ của cả hệ thống ngân hàng.</p>
+</blockquote>
+</section>
+<section id="rủi-ro-thanh-khoản" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="rủi-ro-thanh-khoản"><span class="header-section-number">2.3.3</span> Rủi ro thanh khoản</h3>
+<p>Rủi ro thanh khoản (liquidity risk) có hai khía cạnh:</p>
+<ul>
+<li>Rủi ro không thể chuyển đổi tài sản thành tiền mặt một cách nhanh chóng với chi phí thấp (thanh khoản tài sản).</li>
+<li>Rủi ro dòng tiền không có đủ để đáp ứng các nghĩa vụ nợ ngắn hạn (thanh khoản huy động vốn).</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> Hai câu hỏi luôn thường trực là: <em>“Nếu cần tiền gấp, liệu chúng ta có thể bán tài sản ngay lập tức mà không bị lỗ nặng không?”</em> và <em>“Liệu chúng ta có đủ tiền mặt để thanh toán các nghĩa vụ đến hạn vào ngày mai không?”</em>. Mất khả năng thanh khoản có thể đẩy một tổ chức, dù vẫn có lợi nhuận, đến bờ vực phá sản.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Bài học từ Lịch sử:</strong> Hình ảnh người dân Anh xếp hàng hoảng loạn rút tiền khỏi ngân hàng Northern Rock năm 2007 là biểu tượng cho rủi ro thanh khoản huy động vốn. Ngân hàng này, dù về mặt lý thuyết vẫn có tài sản, đã không có đủ tiền mặt để đáp ứng nhu cầu rút tiền đột biến và buộc chính phủ phải can thiệp.</p>
+</blockquote>
+</section>
+<section id="rủi-ro-hoạt-động-operational-risk" class="level3" data-number="2.3.4">
+<h3 data-number="2.3.4" class="anchored" data-anchor-id="rủi-ro-hoạt-động-operational-risk"><span class="header-section-number">2.3.4</span> Rủi ro Hoạt động (Operational Risk)</h3>
+<p>Theo định nghĩa của Basel II, đây là rủi ro thua lỗ gây ra bởi các quy trình, con người, và hệ thống nội bộ không đầy đủ hoặc bị lỗi, hoặc bởi các sự kiện bên ngoài.</p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> Câu hỏi bao trùm ở đây là: <em>“Hệ thống, quy trình và con người của chúng ta có thể gây ra tổn thất ở đâu?”</em>. Nó bao gồm mọi kịch bản từ gian lận, lỗi vận hành, sự cố công nghệ thông tin cho đến các thảm họa tự nhiên.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Bài học từ Lịch sử:</strong> Vụ sụp đổ của ngân hàng Barings năm 1995 là một ví dụ kinh điển. Một định chế 233 năm tuổi đã phá sản chỉ vì hành vi giao dịch trái phép và che giấu thua lỗ của một nhân viên. Đây là tổn thất không phải do thị trường xấu hay khách hàng vỡ nợ, mà hoàn toàn do sai sót từ con người và quy trình kiểm soát nội bộ.</p>
+</blockquote>
+</section>
+<section id="các-loại-rủi-ro-khác" class="level3" data-number="2.3.5">
+<h3 data-number="2.3.5" class="anchored" data-anchor-id="các-loại-rủi-ro-khác"><span class="header-section-number">2.3.5</span> Các loại rủi ro khác</h3>
+<ul>
+<li><strong>Rủi ro Pháp lý (Legal Risk):</strong> Rủi ro thua lỗ phát sinh từ việc các hợp đồng không thể thực thi được, hoặc từ các hành động pháp lý, các thay đổi trong luật và quy định. Rủi ro này thường được xếp là một bộ phận của rủi ro hoạt động.</li>
+<li><strong>Rủi ro Mô hình (Model Risk):</strong> Rủi ro thua lỗ do sử dụng các mô hình định lượng không chính xác hoặc không phù hợp để ra quyết định. Rủi ro này có thể đến từ các giả định sai lầm, lỗi lập trình, dữ liệu đầu vào kém chất lượng. Đây là một rủi ro ngày càng được quan tâm trong bối cảnh các mô hình tài chính ngày càng trở nên phức tạp.</li>
+</ul>
+</section>
+</section>
+<section id="quy-trình-quản-trị-rủi-ro-và-khẩu-vị-rủi-ro" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="quy-trình-quản-trị-rủi-ro-và-khẩu-vị-rủi-ro"><span class="header-section-number">2.4</span> 1.4. Quy trình quản trị rủi ro và khẩu vị rủi ro</h2>
+<p>Việc quản trị rủi ro không phải là một hành động đơn lẻ mà là một chu trình liên tục, có hệ thống và được tích hợp vào mọi hoạt động của một tổ chức. Hầu hết các khung quản trị rủi ro hiện đại đều tuân theo một quy trình 5 bước cốt lõi. Bên cạnh đó, để quy trình này hoạt động hiệu quả, tổ chức cần phải xác định rõ “khẩu vị rủi ro” của mình.</p>
+<section id="quy-trình-quản-trị-rủi-ro-5-bước" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="quy-trình-quản-trị-rủi-ro-5-bước"><span class="header-section-number">2.4.1</span> Quy trình quản trị rủi ro 5 bước</h3>
+<p>Một quy trình quản trị rủi ro (Risk Management Process) hiệu quả có thể được mô tả qua 5 bước tuần tự và lặp lại như sau:</p>
+<ol type="1">
+<li><strong>Nhận dạng rủi ro (risk identification):</strong> Đây là bước đầu tiên, nhằm mục đích xác định tất cả các rủi ro tiềm tàng mà tổ chức có thể gặp phải. Các rủi ro này có thể đến từ cả bên trong (quy trình, con người) và bên ngoài (thị trường, pháp lý,…).</li>
+<li><strong>Đo lường và phân tích rủi ro (risk measurement and analysis):</strong> Bước này trả lời các câu hỏi: “Nếu rủi ro này xảy ra, mức độ tổn thất có thể là bao nhiêu (mức độ nghiêm trọng)?” và “Khả năng rủi ro này xảy ra là cao hay thấp (tần suất)?”. Các mô hình định lượng như VaR, ES mà chúng ta sẽ học trong các chương sau là những công cụ chính cho bước này.</li>
+<li><strong>Giám sát rủi ro (risk monitoring):</strong> Rủi ro luôn luôn biến đổi. Do đó, các tổ chức phải liên tục theo dõi trạng thái của các loại rủi ro đã được nhận dạng, các chỉ số cảnh báo sớm (key risk indicators - KRIs) và sự xuất hiện của các rủi ro mới.</li>
+<li><strong>Kiểm soát và giảm thiểu rủi ro (risk control and mitigation):</strong> Dựa trên kết quả đo lường, tổ chức sẽ quyết định cách xử lý mỗi loại rủi ro. Có 4 chiến lược chính:
+<ul>
+<li><strong>Tránh (avoidance):</strong> Không tham gia vào các hoạt động có rủi ro cao.</li>
+<li><strong>Chuyển giao (transfer):</strong> Chuyển một phần hoặc toàn bộ rủi ro cho bên thứ ba (ví dụ: mua bảo hiểm, sử dụng hợp đồng phái sinh).</li>
+<li><strong>Giảm thiểu (mitigation):</strong> Thực hiện các biện pháp để giảm tần suất hoặc mức độ nghiêm trọng của rủi ro (ví dụ: đa dạng hóa danh mục, thiết lập hệ thống kiểm soát nội bộ).</li>
+<li><strong>Chấp nhận (acceptance):</strong> Chấp nhận một số rủi ro là một phần tất yếu của hoạt động kinh doanh, đặc biệt là các rủi ro có xác suất thấp và tác động nhỏ.</li>
+</ul></li>
+<li><strong>Báo cáo rủi ro (risk reporting):</strong> Thông tin về rủi ro phải được báo cáo một cách minh bạch, chính xác và kịp thời đến các cấp quản lý và các bên liên quan để họ có thể đưa ra các quyết định phù hợp.</li>
+</ol>
+</section>
+<section id="khẩu-vị-rủi-ro-và-mức-độ-chấp-nhận-rủi-ro" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="khẩu-vị-rủi-ro-và-mức-độ-chấp-nhận-rủi-ro"><span class="header-section-number">2.4.2</span> Khẩu vị rủi ro và mức độ chấp nhận rủi ro</h3>
+<p>Để quy trình trên có ý nghĩa, nó cần được đặt trong một bối cảnh chiến lược cụ thể, được xác định bởi khẩu vị rủi ro (risk appetite).</p>
+<ul>
+<li><strong>Khẩu vị rủi ro:</strong> Là mức độ và loại rủi ro mà một tổ chức <strong>sẵn sàng chấp nhận</strong> để theo đuổi các mục tiêu chiến lược của mình. Đây là một tuyên bố ở tầm vĩ mô, mang tính định hướng.</li>
+<li><strong>Mức độ chấp nhận rủi ro (risk tolerance):</strong> Là các giới hạn rủi ro cụ thể, có thể đo lường được cho từng loại rủi ro, từng phòng ban hoặc từng sản phẩm. Đây là công cụ để cụ thể hóa khẩu vị rủi ro thành các chỉ số hành động.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> Một cách dễ hiểu, khẩu vị rủi ro trả lời câu hỏi chiến lược: <em>“Chúng ta sẵn sàng chấp nhận bao nhiêu rủi ro để đạt được mục tiêu lợi nhuận?”</em>. Trong khi đó, mức độ chấp nhận rủi ro trả lời câu hỏi tác nghiệp: <em>“Cụ thể, tổng giá trị VaR của danh mục cổ phiếu không được vượt quá 10 tỷ đồng”</em> hoặc <em>“Tỷ lệ nợ xấu trên tổng dư nợ không được vượt quá 2%”</em>.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Ví dụ:</strong> Một ngân hàng có khẩu vị rủi ro là “tăng trưởng tín dụng một cách thận trọng, tập trung vào phân khúc bán lẻ”. Để cụ thể hóa điều này, Hội đồng quản trị có thể đặt ra các mức độ chấp nhận rủi ro (risk tolerance) như: tăng trưởng tín dụng tối đa 15%/năm, tỷ lệ cho vay trên tổng huy động (LDR) không quá 80%, và tỷ trọng cho vay bất động sản không chiếm quá 10% tổng danh mục.</p>
+</blockquote>
+</section>
+</section>
+<section id="khung-pháp-lý-quốc-tế-trong-quản-trị-rủi-ro" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="khung-pháp-lý-quốc-tế-trong-quản-trị-rủi-ro"><span class="header-section-number">2.5</span> 1.5. Khung pháp lý quốc tế trong quản trị rủi ro</h2>
+<p>Để đảm bảo sự ổn định của hệ thống tài chính toàn cầu và tạo ra một sân chơi bình đẳng, các cơ quan quản lý ngân hàng trên thế giới đã hợp tác để xây dựng một bộ quy tắc chung về vốn và quản trị rủi ro. Kết quả của sự hợp tác này là Hiệp ước vốn Basel (Basel capital accords), được ban hành bởi Ủy ban Basel về giám sát ngân hàng (BCBS).</p>
+<section id="lịch-sử-phát-triển-của-hiệp-ước-basel" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="lịch-sử-phát-triển-của-hiệp-ước-basel"><span class="header-section-number">2.5.1</span> Lịch sử phát triển của hiệp ước Basel</h3>
+<ul>
+<li><p><strong>Basel I (1988):</strong> Phiên bản đầu tiên tập trung chủ yếu vào <strong>rủi ro tín dụng</strong>. Hiệp ước này yêu cầu các ngân hàng phải duy trì một lượng vốn tối thiểu bằng 8% tài sản có rủi ro (Risk-Weighted Assets - RWA). Tuy nhiên, cách tiếp cận của Basel I còn khá đơn giản, chưa phân biệt rõ mức độ rủi ro của các loại tài sản khác nhau.</p></li>
+<li><p><strong>Basel II (2004):</strong> Là một bước tiến lớn, Basel II mở rộng khung quản trị rủi ro ra ngoài rủi ro tín dụng để bao gồm cả <strong>rủi ro hoạt động</strong> và <strong>rủi ro thị trường</strong>. Điểm nổi bật nhất của Basel II là cấu trúc “Ba trụ cột” lần lượt là:</p>
+<ol type="1">
+<li>Vốn Tối thiểu (Minimum Capital Requirements).</li>
+<li>Quy trình Rà soát của cơ quan giám sát (Supervisory Review Process).</li>
+<li>Nguyên tắc thị trường (Market Discipline).</li>
+</ol></li>
+<li><p><strong>Basel III (2010 và các bản cập nhật sau đó):</strong> Được ban hành sau cuộc khủng hoảng tài chính 2008, Basel III tập trung vào việc khắc phục những điểm yếu của Basel II. Phiên bản này yêu cầu các ngân hàng nắm giữ nhiều vốn hơn và vốn phải có chất lượng cao hơn (nhấn mạnh vào vốn chủ sở hữu). Ngoài ra, Basel III lần đầu tiên đưa ra các yêu cầu cụ thể về quản trị <strong>rủi ro thanh khoản</strong> trên toàn cầu (thông qua các chỉ số LCR và NSFR).</p></li>
+</ul>
+</section>
+<section id="ba-trụ-cột-three-pillars-của-basel-ii" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="ba-trụ-cột-three-pillars-của-basel-ii"><span class="header-section-number">2.5.2</span> Ba trụ cột (Three Pillars) của Basel II</h3>
+<p>Cấu trúc của Basel II (và được kế thừa, nâng cao trong Basel III) dựa trên ba trụ cột bổ trợ cho nhau:</p>
+<ol type="1">
+<li><p><strong>Trụ cột 1: Vốn Tối thiểu (Minimum Capital Requirements):</strong> Trụ cột này đưa ra các phương pháp tính toán tài sản có rủi ro (RWA) cho rủi ro tín dụng, thị trường và hoạt động. Các ngân hàng có thể chọn giữa các phương pháp từ đơn giản (phương pháp chuẩn hóa) đến phức tạp (phương pháp dựa trên xếp hạng nội bộ - IRB), tùy thuộc vào mức độ phát triển của hệ thống quản trị rủi ro của mình.</p></li>
+<li><p><strong>Trụ cột 2: Quy trình Rà soát của Cơ quan Giám sát (Supervisory Review Process):</strong> Trụ cột này yêu cầu các ngân hàng phải có quy trình tự đánh giá mức độ đủ vốn (ICAAP) và cơ quan quản lý phải rà soát, đánh giá quy trình này. Nó đảm bảo rằng ngân hàng không chỉ tuân thủ máy móc Trụ cột 1 mà còn phải xem xét các loại rủi ro khác chưa được đề cập (như rủi ro lãi suất trên sổ ngân hàng, rủi ro danh tiếng).</p></li>
+<li><p><strong>Trụ cột 3: Nguyên tắc Thị trường (Market Discipline):</strong> Trụ cột này yêu cầu các ngân hàng phải công bố thông tin một cách minh bạch về cơ cấu vốn, mức độ rủi ro và quy trình quản trị rủi ro của mình. Mục đích là để thị trường (các nhà đầu tư, nhà phân tích, công chúng) có thể giám sát và đánh giá hoạt động của ngân hàng, từ đó tạo ra kỷ luật thị trường.</p></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của Cơ quan Quản lý:</strong> Tại sao chúng tôi phải tạo ra những quy định phức tạp này? Bởi vì sự sụp đổ của một ngân hàng không chỉ ảnh hưởng đến cổ đông của nó, mà có thể gây ra hiệu ứng domino, kéo sụp cả hệ thống tài chính và nền kinh tế. Mục tiêu của Basel là tạo ra một “tấm đệm vốn” đủ dày để các ngân hàng có thể hấp thụ các cú sốc bất ngờ và xây dựng một văn hóa quản trị rủi ro lành mạnh, từ đó bảo vệ người gửi tiền và sự ổn định chung.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Bài học từ Lịch sử:</strong> Cuộc khủng hoảng tài chính 2008 chính là bài kiểm tra khắc nghiệt nhất đối với Basel II. Người ta nhận ra rằng nhiều ngân hàng tuy tuân thủ yêu cầu về vốn nhưng chất lượng vốn lại thấp và họ hoàn toàn không được chuẩn bị cho một cú sốc thanh khoản nghiêm trọng. Chính vì bài học xương máu này, Basel III đã ra đời với những yêu cầu khắt khe hơn rất nhiều về chất lượng vốn và lần đầu tiên đưa ra các chuẩn mực toàn cầu về rủi ro thanh khoản.</p>
+</blockquote>
+</section>
+</section>
+<section id="công-cụ-thống-kê-cho-phân-tích-rủi-ro" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="công-cụ-thống-kê-cho-phân-tích-rủi-ro"><span class="header-section-number">2.6</span> 1.6. Công cụ thống kê cho phân tích rủi ro</h2>
+<p>Để định lượng rủi ro, trước hết chúng ta phải có khả năng mô tả và hiểu được đặc tính của dữ liệu tài chính, cụ thể là chuỗi tỷ suất sinh lợi (returns) của một tài sản. Thống kê mô tả cung cấp một bộ công cụ mạnh mẽ cho mục đích này, giúp chúng ta tóm tắt các đặc điểm quan trọng của dữ liệu chỉ qua một vài con số.</p>
+<section id="các-moment-thống-kê" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="các-moment-thống-kê"><span class="header-section-number">2.6.1</span> Các Moment thống kê</h3>
+<p>Các đặc tính của một phân phối xác suất thường được tóm tắt qua các “moment”. Bốn moment đầu tiên là quan trọng nhất trong phân tích tài chính.</p>
+<ol type="1">
+<li><strong>Moment bậc nhất:</strong> Là kỳ vọng (mean) hay còn gọi là giá trị trung bình thường được ký hiệu là (<span class="math inline">\(\mu\)</span>). <span class="math display">\[\mu = E[R]\]</span></li>
+<li><strong>Moment bậc hai:</strong> Là phương sai (variance) thường được ký hiệu là (<span class="math inline">\(\sigma^2\)</span>) và độ lệch chuẩn được ký hiệu là (<span class="math inline">\(\sigma\)</span>) đo lường mức độ phân tán xung quanh giá trị trung bình. Đây là thước đo rủi ro cơ bản nhất. <span class="math display">\[\sigma^2 = E[(R - \mu)^2]\]</span></li>
+<li><strong>Moment bậc ba:</strong> Là độ lệch (skewness) thường được ký hiệu là (<span class="math inline">\(S\)</span>) đo lường mức độ bất đối xứng của phân phối.
+<ul>
+<li><span class="math inline">\(S = 0\)</span>: Phân phối đối xứng hoàn hảo (ví dụ: phân phối chuẩn).</li>
+<li><span class="math inline">\(S &gt; 0\)</span>: Phân phối lệch phải (positive skew). Đuôi bên phải dài hơn, cho thấy có xác suất xảy ra các khoản lãi lớn bất thường.</li>
+<li><span class="math inline">\(S &lt; 0\)</span>: Phân phối lệch trái (negative skew). Đuôi bên trái dài hơn, cho thấy có xác suất xảy ra các khoản lỗ lớn bất thường. <strong>Hầu hết các chuỗi tỷ suất sinh lợi của tài sản tài chính đều có độ lệch âm</strong>, phản ánh hiện tượng “rủi ro sụp đổ” (crash risk). <span class="math display">\[S = E\left[ \left( \frac{R - \mu}{\sigma} \right)^3 \right]\]</span></li>
+</ul></li>
+<li><strong>Moment bậc bốn:</strong> Là độ nhọn (kurtosis) thường được ký hiệu bởi (<span class="math inline">\(K\)</span>) đo lường mức độ “nhọn” của đỉnh và độ “dày” của hai đuôi phân phối so với phân phối chuẩn.
+<ul>
+<li><span class="math inline">\(K = 3\)</span>: Phân phối có độ nhọn trung bình (mesokurtic), tương tự phân phối chuẩn.</li>
+<li><span class="math inline">\(K &gt; 3\)</span>: Phân phối nhọn hơn (leptokurtic). Đặc điểm quan trọng nhất là nó có <strong>“đuôi dày” (fat tails)</strong>, nghĩa là các sự kiện cực đoan (lãi hoặc lỗ rất lớn) xảy ra thường xuyên hơn so với dự báo của phân phối chuẩn. Đây là đặc tính phổ biến nhất của dữ liệu tài chính.</li>
+<li><span class="math inline">\(K &lt; 3\)</span>: Phân phối phẳng hơn (platykurtic), đuôi mỏng hơn, các giá trị cực đoan ít xảy ra hơn. <span class="math display">\[K = E\left[ \left( \frac{R - \mu}{\sigma} \right)^4 \right]\]</span> <em>Lưu ý</em>: Nhiều phần mềm thống kê tính toán <strong>excess kurtosis</strong> (độ nhọn thừa) = <span class="math inline">\(K - 3\)</span>. Khi đó, giá trị dương của excess kurtosis cho thấy phân phối có đuôi dày.*</li>
+</ul></li>
+</ol>
+</section>
+<section id="các-phân-phối-xác-suất-phổ-biến" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="các-phân-phối-xác-suất-phổ-biến"><span class="header-section-number">2.6.2</span> Các phân phối xác suất phổ biến</h3>
+<ul>
+<li><strong>Phân phối Chuẩn</strong> (Normal Distribution): Là phân phối nền tảng trong thống kê, phân phối này có tính đối xứng hoàn hảo (<span class="math inline">\(S=0\)</span>) và có độ nhọn bằng 3. Tuy nhiên, giả định tỷ suất sinh lợi tuân theo phân phối chuẩn thường không thực tế vì nó đánh giá thấp xác suất xảy ra các sự kiện cực đoan.</li>
+<li><strong>Phân phối Student’s t:</strong> Đây là một phân phối đối xứng nhưng có đuôi dày hơn phân phối chuẩn. Mức độ dày của đuôi được kiểm soát bởi một tham số gọi là “bậc tự do” (degrees of freedom). Phân phối Student’s t thường mô tả dữ liệu tài chính tốt hơn phân phối chuẩn.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của nhà phân tích định lượng (Quant):</strong> “Bốn moment thống kê này là ‘bảng ADN’ của một chuỗi lợi suất. Trước khi xây dựng bất kỳ mô hình phức tạp nào, việc đầu tiên chúng ta phải làm là xem xét bảng ADN này. Độ lệch âm cho chúng ta biết phải cẩn trọng với rủi ro sụp đổ. Độ nhọn cao cảnh báo tôi rằng mô hình dựa trên phân phối chuẩn sẽ thất bại. Dữ liệu luôn kể một câu chuyện, và các moment này chính là những chương đầu tiên của câu chuyện đó.”</p>
+</blockquote>
+</section>
+</section>
+<section id="dữ-liệu-chuỗi-thời-gian-trong-tài-chính" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="dữ-liệu-chuỗi-thời-gian-trong-tài-chính"><span class="header-section-number">2.7</span> 1.7. Dữ liệu chuỗi thời gian trong tài chính</h2>
+<p>Dữ liệu tài chính không đơn thuần chỉ là những con số mà khi chúng được sắp xếp lại theo thứ tự thời gian, chúng tạo thành một <strong>chuỗi số liệu theo thời gian (time series)</strong> và thường được gọi ngắn gọn là <em>chuỗi thời gian</em>, bản thân nó hàm chứa những quy luật, những đặc tính rất đặc thù của hoạt động tài chính. Việc hiểu rõ những quu luật và các đặc tính này là tối quan trọng, bởi chúng sẽ quyết định loại mô hình nào là phù hợp và loại mô hình nào sẽ thất bại.</p>
+<section id="các-đặc-tính-phổ-biến-của-chuỗi-thời-gian-tài-chính" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="các-đặc-tính-phổ-biến-của-chuỗi-thời-gian-tài-chính"><span class="header-section-number">2.7.1</span> Các đặc tính phổ biến của chuỗi thời gian tài chính</h3>
+<p>Qua nhiều thập kỷ nghiên cứu, các nhà kinh tế lượng đã phát hiện ra một số đặc tính gần như luôn xuất hiện trong các chuỗi tỷ suất sinh lợi của các tài sản tài chính, bất kể là cổ phiếu, trái phiếu hay ngoại hối. Các đặc tính này được gọi là “Stylized Facts”.</p>
+<section id="hiệu-ứng-cụm-biến-động-volatility-clustering" class="level4" data-number="2.7.1.1">
+<h4 data-number="2.7.1.1" class="anchored" data-anchor-id="hiệu-ứng-cụm-biến-động-volatility-clustering"><span class="header-section-number">2.7.1.1</span> Hiệu ứng cụm biến động (volatility clustering)</h4>
+<p>Đây là đặc tính phổ biến nhất của dữ liệu tài chính. Hiệu ứng này chỉ ra rằng sự biến động của thị trường có xu hướng tụ lại thành cụm, trong đó các giai đoạn có biến động lớn (High Volatility) có xu hướng được nhóm lại với nhau, và tương tự, các giai đoạn có biến động thấp (Low Volatility) cũng có xu hướng được nhóm lại với nhau. Nói cách khác:</p>
+<ul>
+<li>Tin xấu xảy ra liên tiếp: Sau một ngày thị trường có biến động mạnh (giá thay đổi lớn), ngày hôm sau và các ngày tiếp theo cũng có khả năng lớn là sẽ có biến động mạnh.</li>
+<li>Tin tốt cũng xảy ra liên tiếp: Sau một giai đoạn thị trường ổn định, biến động thấp, giai đoạn tiếp theo cũng có khả năng lớn là sẽ tiếp tục ổn định, biến động thấp.</li>
+</ul>
+<p>Hiện tượng này còn được gọi là tính ỳ (Persistence) của phương sai có điều kiện.</p>
+<p><img src="./images/H1.2.png" class="img-fluid"></p>
+</section>
+<section id="phân-phối-duôi-dày-heavy-tail-fat-tail" class="level4" data-number="2.7.1.2">
+<h4 data-number="2.7.1.2" class="anchored" data-anchor-id="phân-phối-duôi-dày-heavy-tail-fat-tail"><span class="header-section-number">2.7.1.2</span> Phân phối duôi dày (Heavy-tail / Fat-tail)</h4>
+<p>Đây là đặc tính quan trọng và nguy hiểm nhất của dữ liệu tài chính. Để hiểu “đuôi dày” là gì, trước tiên ta cần hình dung về “đuôi mỏng” của phân phối Chuẩn (Normal distribution).</p>
+<p><strong>Ảo tưởng của phân phối chuẩn (thế giới của Gauss):</strong> Trong một thế giới tuân theo phân phối chuẩn, mọi biến động đều xoay quanh giá trị trung bình. Các sự kiện cực đoan (nằm ở hai đầu “đuôi” của đường cong phân phối) là cực kỳ hiếm gặp. - Theo lý thuyết thống kê chuẩn, xác suất để thị trường giảm quá 5 độ lệch chuẩn (sự kiện 5-Sigma) là khoảng 1 lần trong 13.000 năm. - Nghĩa là, nếu thị trường tài chính tuân theo phân phối chuẩn, một sự kiện như “Ngày thứ Hai đen tối” (1987) hay sự sụp đổ của Lehman Brothers (2008) lẽ ra không nên xảy ra trong suốt lịch sử loài người.</p>
+<p><strong>Thực tế của phân phối đuôi dày (thế giới tài chính):</strong> Tuy nhiên, thực tế lại chứng minh điều ngược lại. Các sự kiện 5-Sigma, thậm chí 10-Sigma, xảy ra với tần suất “đáng báo động”: vài năm hoặc vài thập kỷ một lần, chứ không phải hàng nghìn năm. - <strong>Định nghĩa:</strong> Một phân phối được gọi là có “đuôi dày” khi phần đuôi của đường cong phân phối (đại diện cho các giá trị cực đoan) nằm cao hơn so với đuôi của phân phối chuẩn. - <strong>Ý nghĩa hình ảnh:</strong> Hãy tưởng tượng đường cong phân phối là một con khủng long. Phân phối chuẩn là con khủng long có cái đuôi nhỏ và ngắn. Phân phối tài chính là con khủng long có cái đuôi to, dài và nặng. “Trọng lượng” nằm ở cái đuôi này chính là xác suất xảy ra các thảm họa tài chính.</p>
+<p><strong>Hệ quả nghiêm trọng:</strong> Việc bỏ qua tính chất đuôi dày (giả định dữ liệu là phân phối chuẩn) sẽ dẫn đến việc <strong>đánh giá thấp rủi ro một cách nghiêm trọng</strong>.</p>
+<ol type="1">
+<li>Các mô hình quản trị rủi ro sẽ báo cáo rằng “xác suất thua lỗ lớn là gần như bằng 0”.</li>
+<li>Các nhà quản trị sẽ chủ quan, sử dụng đòn bẩy cao.</li>
+<li>Khi “sự kiện đuôi” (tail event) xảy ra, nó quét sạch thành quả của nhiều năm lợi nhuận ổn định.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của Nhà phân tích định lượng:</strong> “Trong vật lý, nếu bạn thả một quả táo 1 triệu lần, nó sẽ rơi xuống đất cả 1 triệu lần theo quy luật của Newton. Nhưng trong tài chính, bạn có thể thắng 99 lần liên tiếp để rồi mất trắng ở lần thứ 100 vì một sự kiện đuôi dày (Black Swan). Đối với tôi, Kurtosis (độ nhọn) không chỉ là một con số thống kê. Nếu Kurtosis &gt; 3, đó là tiếng còi báo động: ‘Cẩn thận! Đừng dùng phân phối chuẩn để tính VaR, nếu không bạn sẽ phá sản trước khi kịp nhận ra sai lầm’.”</p>
+</blockquote>
+<p><strong>Một sự so sánh trực quan cho phân phối đuổi dày và đuôi mỏng</strong> &gt; - <strong>Chiều cao con người (Phân phối chuẩn):</strong> Nếu bạn chọn ngẫu nhiên 1.000 người, hầu hết sẽ cao quanh mốc 1m6-1m8. Bạn sẽ không bao giờ gặp ai cao 3 mét hay 50cm. Các giá trị cực đoan là bất khả thi. &gt; - <strong>Tài sản con người (Phân phối đuôi dày):</strong> Nếu bạn chọn ngẫu nhiên 1.000 người, hầu hết sẽ có tài sản trung bình. Nhưng bạn hoàn toàn có thể gặp 1 người (như Elon Musk) có tài sản lớn hơn tổng tài sản của 999 người còn lại cộng lại. Đây chính là đặc tính của thị trường tài chính: các biến động cực lớn chi phối cuộc chơi. <img src="./images/H1.3.png" class="img-fluid"></p>
+<ol type="1">
+<li><strong>Vùng Đỉnh (Peak - Đường màu đỏ nằm TRÊN đường màu xanh):</strong>
+<ul>
+<li>Phân phối thực tế (Đuôi dày) nhọn hơn và cao hơn.</li>
+<li><em>Ý nghĩa:</em> Trong phần lớn thời gian giao dịch, thị trường tài chính thường có những biến động rất nhỏ (gần 0), ít biến động hơn so với dự báo của phân phối chuẩn. Thị trường thường “ngủ yên” hoặc dao động ngang (sideway).</li>
+</ul></li>
+<li><strong>Vùng Vai (Shoulders - Đường màu đỏ nằm DƯỚI đường màu xanh):</strong>
+<ul>
+<li>Ở khoảng +/- 1 đến 2 độ lệch chuẩn, đường màu đỏ thấp hơn.</li>
+<li><em>Ý nghĩa:</em> Các biến động mức độ trung bình ít xảy ra hơn so với lý thuyết chuẩn.</li>
+</ul></li>
+<li><strong>Vùng Đuôi (Tails - Đường màu đỏ lại nằm TRÊN đường màu xanh):</strong>
+<ul>
+<li>Ở ngoài vùng +/- 3 độ lệch chuẩn, đường màu đỏ vươn ra xa và nằm cao hơn hẳn.</li>
+<li><em>Ý nghĩa:</em> Để bù lại cho vùng vai thấp, xác suất dồn về hai đuôi. Những sự kiện cực đoan (thảm họa hoặc lãi đột biến) xảy ra thường xuyên hơn rất nhiều.</li>
+</ul></li>
+</ol>
+<p><strong>Tóm lại:</strong> Dữ liệu tài chính có đặc tính <strong>“Ổn định giả tạo, sụp đổ bất ngờ”</strong>. Phần lớn thời gian nó biến động ít hơn chuẩn (Đỉnh nhọn), nhưng khi có biến cố, nó biến động dữ dội hơn chuẩn rất nhiều (Đuôi dày).</p>
+</section>
+<section id="hiệu-ứng-đòn-bẩy-leverage-effect" class="level4" data-number="2.7.1.3">
+<h4 data-number="2.7.1.3" class="anchored" data-anchor-id="hiệu-ứng-đòn-bẩy-leverage-effect"><span class="header-section-number">2.7.1.3</span> Hiệu ứng Đòn bẩy (Leverage Effect)</h4>
+<p>Trong khi “Hiệu ứng cụm biến động” cho chúng ta biết biến động thay đổi theo thời gian, thì “Hiệu ứng đòn bẩy” tiết lộ một bí mật sâu hơn: <strong>Sự biến động là khác nhau đối với tin tốt và tin xấu.</strong></p>
+<p>Đây là một dạng của <strong>tính bất đối xứng (asymmetry)</strong> trong thị trường tài chính:</p>
+<ul>
+<li><strong>Tin xấu (Giá giảm):</strong> Thường gây ra sự gia tăng mạnh mẽ và tức thời của biến động.</li>
+<li><strong>Tin tốt (Giá tăng):</strong> Cũng có thể làm tăng biến động, nhưng mức độ thường thấp hơn nhiều, hoặc thậm chí làm giảm biến động.</li>
+</ul>
+<p>Nói cách khác, thị trường thường “hoảng loạn” khi giá giảm nhiều hơn là “hưng phấn” khi giá tăng. Mối tương quan giữa tỷ suất sinh lợi của tài sản và sự thay đổi biến động của nó thường là <strong>âm</strong>.</p>
+<p><img src="./images/H1.4.png" class="img-fluid"></p>
+<p>Khi nhìn vào biểu đồ này (đường màu đỏ), người học sẽ thấy:</p>
+<ol type="1">
+<li><strong>Bên trái số 0 (Tin Xấu):</strong> Đường cong dốc lên rất nhanh. Nghĩa là khi hôm qua giá giảm càng sâu, biến động hôm nay càng tăng vọt.</li>
+<li><strong>Bên phải số 0 (Tin Tốt):</strong> Đường cong thoải hơn (thậm chí có thể đi ngang). Nghĩa là khi hôm qua giá tăng, biến động hôm nay có tăng nhưng ít hơn, hoặc không thay đổi nhiều.</li>
+<li><strong>Kết luận:</strong> Đây chính là hình ảnh trực quan của câu nói “Thị trường đi lên bằng thang bộ, đi xuống bằng thang máy”.</li>
+</ol>
+<p><strong>Tại sao hiện tượng này lại xảy ra?</strong></p>
+<p>Có hai lời giải thích chính cho hiện tượng này, một về mặt tài chính doanh nghiệp và một về mặt tâm lý hành vi:</p>
+<ol type="1">
+<li><strong>Giả thuyết đòn bẩy tài chính (Fischer Black, 1976):</strong> Đây là lời giải thích kinh điển mang lại tên gọi cho hiệu ứng này. Hãy hình dung cấu trúc vốn của một công ty gồm vốn chủ sở hữu (<span class="math inline">\(E\)</span>) và nợ (<span class="math inline">\(D\)</span>).
+<ul>
+<li>Khi giá cổ phiếu <strong>giảm</strong> (tin xấu), giá trị của vốn chủ sở hữu (<span class="math inline">\(E\)</span>) giảm xuống, trong khi nghĩa vụ nợ (<span class="math inline">\(D\)</span>) vẫn giữ nguyên.</li>
+<li>Hệ quả là tỷ lệ <strong>Nợ trên Vốn chủ sở hữu (<span class="math inline">\(D/E\)</span>)</strong> — tức đòn bẩy tài chính — sẽ <strong>tăng lên</strong>.</li>
+<li>Một công ty có đòn bẩy cao hơn được coi là rủi ro hơn (dễ vỡ nợ hơn). Do đó, các nhà đầu tư sẽ cảm thấy bất an hơn, dẫn đến việc giá cổ phiếu dao động mạnh hơn (biến động tăng).</li>
+<li>Ngược lại, khi giá cổ phiếu tăng, đòn bẩy tài chính giảm, công ty trở nên an toàn hơn, và biến động có xu hướng giảm hoặc tăng không đáng kể.</li>
+</ul></li>
+<li><strong>Giả thuyết Phản hồi Biến động (Volatility Feedback):</strong></li>
+</ol>
+<p>Lời giải thích này tập trung vào hành vi nhà đầu tư. - Khi biến động thị trường tăng lên (do bất kỳ lý do gì), các nhà đầu tư sẽ cảm thấy rủi ro cao hơn. - Để chấp nhận nắm giữ tài sản rủi ro này, họ yêu cầu một mức <strong>phần bù rủi ro (risk premium)</strong> cao hơn. - Để phần bù rủi ro tăng lên trong khi dòng tiền kỳ vọng không đổi, giá tài sản buộc phải <strong>giảm xuống</strong>. - Như vậy, sự gia tăng của biến động đã “phản hồi” ngược lại làm giá giảm thêm, tạo ra một vòng xoáy đi xuống.</p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của Nhà giao dịch (Trader):</strong> “Thị trường chứng khoán đi lên bằng thang bộ nhưng đi xuống bằng thang máy. Khi thị trường tăng (thang bộ), mọi thứ diễn ra từ từ, biến động thấp, nhà đầu tư bình tĩnh. Nhưng khi thị trường sập (thang máy), nỗi sợ hãi bao trùm, mọi người bán tháo cùng lúc, khiến giá rơi tự do và biến động bùng nổ ngay lập tức. Mô hình của anh phải bắt được cái ‘thang máy’ này, nếu coi tin tốt và tin xấu như nhau là chết chắc.”</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Ý nghĩa đối với Mô hình hóa:</strong> Hiệu ứng đòn bẩy cho thấy các mô hình GARCH thông thường (Symmetric GARCH) có một điểm yếu lớn: chúng coi một cú sốc +5% và -5% có tác động như nhau đến biến động ngày mai. Điều này sai thực tế. Để khắc phục, chúng ta cần các mô hình <strong>GARCH phi đối xứng (Asymmetric GARCH)</strong> như EGARCH hay GJR-GARCH, cho phép “tin xấu” có trọng số lớn hơn “tin tốt” trong việc dự báo rủi ro.</p>
+</blockquote>
+</section>
+</section>
+<section id="tính-dừng-stationarity" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="tính-dừng-stationarity"><span class="header-section-number">2.7.2</span> Tính dừng (Stationarity)</h3>
+<p>Một chuỗi thời gian được gọi là <strong>dừng (stationary)</strong> nếu các đặc tính thống kê của nó (như trung bình, phương sai, và tự tương quan) không thay đổi theo thời gian. - <strong>Chuỗi không dừng (Non-stationary):</strong> Chuỗi giá cổ phiếu là một ví dụ điển hình. Giá có xu hướng tăng theo thời gian (trung bình thay đổi) và mức độ biến động của nó cũng có thể thay đổi. - <strong>Chuỗi dừng (Stationary):</strong> Chuỗi tỷ suất sinh lợi cổ phiếu thường được coi là dừng. Tỷ suất sinh lợi có xu hướng dao động quanh một mức trung bình cố định (thường gần bằng 0) và có phương sai tương đối ổn định trong một khoảng thời gian nhất định.</p>
+<p>Hầu hết các mô hình chuỗi thời gian cổ điển (như ARMA) đều yêu cầu dữ liệu đầu vào phải là chuỗi dừng. Do đó, việc kiểm tra tính dừng là một bước bắt buộc trong quy trình phân tích. Công cụ phổ biến nhất để làm việc này là <strong>kiểm định nghiệm đơn vị Augmented Dickey-Fuller (ADF Test)</strong>. - <strong>Giả thuyết null (<span class="math inline">\(H_0\)</span>):</strong> Chuỗi có nghiệm đơn vị (unit root), tức là không dừng. - <strong>Giả thuyết đối (<span class="math inline">\(H_a\)</span>):</strong> Chuỗi không có nghiệm đơn vị, tức là dừng. Chúng ta sẽ muốn bác bỏ giả thuyết <span class="math inline">\(H_0\)</span>, tức là tìm một giá trị p-value nhỏ (thường &lt; 0.05).</p>
+</section>
+<section id="hàm-tự-tương-quan-và-tự-tương-quan-riêng-phần" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="hàm-tự-tương-quan-và-tự-tương-quan-riêng-phần"><span class="header-section-number">2.7.3</span> Hàm tự tương quan và tự tương quan riêng phần</h3>
+<p>Đây là hai công cụ đồ thị giúp chúng ta “nhìn” vào cấu trúc bên trong của một chuỗi thời gian. - <strong>Hàm tự tương quan (Autocorrelation Function - ACF):</strong> Đo lường mức độ tương quan của chuỗi thời gian với chính nó ở các độ trễ (lags) khác nhau. Ví dụ, ACF ở độ trễ 1 đo lường tương quan giữa giá trị hôm nay (<span class="math inline">\(y_t\)</span>) và giá trị hôm qua (<span class="math inline">\(y_{t-1}\)</span>). - <strong>Hàm tự tương quan riêng phần (Partial Autocorrelation Function - PACF):</strong> Cũng đo lường tương quan giữa <span class="math inline">\(y_t\)</span> và <span class="math inline">\(y_{t-k}\)</span>, nhưng nó loại bỏ ảnh hưởng của các giá trị trung gian (<span class="math inline">\(y_{t-1}, y_{t-2}, ..., y_{t-k+1}\)</span>).</p>
+<p>Các biểu đồ ACF và PACF giúp chúng ta nhận diện cấu trúc phụ thuộc trong dữ liệu, là cơ sở để lựa chọn các mô hình dự báo như ARMA/ARIMA.</p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của Nhà phân tích định lượng (Quant):</strong> “Khi tôi nhận được một bộ dữ liệu chuỗi thời gian mới, tôi không vội vàng xây dựng mô hình ngay. Tôi hành động như một bác sĩ. Đầu tiên, tôi phải ‘khám tổng quát’ cho bệnh nhân. Biểu đồ chuỗi thời gian cho tôi thấy ‘cụm biến động’. Kiểm định ADF cho tôi biết ‘bệnh nhân’ có ‘khỏe mạnh’ (dừng) hay không. Biểu đồ ACF/PACF giống như ảnh chụp X-quang, tiết lộ cấu trúc xương bên trong. Chỉ sau khi hoàn thành tất cả các bước chẩn đoán này, tôi mới có thể tự tin kê đơn – tức là lựa chọn mô hình phù hợp.”</p>
+</blockquote>
+</section>
+</section>
+<section id="vai-trò-của-công-cụ-phái-sinh-trong-quản-trị-rủi-ro" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="vai-trò-của-công-cụ-phái-sinh-trong-quản-trị-rủi-ro"><span class="header-section-number">2.8</span> 1.8. Vai trò của công cụ phái sinh trong quản trị rủi ro</h2>
+<p>Công cụ phái sinh (derivatives) là các hợp đồng tài chính mà giá trị của chúng phụ thuộc vào (hoặc bắt nguồn từ) giá trị của một tài sản cơ sở (underlying asset) như cổ phiếu, trái phiếu, hàng hóa, tỷ giá, hay lãi suất.</p>
+<p>Trong quản trị rủi ro, phái sinh không phải là công cụ để “đánh bạc” (đầu cơ), mà là công cụ để <strong>phòng vệ</strong> (hedging). Cơ chế cơ bản của nó là chuyển giao rủi ro từ người không muốn nắm giữ nó sang người sẵn sàng chấp nhận nó (hoặc sang một người khác cần rủi ro ngược lại).</p>
+<section id="các-công-cụ-phái-sinh-chủ-chốt" class="level3" data-number="2.8.1">
+<h3 data-number="2.8.1" class="anchored" data-anchor-id="các-công-cụ-phái-sinh-chủ-chốt"><span class="header-section-number">2.8.1</span> Các công cụ phái sinh chủ chốt</h3>
+<ol type="1">
+<li><strong>Hợp đồng Kỳ hạn (Forwards) và Tương lai (Futures):</strong> Cho phép khóa chặt một mức giá mua hoặc bán tài sản tại một thời điểm trong tương lai.
+<ul>
+<li><em>Ứng dụng:</em> Một doanh nghiệp xuất khẩu sợ tỷ giá USD giảm sẽ bán hợp đồng tương lai USD để khóa doanh thu tiền đồng.</li>
+</ul></li>
+<li><strong>Hợp đồng Quyền chọn (Options):</strong> Trao cho người mua quyền (nhưng không bắt buộc) mua hoặc bán tài sản ở một mức giá cố định.
+<ul>
+<li><em>Ứng dụng:</em> Giống như mua bảo hiểm. Bạn trả phí (premium) để được bảo vệ nếu giá đi ngược lại dự đoán, nhưng vẫn giữ được cơ hội lợi nhuận nếu giá đi đúng hướng.</li>
+</ul></li>
+<li><strong>Hợp đồng Hoán đổi (Swaps):</strong> Thỏa thuận trao đổi các dòng tiền trong tương lai. Phổ biến nhất là Hoán đổi Lãi suất (Interest Rate Swap).
+<ul>
+<li><em>Ứng dụng:</em> Một doanh nghiệp vay lãi suất thả nổi (biến động) lo sợ lãi suất tăng có thể hoán đổi sang lãi suất cố định để ổn định chi phí vốn.</li>
+</ul></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của Nhà quản trị:</strong> Câu hỏi chiến lược: <em>“Chúng ta là công ty sản xuất cà phê hay là công ty đầu cơ giá cà phê?”</em>. Nếu câu trả lời là “sản xuất”, thì việc giá cà phê nguyên liệu biến động là một rủi ro cần loại bỏ. Nhà quản trị sẽ dùng phái sinh để cố định chi phí đầu vào. Mục tiêu không phải là kiếm lời từ phái sinh, mà là để “mua sự an tâm”, giúp lợi nhuận kinh doanh cốt lõi trở nên ổn định và dự báo được.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Bài học từ lịch sử:</strong> Warren Buffett từng gọi phái sinh là “Vũ khí hủy diệt hàng loạt về tài chính” (Financial Weapons of Mass Destruction). Tại sao? Vì chúng là con dao hai lưỡi sắc bén nhất. Năm 2008, tập đoàn bảo hiểm khổng lồ <strong>AIG</strong> đã sụp đổ vì bán các hợp đồng Hoán đổi rủi ro tín dụng (Credit Default Swaps - CDS) để bảo hiểm cho hàng tỷ đô la trái phiếu thế chấp. AIG đã thu phí bảo hiểm khổng lồ nhưng không hề dự phòng cho kịch bản tất cả các trái phiếu cùng vỡ nợ một lúc. Khi khủng hoảng xảy ra, công cụ vốn dĩ dùng để “quản trị rủi ro” đã trở thành nguyên nhân gây ra rủi ro hệ thống.</p>
+</blockquote>
+<p><em>Ví dụ:</em> Chiến lược phòng vệ bằng quyền chọn (protective put)</p>
+<p>Cách tốt nhất để hiểu vai trò “bảo hiểm” của phái sinh là nhìn vào biểu đồ lợi nhuận (Payoff Diagram).</p>
+<p>Giả sử bạn đang nắm giữ một cổ phiếu giá 100<span class="math inline">\(. Bạn sợ giá giảm, nên bạn mua một **Quyền chọn Bán (Put Option)** với giá thực hiện (Strike Price) là 95\)</span>.</p>
+<ul>
+<li>Nếu giá cổ phiếu giảm xuống 50$, quyền chọn bán sẽ bù đắp phần lỗ.</li>
+<li>Nếu giá cổ phiếu tăng lên 150$, bạn vẫn hưởng lãi (trừ đi phí mua quyền chọn).</li>
+</ul>
+<p><img src="./images/H1.5.png" class="img-fluid"></p>
+<p>Biểu đồ trên cho thấy rằng việc mua quyền chọn bán đã tạo ra một “sàn bảo vệ” cho khoản đầu tư cổ phiếu của bạn. Dù giá cổ phiếu có giảm mạnh đến đâu, bạn cũng không bị lỗ quá mức (giới hạn bởi giá thực hiện của quyền chọn). Đây chính là bản chất của việc sử dụng phái sinh trong quản trị rủi ro: <strong>bảo vệ khỏi những cú sốc tiêu cực trong khi vẫn giữ được cơ hội tăng trưởng.</strong></p>
+<ul>
+<li><strong>Đường nét đứt màu xám (Không phòng vệ):</strong> Nếu giá giảm sâu (về phía trái), bạn lỗ nặng. Rủi ro là tuyến tính.</li>
+<li><strong>Đường liền màu xanh đậm (Đã phòng vệ):</strong> Khi giá giảm xuống dưới mức 95$, đường lợi nhuận đi ngang. Khoản lỗ của bạn bị chặn lại (giới hạn). Bạn không thể lỗ quá mức này bất kể thị trường sập mạnh đến đâu. Đây chính là vai trò của phái sinh trong quản trị rủi ro: <strong>biến đổi hình dạng của rủi ro</strong> từ tuyến tính sang phi tuyến tính để bảo vệ vốn.</li>
+</ul>
+</section>
+</section>
+<section id="tóm-tắt-nội-dung-chương" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="tóm-tắt-nội-dung-chương"><span class="header-section-number">2.9</span> 1.9. Tóm tắt nội dung chương</h2>
+<p>Chương 1 đã đặt nền móng toàn diện cho hành trình chinh phục lĩnh vực định lượng rủi ro tài chính. Dưới đây là những điểm cốt yếu mà bạn cần ghi nhớ:</p>
+<ol type="1">
+<li><strong>Bản chất của Rủi ro:</strong> Rủi ro là sự không chắc chắn của kết quả tương lai, được định lượng bằng độ lệch chuẩn (<span class="math inline">\(\sigma\)</span>) của lợi nhuận xung quanh giá trị kỳ vọng. Rủi ro gồm hai phần: Hệ thống (Systematic - không thể đa dạng hóa) và Phi hệ thống (Unsystematic - có thể loại bỏ).</li>
+<li><strong>Các loại Rủi ro Chính:</strong>
+<ul>
+<li><em>Thị trường:</em> Biến động bất lợi của giá, lãi suất, tỷ giá.</li>
+<li><em>Tín dụng:</em> Đối tác mất khả năng thanh toán.</li>
+<li><em>Thanh khoản:</em> Không thể chuyển đổi tài sản thành tiền hoặc thiếu hụt dòng tiền.</li>
+<li><em>Hoạt động:</em> Lỗi từ con người, hệ thống, quy trình.</li>
+</ul></li>
+<li><strong>Quy trình và Khung pháp lý:</strong> Quản trị rủi ro là quy trình 5 bước lặp lại. Khung Basel (với 3 trụ cột) là chuẩn mực quốc tế bắt buộc các ngân hàng phải tuân thủ để đảm bảo an toàn vốn.</li>
+<li><strong>Thống kê Mô tả:</strong> Các moment thống kê (Mean, Variance, Skewness, Kurtosis) là “bảng ADN” của dữ liệu, giúp nhận diện các đặc tính cơ bản trước khi mô hình hóa.</li>
+<li><strong>Phân phối Đuôi dày (Heavy-tail):</strong> Đây là đặc tính quan trọng và nguy hiểm nhất. Dữ liệu tài chính thực tế có “đuôi” dày hơn nhiều so với Phân phối Chuẩn. Điều này có nghĩa là các mô hình dựa trên phân phối chuẩn sẽ <strong>đánh giá thấp nghiêm trọng</strong> xác suất xảy ra các thảm họa tài chính (các sự kiện cực đoan nằm ở vùng đuôi).</li>
+<li><strong>Đặc tính Chuỗi thời gian (Stylized Facts):</strong>
+<ul>
+<li><em>Hiệu ứng Cụm biến động (Volatility Clustering):</em> Biến động không cố định mà thay đổi theo thời gian và tụ lại thành nhóm.</li>
+<li><em>Hiệu ứng Đòn bẩy (Leverage Effect):</em> Thị trường phản ứng mạnh hơn với tin xấu (giá giảm) so với tin tốt (giá tăng).</li>
+</ul></li>
+<li><strong>Giới hạn của Mô hình:</strong> Mô hình định lượng chỉ là bản đồ, không phải là lãnh thổ. Cần kết hợp với phân tích định tính để nhận diện các yếu tố không quan sát được (tâm lý, chính trị) và tránh Rủi ro Mô hình.</li>
+</ol>
+</section>
+<section id="case-studies" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="case-studies"><span class="header-section-number">2.10</span> 1.10. Case Studies</h2>
+<p>Phần này cung cấp 7 tình huống nghiên cứu (4 định tính và 3 định lượng) giúp người học kết nối lý thuyết với thực tiễn.</p>
+<section id="nhóm-a-các-bài-học-lịch-sử-và-phân-tích-định-tính" class="level3" data-number="2.10.1">
+<h3 data-number="2.10.1" class="anchored" data-anchor-id="nhóm-a-các-bài-học-lịch-sử-và-phân-tích-định-tính"><span class="header-section-number">2.10.1</span> Nhóm A: Các bài học lịch sử và Phân tích định tính</h3>
+<p><strong>Case Study 1: Khủng hoảng Tài chính Toàn cầu 2008 – Sự thất bại của Rủi ro Mô hình</strong> * <strong>Bối cảnh:</strong> Các ngân hàng đầu tư sử dụng mô hình Gaussian Copula để định giá các nghĩa vụ nợ được thế chấp (CDO). Mô hình giả định rằng giá nhà đất tại các bang khác nhau của Mỹ không có tương quan cao (tức là giá nhà ở Florida giảm không liên quan gì đến California). * <strong>Sự kiện:</strong> Khi bong bóng vỡ, giá nhà giảm đồng loạt trên toàn nước Mỹ (tương quan tiến về 1). Các mô hình định lượng đánh giá rủi ro là “an toàn” (Triple-A) bỗng chốc trở nên vô giá trị. * <strong>Câu hỏi thảo luận:</strong> Tại sao việc giả định sai về tương quan (Correlation) lại nguy hiểm hơn giả định sai về phương sai? Vai trò của “Rủi ro Mô hình” ở đây là gì?</p>
+<p><strong>Case Study 2: Ngân hàng Barings (1995) – Rủi ro Hoạt động điển hình</strong> * <strong>Bối cảnh:</strong> Nick Leeson, một nhà giao dịch phái sinh tại Singapore, đã thực hiện các giao dịch đầu cơ trái phép vào chỉ số Nikkei 225. * <strong>Sự kiện:</strong> Leeson kiêm nhiệm cả hai vai trò: người giao dịch (Front office) và người kiểm soát giao dịch (Back office), cho phép anh ta giấu các khoản lỗ vào một tài khoản bí mật (tài khoản 88888). Khi thị trường sập sau động đất Kobe, khoản lỗ vượt quá vốn chủ sở hữu của ngân hàng. * <strong>Câu hỏi thảo luận:</strong> Lỗ hổng nào trong quy trình “Kiểm soát và Giám sát” (Bước 3 &amp; 4) đã cho phép sự việc này xảy ra?</p>
+<p><strong>Case Study 3: Long-Term Capital Management (1998) – Thiên nga đen và Đòn bẩy</strong> * <strong>Bối cảnh:</strong> Quỹ đầu cơ LTCM sở hữu đội ngũ gồm 2 giải Nobel Kinh tế. Họ dùng các mô hình toán học phức tạp để kinh doanh chênh lệch giá (arbitrage) với đòn bẩy cực cao (25:1). * <strong>Sự kiện:</strong> Khủng hoảng nợ Nga xảy ra – một sự kiện “Thiên nga đen” mà mô hình của họ cho rằng xác suất gần như bằng 0. Thanh khoản thị trường bốc hơi, LTCM sụp đổ và suýt kéo theo cả hệ thống tài chính Mỹ. * <strong>Câu hỏi thảo luận:</strong> Phân tích mối quan hệ giữa “Đòn bẩy cao” và “Rủi ro thanh khoản”. Tại sao mô hình đúng trong 99% trường hợp vẫn có thể giết chết bạn?</p>
+<p><strong>Case Study 4: Phân tích Khẩu vị Rủi ro của một Ngân hàng Việt Nam</strong> * <strong>Yêu cầu:</strong> Tải Báo cáo thường niên mới nhất của một ngân hàng (ví dụ: Techcombank, VPBank, hoặc Vietcombank). Tìm đọc phần “Quản trị Rủi ro”. * <strong>Câu hỏi thảo luận:</strong> 1. Ngân hàng xác định đâu là rủi ro trọng yếu nhất của họ? 2. Tìm các tuyên bố thể hiện “Khẩu vị rủi ro” (ví dụ: tỷ lệ CAR mục tiêu, tỷ lệ Nợ xấu trần). 3. Họ đang áp dụng Basel II hay Basel III?</p>
+</section>
+<section id="nhóm-b-thực-hành-phân-tích-định-lượng-với-r" class="level3" data-number="2.10.2">
+<h3 data-number="2.10.2" class="anchored" data-anchor-id="nhóm-b-thực-hành-phân-tích-định-lượng-với-r"><span class="header-section-number">2.10.2</span> Nhóm B: Thực hành Phân tích Định lượng với R</h3>
+<p><strong>Case Study 5: “Bắt mạch” VN-Index – Phân tích Thống kê Mô tả</strong> * <strong>Dữ liệu:</strong> Tải dữ liệu VN-Index 10 năm gần nhất. * <strong>Nhiệm vụ:</strong> 1. Tính toán 4 moment thống kê: Mean, SD, Skewness, Kurtosis. 2. Vẽ biểu đồ Histogram lợi suất chồng lên đường phân phối chuẩn. 3. <strong>Câu hỏi:</strong> Dựa vào độ lệch (Skewness) và độ nhọn (Kurtosis), hãy nhận xét về rủi ro đầu tư vào thị trường Việt Nam so với lý thuyết phân phối chuẩn.</p>
+<p><strong>Case Study 6: Kiểm tra “Sức khỏe” Chuỗi thời gian – Tính dừng và Tự tương quan</strong> * <strong>Dữ liệu:</strong> Sử dụng chuỗi giá và chuỗi lợi suất của cổ phiếu FPT. * <strong>Nhiệm vụ:</strong> 1. Thực hiện kiểm định ADF cho chuỗi Giá và chuỗi Lợi suất. Giải thích ý nghĩa của p-value trong từng trường hợp. 2. Vẽ biểu đồ ACF và PACF cho chuỗi lợi suất. 3. <strong>Câu hỏi:</strong> Tại sao chúng ta không thể chạy mô hình dự báo trực tiếp trên chuỗi giá (Price) mà phải dùng chuỗi lợi suất (Returns)?</p>
+<p><strong>Case Study 7: Săn tìm “Cụm biến động” và “Hiệu ứng Đòn bẩy” trên thị trường Crypto</strong> * <strong>Dữ liệu:</strong> Tải dữ liệu Bitcoin (BTC-USD) từ 2018 đến nay. * <strong>Nhiệm vụ:</strong> 1. Vẽ biểu đồ lợi suất theo thời gian để xác định các cụm biến động (Volatility Clustering). Gắn nhãn các sự kiện lớn (ví dụ: Covid-19, FTX sụp đổ). 2. Vẽ biểu đồ “Đường tác động tin tức” (News Impact Curve) đơn giản (Scatter plot giữa <span class="math inline">\(R_{t-1}\)</span> và <span class="math inline">\(|R_t|\)</span>) và thêm đường xu hướng. 3. <strong>Câu hỏi:</strong> Thị trường Crypto có thể hiện hiệu ứng đòn bẩy (bất đối xứng) giống thị trường chứng khoán/ngoại hối không? Hay biến động tăng mạnh ở cả chiều tăng và giảm?</p>
+</section>
+</section>
+<section id="bài-tập-chương-1" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="bài-tập-chương-1"><span class="header-section-number">2.11</span> 1.11. Bài tập Chương 1</h2>
+<p>Phần bài tập được thiết kế chia làm hai phần: Lý thuyết (kiểm tra kiến thức nền tảng) và Thực hành (kỹ năng xử lý dữ liệu với R).</p>
+<section id="phần-a-câu-hỏi-lý-thuyết-15-câu" class="level3" data-number="2.11.1">
+<h3 data-number="2.11.1" class="anchored" data-anchor-id="phần-a-câu-hỏi-lý-thuyết-15-câu"><span class="header-section-number">2.11.1</span> Phần A: Câu hỏi Lý thuyết (15 câu)</h3>
+<p><strong>I. Trắc nghiệm &amp; Định nghĩa (Chọn đáp án đúng hoặc điền từ)</strong></p>
+<ol type="1">
+<li><p><strong>Định nghĩa Rủi ro:</strong> Trong tài chính, rủi ro được định nghĩa tốt nhất là:</p>
+<ol type="a">
+<li>Khả năng mất tiền.</li>
+<li>Sự biến động của lợi nhuận xung quanh giá trị kỳ vọng.</li>
+<li>Xác suất xảy ra khủng hoảng kinh tế.</li>
+<li>Đầu tư vào các tài sản rủi ro cao.</li>
+</ol></li>
+<li><p><strong>Phân loại Rủi ro:</strong> Loại rủi ro nào sau đây có thể được loại bỏ hoặc giảm thiểu thông qua việc đa dạng hóa danh mục đầu tư?</p>
+<ol type="a">
+<li>Rủi ro Hệ thống (Systematic Risk).</li>
+<li>Rủi ro Phi hệ thống (Unsystematic Risk).</li>
+<li>Rủi ro Lãi suất.</li>
+<li>Rủi ro Thị trường.</li>
+</ol></li>
+<li><p><strong>Khẩu vị Rủi ro:</strong> Sự khác biệt chính giữa “Khẩu vị rủi ro” (Risk Appetite) và “Mức độ chấp nhận rủi ro” (Risk Tolerance) là gì?</p></li>
+<li><p><strong>Basel II:</strong> Ba trụ cột (Three Pillars) của Hiệp ước Basel II bao gồm những gì?</p>
+<ol type="a">
+<li>Rủi ro Tín dụng, Rủi ro Thị trường, Rủi ro Hoạt động.</li>
+<li>Yêu cầu vốn tối thiểu, Quy trình rà soát giám sát, Nguyên tắc thị trường.</li>
+<li>VaR, ES, Stress Testing.</li>
+<li>Ngân hàng Trung ương, Ngân hàng Thương mại, Tổ chức Bảo hiểm.</li>
+</ol></li>
+<li><p><strong>Moment Thống kê:</strong> Một phân phối có <strong>Kurtosis (Độ nhọn) &gt; 3</strong> được gọi là gì và nó hàm ý điều gì về rủi ro?</p>
+<ol type="a">
+<li>Platykurtic (Đuôi mỏng) - Rủi ro thấp.</li>
+<li>Mesokurtic (Chuẩn) - Rủi ro trung bình.</li>
+<li>Leptokurtic (Đuôi dày) - Xác suất xảy ra các sự kiện cực đoan cao hơn phân phối chuẩn.</li>
+</ol></li>
+<li><p><strong>Skewness:</strong> Nếu chuỗi lợi suất của một tài sản có <strong>Skewness (Độ lệch) âm</strong>, điều này có nghĩa là:</p>
+<ol type="a">
+<li>Tài sản có xu hướng tăng giá nhiều hơn giảm giá.</li>
+<li>Tài sản có xác suất sụt giảm mạnh (crash) cao hơn xác suất tăng trưởng đột biến.</li>
+<li>Phân phối là đối xứng.</li>
+</ol></li>
+<li><p><strong>Chuỗi thời gian:</strong> Hiện tượng <strong>“Volatility Clustering”</strong> (Cụm biến động) có nghĩa là gì?</p>
+<ol type="a">
+<li>Biến động là hằng số theo thời gian.</li>
+<li>Các giai đoạn biến động cao thường đi kèm với các giai đoạn biến động cao khác.</li>
+<li>Biến động tăng khi giá tăng và giảm khi giá giảm.</li>
+</ol></li>
+<li><p><strong>Hiệu ứng Đòn bẩy:</strong> Tại sao biến động thị trường thường tăng mạnh hơn khi có tin tức xấu (giá giảm) so với khi có tin tức tốt (giá tăng)?</p></li>
+<li><p><strong>Tính dừng (Stationarity):</strong> Tại sao trong phân tích tài chính, chúng ta thường làm việc với chuỗi lợi suất (Returns) thay vì chuỗi giá (Prices)?</p></li>
+<li><p><strong>Phái sinh:</strong> Mục đích chính của việc sử dụng công cụ phái sinh trong quản trị rủi ro doanh nghiệp (Hedging) là gì?</p></li>
+</ol>
+<p><strong>II. Tự luận ngắn</strong></p>
+<ol start="11" type="1">
+<li>Giải thích tại sao việc giả định lợi suất tài chính tuân theo Phân phối Chuẩn (Normal Distribution) có thể dẫn đến việc đánh giá thấp rủi ro trong các cuộc khủng hoảng.</li>
+<li>Phân tích mối quan hệ giữa Rủi ro Thanh khoản và Rủi ro Tín dụng. (Gợi ý: Một khách hàng vỡ nợ ảnh hưởng thế nào đến dòng tiền của ngân hàng?)</li>
+<li>Rủi ro Mô hình (Model Risk) là gì? Hãy cho một ví dụ minh họa về hậu quả của rủi ro mô hình.</li>
+<li>Trong quy trình quản trị rủi ro 5 bước, bước nào quan trọng nhất? Tại sao?</li>
+<li>Hãy giải thích câu nói: “Đa dạng hóa là bữa trưa miễn phí duy nhất trong tài chính” dưới góc độ của Rủi ro Hệ thống và Phi hệ thống.</li>
+</ol>
+<hr>
+</section>
+<section id="phần-b-bài-tập-thực-hành-với-r-15-bài" class="level3" data-number="2.11.2">
+<h3 data-number="2.11.2" class="anchored" data-anchor-id="phần-b-bài-tập-thực-hành-với-r-15-bài"><span class="header-section-number">2.11.2</span> Phần B: Bài tập Thực hành với R (15 bài)</h3>
+<p><strong>Yêu cầu chung:</strong> Tạo một R Script hoặc Quarto file, sử dụng thư viện <code>quantmod</code>, <code>PerformanceAnalytics</code>, <code>ggplot2</code> để giải quyết các bài toán sau.</p>
+<p><strong>Dữ liệu:</strong> Tải dữ liệu của 3 mã: <code>SPY</code> (S&amp;P 500 ETF), <code>GLD</code> (Gold ETF), và <code>BTC-USD</code> (Bitcoin) từ Yahoo Finance, giai đoạn từ <strong>01/01/2018 đến nay</strong>.</p>
+<p><strong>Nhóm 1: Xử lý dữ liệu và Thống kê mô tả</strong></p>
+<ol type="1">
+<li>Tải dữ liệu giá đóng cửa điều chỉnh (Adjusted Close) của 3 mã trên.</li>
+<li>Tính toán lợi suất logarit hàng ngày (Log Returns) cho cả 3 mã.</li>
+<li>Tính toán bảng thống kê mô tả (Mean, SD, Skewness, Excess Kurtosis, Min, Max) cho từng mã.</li>
+<li>So sánh Độ lệch chuẩn (SD) của Bitcoin so với Vàng và S&amp;P 500. Tài sản nào rủi ro nhất?</li>
+<li>So sánh Kurtosis của 3 tài sản. Tài sản nào có “đuôi” dày nhất?</li>
+</ol>
+<p><strong>Nhóm 2: Trực quan hóa Phân phối</strong></p>
+<ol start="6" type="1">
+<li>Vẽ biểu đồ Histogram lợi suất của <code>SPY</code> kèm theo đường cong phân phối chuẩn lý thuyết (có cùng mean và sd).</li>
+<li>Vẽ biểu đồ mật độ xác suất (Density Plot) so sánh phân phối lợi suất của 3 tài sản trên cùng một hình.</li>
+<li>Sử dụng biểu đồ <strong>Q-Q Plot</strong> để kiểm tra tính chuẩn của lợi suất <code>BTC-USD</code>. Nhận xét về sự sai lệch ở phần đuôi.</li>
+<li>Vẽ biểu đồ Boxplot (Biểu đồ hộp) để so sánh sự phân tán lợi suất của 3 tài sản.</li>
+</ol>
+<p><strong>Nhóm 3: Phân tích Chuỗi thời gian</strong></p>
+<ol start="10" type="1">
+<li>Thực hiện kiểm định <strong>Jarque-Bera</strong> cho 3 chuỗi lợi suất. Kết luận xem chúng có tuân theo phân phối chuẩn không (với mức ý nghĩa 5%)?</li>
+<li>Thực hiện kiểm định <strong>ADF (Augmented Dickey-Fuller)</strong> cho chuỗi GIÁ và chuỗi LỢI SUẤT của <code>GLD</code>. Giải thích kết quả.</li>
+<li>Vẽ biểu đồ biến động lợi suất theo thời gian (Time Series Plot) cho <code>SPY</code>. Quan sát và khoanh vùng các giai đoạn thể hiện “Volatility Clustering”.</li>
+</ol>
+<p><strong>Nhóm 4: Tương quan và Hiệu ứng Đòn bẩy</strong></p>
+<ol start="13" type="1">
+<li>Vẽ biểu đồ ACF và PACF cho lợi suất bình phương (<span class="math inline">\(R^2\)</span>) của <code>SPY</code>. (Gợi ý: Lợi suất bình phương là đại diện cho biến động. Nếu ACF của <span class="math inline">\(R^2\)</span> cao, chứng tỏ có hiệu ứng cụm biến động).</li>
+<li>Vẽ biểu đồ Scatter Plot để kiểm tra hiệu ứng đòn bẩy cho <code>SPY</code>: Trục hoành là <span class="math inline">\(R_{t-1}\)</span>, Trục tung là <span class="math inline">\(|R_t|\)</span>. Thêm đường xu hướng (smooth line).</li>
+<li>Tính ma trận tương quan (Correlation Matrix) giữa lợi suất của 3 tài sản. Nhận xét về lợi ích đa dạng hóa khi kết hợp Vàng vào danh mục chứng khoán.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="tài-liệu-tham-khảo" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="tài-liệu-tham-khảo"><span class="header-section-number">2.12</span> 1.12. Tài liệu tham khảo</h2>
+<p>Để nghiên cứu sâu hơn các chủ đề trong Chương 1, bạn đọc có thể tham khảo các nguồn tài liệu uy tín sau:</p>
+<p><strong>Sách giáo trình nòng cốt (Textbooks):</strong></p>
+<ol type="1">
+<li><strong>Hull, J. C. (2018).</strong> <em>Risk Management and Financial Institutions</em> (5th Edition). Wiley.
+<ul>
+<li><em>Đọc thêm:</em> Chương 1 (Introduction) và Chương 2 (Banks). Sách kinh điển về các định chế tài chính và Basel.</li>
+</ul></li>
+<li><strong>Jorion, P. (2007).</strong> <em>Value at Risk: The New Benchmark for Managing Financial Risk</em> (3rd Edition). McGraw-Hill.
+<ul>
+<li><em>Đọc thêm:</em> Chương 4 (The Greek Alphabet of Risk). Tài liệu chuẩn mực về khái niệm VaR.</li>
+</ul></li>
+<li><strong>Alexander, C. (2008).</strong> <em>Market Risk Analysis, Volume I: Quantitative Methods in Finance</em>. Wiley.
+<ul>
+<li><em>Đọc thêm:</em> Phần về Time Series Analysis và Statistical Distributions. Rất mạnh về toán học và định lượng.</li>
+</ul></li>
+<li><strong>Ruppert, D., &amp; Matteson, D. S. (2015).</strong> <em>Statistics and Data Analysis for Financial Engineering: with R examples</em> (2nd Edition). Springer.
+<ul>
+<li><em>Đọc thêm:</em> Chương 2 (Returns) và Chương 4 (Exploratory Data Analysis). Rất tốt cho việc học code R song song với lý thuyết.</li>
+</ul></li>
+</ol>
+<p><strong>Các tài liệu quy định (Regulatory Documents):</strong></p>
+<ol start="5" type="1">
+<li><strong>Basel Committee on Banking Supervision (BCBS).</strong> (2010). <em>Basel III: A global regulatory framework for more resilient banks and banking systems</em>. Bank for International Settlements (BIS).</li>
+</ol>
+<p><strong>Bài báo nghiên cứu kinh điển (Classic Papers):</strong></p>
+<ol start="6" type="1">
+<li><strong>Mandelbrot, B. (1963).</strong> The Variation of Certain Speculative Prices. <em>Journal of Business</em>. (Bài báo tiên phong về phân phối đuôi dày).</li>
+<li><strong>Black, F. (1976).</strong> Studies of stock price volatility changes. <em>Proceedings of the 1976 Meetings of the American Statistical Association</em>. (Bài báo gốc về Hiệu ứng Đòn bẩy).</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="LỜI GIỚI THIỆU{.unnumbered}">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">LỜI GIỚI THIỆU{.unnumbered}</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chuong02.html" class="pagination-link" aria-label="Đo lường rủi ro thị trường">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Đo lường rủi ro thị trường</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

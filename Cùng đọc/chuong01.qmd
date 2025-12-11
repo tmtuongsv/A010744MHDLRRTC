@@ -1,0 +1,555 @@
+---
+title: "Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính"
+---
+
+**Mục tiêu chương**
+
+Sau khi hoàn thành chương này, người học có thể:hhhh
+
+-   **Định nghĩa và phân biệt** được các loại rủi ro tài chính và phi tài chính phổ biến.
+-   **Trình bày** được quy trình 5 bước cơ bản trong quy trình quản trị rủi ro.
+-   **Hiểu được vai trò** của ba trụ cột chính trong khung pháp lý Basel và ý nghĩa của các trụ cột này đối với hệ thống ngân hàng.
+-   **Áp dụng** được các công cụ thống kê cơ bản để mô tả đặc điểm phân phối của chuỗi tỷ suất sinh lợi.
+-   **Nhận diện** được các đặc tính phổ biến của dãy số thời gian trong tài chính và thực hiện các phân tích sơ bộ.
+
+## 1.1 Giới thiệu
+
+Trong lĩnh vực tài chính, rủi ro và lợi nhuận là hai mặt không thể tách rời của một đồng xu. Các quyết định đầu tư, cấp tín dụng hay vận hành một định chế tài chính đều hàm chứa rủi ro. Do đó, chúng ta không thể né tránh hoặc bỏ qua rủi ro, mà ngược lại rủi ro là một yếu tố phải được thấu hiểu, đo lường và quản trị một cách khoa học. Một hệ thống quản trị rủi ro hiệu quả không chỉ giúp tổ chức tồn tại qua những giai đoạn thị trường biến động, mà còn là chìa khóa để nắm bắt cơ hội và tạo ra lợi thế cạnh tranh bền vững.
+
+Chương 1 này sẽ dẫn dắt người học đến cánh cửa đầu tiên để đi vào lĩnh vực *định lượng rủi ro* cho các hoạt động tài chính. Ở đây người học sẽ được trang bị những khái niệm nền tảng về *rủi ro* và *đo lường rủi ro*. Chúng ta sẽ bắt đầu bằng việc trả lời câu hỏi cốt lõi: "Rủi ro là gì và có những loại rủi ro nào?". Tiếp theo, chúng ta sẽ khám phá khung sườn để quản trị rủi ro một cách có hệ thống thông qua quy trình 5 bước và các quy định mang tính toàn cầu của Hiệp ước Basel.
+
+Cuối cùng, và cũng là quan trọng nhất đối với một giáo trình định lượng, chương này sẽ giới thiệu đến người học những công cụ thống kê phục vụ cho việc phân tích dãy số thời gian. Đây chính là bộ công cụ thiết yếu mà chúng ta sẽ sử dụng xuyên suốt cuốn giáo trình để *định lượng* những khái niệm rủi ro tưởng chừng như vô hình. Với sự hỗ trợ của ngôn ngữ lập trình R, chúng ta sẽ không chỉ học về lý thuyết mà chúng ta còn thực hiện phân tích dữ liệu tài chính thực tế ngay từ những bước đầu tiên. Có thể nói, Chương 1 sẽ trang bị cho bạn la bàn và bản đồ cần thiết cho hành trình khám phá các mô hình rủi ro phức tạp hơn ở các chương sau.
+
+## 1.2. Định nghĩa rủi ro
+
+Trong lĩnh vực tài chính, **rủi ro (risk)** được định nghĩa là sự không chắc chắn (uncertainty) về kết quả trong tương lai, dẫn đến khả năng sai lệch giữa lợi nhuận thực tế và lợi nhuận kỳ vọng. Nói một cách đơn giản, rủi ro là khả năng một khoản đầu tư hoặc một quyết định tài chính sẽ không mang lại kết quả như mong đợi, thậm chí gây ra sự thua lỗ.
+
+Chúng ta có sẽ chuyển từ ngôn ngữ tài chính sang ngôn ngữ toán học như sau: Hãy xem xét lợi nhuận (return) của một tài sản trong chu kỳ tiếp theo, lợi nhuận này ký hiệu là $R$. Vì tương lai là bất định, nên $R$ không phải là một con số cố định mà là một **biến ngẫu nhiên** (random variable). Biến ngẫu nhiên này có giá trị kỳ vọng (lợi nhuận mà chúng ta mong đợi nhất), ký hiệu là $E[R]$.
+
+Khi đó, rủi ro chính là sự không chắc chắn về giá trị mà $R$ sẽ nhận, hay nói cách khác, là sự phân tán của các giá trị $R$ có thể xảy ra xung quanh giá trị kỳ vọng $E[R]$.
+
+$$\text{Rủi ro} \propto \text{Sự phân tán của các giá trị mà R có thể nhận} \text{ xung quanh kỳ vọng của R} (E[R])$$
+
+Có nhiều loại thước đo rủi ro, tuy nhiên thước đo nền tảng và phổ biến nhất chính là **phương sai** (variance) và **độ lệch chuẩn** (standard deviation).
+
+**Độ lệch chuẩn**, ký hiệu là $\sigma$, đo lường mức độ phân tán trung bình của các kết quả có thể xảy ra so với giá trị kỳ vọng. Nó được tính bằng căn bậc hai của phương sai:
+
+$$\sigma_R = \sqrt{E\left[ (R - E[R])^2 \right]}$$
+
+Trong đó:
+
+- $R$ là biến ngẫu nhiên đại diện cho lợi nhuận.
+- $E[R]$ là lợi nhuận kỳ vọng.
+- $\sigma_R$ (độ lệch chuẩn) chính là một thước đo định lượng cho rủi ro. **Độ lệch chuẩn càng lớn, mức độ phân tán của lợi nhuận càng rộng, và do đó, rủi ro càng cao.**
+
+Hình bên dưới là phân phối xác suất về lợi nhuận của hai tài sản: Tài sản A (có rủi ro thấp với $\sigma = 3\%$) và Tài sản B (có rủi ro cao với $\sigma = 8\%$). Cả hai đều có cùng mức lợi nhuận kỳ vọng là 2%.
+
+![](./images/H1.1.png)
+
+Như hình minh họa cho thấy, đường cong phân phối xác suất của tài sản B (màu đỏ) rộng và phẳng hơn nhiều so với đường cong phân phối xác suất của tài sản A (màu xanh). Điều này có nghĩa là các kết quả lợi nhuận của B có khả năng sai lệch khỏi mức kỳ vọng 2% nhiều hơn. Quan trọng hơn, phần diện tích nằm bên dưới đường cong B nằm ở vùng lợi nhuận âm (vùng tô màu đỏ) lớn hơn đáng kể so với phần diệc tích nằm phía bên dưới đường cong A, cho thấy xác suất thua lỗ của Tài sản B cao hơn.
+
+Một trong những cách phân loại rủi ro cơ bản nhất trong lý thuyết tài chính là chia chúng thành hai nhóm: Rủi ro hệ thống và rủi ro phi hệ thống.
+
+-   **Rủi ro Hệ thống (Systematic Risk):** Còn được gọi là rủi ro thị trường hoặc rủi ro không thể đa dạng hóa được. Đây là loại rủi ro ảnh hưởng đ bộ thị trường hoặc một bộ phận lớn của thị trường. Nó xuất phát từ các yếu tố kinh tế vĩ mô, chính trị, xã hội mà không một doanh nghiệp hay nhà đầu tư cá nhân nào có thể kiểm soát được. Loại rủi ro này không thể bị triệt.
+    -   *Ví dụ:* Lạm phát tăng cao, thay đổi lãi suất của ngân hàng trung ương, khủng hoảng kinh tế, bất ổn chính trị.
+    -   *Đặc điểm:* Không thể loại bỏ hoàn toàn bằng cách đa dạng hóa danh mục đầu tư.
+
+-   **Rủi ro Phi hệ thống (Unsystematic risk):** Còn được gọi là rủi ro đặc thù, rủi ro công ty hoặc rủi ro có thể đa dạng hóa được. Đây là loại rủi ro chỉ ảnh hưởng đến một công ty, một ngành hoặc một loại tài sản cụ thể. Nó xuất phát từ các yếu tố vi mô, nội tại của chính tổ chức đó.
+    -   *Ví dụ:* Ban lãnh đạo đưa ra quyết định sai lầm, sản phẩm mới thất bại, xảy ra đình công, vướng vào một vụ kiện lớn.
+    -   *Đặc điểm:* Có thể được giảm thiểu hoặc loại bỏ thông qua việc đa dạng hóa danh mục đầu tư một cách hiệu quả.
+
+Mối quan hệ giữa rủi ro hệ thống và rủi ro phi hệ thống được thể hiện bởi công thức sau:
+$$\text{Tổng rủi ro} = \text{Rủi ro hệ thống} + \text{Rủi ro phi hệ thống}$$
+Đây cũng là nền tảng của lý thuyết Danh mục hiện đại (Modern Portfolio Theory) do Harry Markowitz phát triển vào những năm 1950.
+
+## 1.3. Phân loại rủi ro
+
+Trong quản trị rủi ro hiện đại, các định chế tài chính thường phân loại rủi ro theo nguồn gốc phát sinh để có thể đo lường và quản lý một cách chuyên biệt. Dưới đây là các loại rủi ro chính mà chúng ta sẽ nghiên cứu trong giáo trình này.
+
+### Rủi ro thị trường
+Rủi ro thị trường (market risk) là rủi ro thua lỗ phát sinh từ những biến động bất lợi của các yếu tố trên thị trường tài chính. Loại rủi ro này ảnh hưởng chủ yếu đến các khoản mục trong danh mục kinh doanh (trading book) và danh mục đầu tư (investment portfolio) của một tổ chức. Rủi ro thị trường bao gồm: rủi ro lãi suất, rủi ro giá cổ phiếu, rủi ro tỷ giá hối đoái, và rủi ro giá hàng hóa.
+
+> **Với nhà quản trị**,
+Câu hỏi trọng tâm mà họ luôn luôn phải tìm câu trả lời là: *"Điều gì sẽ xảy ra với tài sản của chúng ta nếu thị trường biến động bất lợi?"*. Câu hỏi này buộc họ phải lường trước các kịch bản như VN-Index giảm 100 điểm, lãi suất tăng 1%, hay tỷ giá USD/VND biến động mạnh sẽ ảnh hưởng đến danh mục đầu tư như thế nào.
+
+> **Bài học từ Lịch sử:**
+> Cuộc khủng hoảng tài chính toàn cầu năm 2008 là minh chứng điển hình cho sức tàn phá của rủi ro thị trường. Sự sụp đổ của các thị trường tài sản (bao gồm tài sản tài chính  và bất động sản) đã khiến các danh mục đầu tư, dù được đa dạng hóa tốt đến đâu, cũng phải chịu những khoản lỗ nặng nề, cho thấy sự hiện diện của một loại rủi ro mang tính hệ thống mà không ai có thể né tránh.
+
+### Rủi ro Tín dụng (Credit Risk)
+Đây là rủi ro thua lỗ khi một đối tác (người vay, nhà phát hành trái phiếu, đối tác trong hợp đồng phái sinh) không thể thực hiện được nghĩa vụ trả nợ của mình. Đây là loại rủi ro trọng yếu và lâu đời nhất đối với các ngân hàng thương mại.
+
+> **Góc nhìn Nhà quản trị:**
+> Câu hỏi cốt lõi ở đây là: *"Liệu đối tác có trả nợ cho chúng ta đúng hạn và đầy đủ hay không?"*. Rủi ro tín dụng là khả năng câu trả lời cho câu hỏi trên là "không", dẫn đến tổn thất trực tiếp cho tổ chức.
+
+> **Bài học từ Lịch sử:**
+> Cuộc khủng hoảng tài chính châu Á năm 1997 bắt nguồn phần lớn từ rủi ro tín dụng. Việc các ngân hàng cho vay ồ ạt mà không đánh giá đúng khả năng trả nợ của doanh nghiệp đã tạo ra một quả bom nổ chậm. Khi kinh tế suy thoái, hàng loạt doanh nghiệp phá sản, kéo theo sự sụp đổ của cả hệ thống ngân hàng.
+
+### Rủi ro thanh khoản
+Rủi ro thanh khoản (liquidity risk) có hai khía cạnh:
+
+- Rủi ro không thể chuyển đổi tài sản thành tiền mặt một cách nhanh chóng với chi phí thấp (thanh khoản tài sản).
+- Rủi ro dòng tiền không có đủ để đáp ứng các nghĩa vụ nợ ngắn hạn (thanh khoản huy động vốn).
+
+> **Góc nhìn Nhà quản trị:**
+> Hai câu hỏi luôn thường trực là: *"Nếu cần tiền gấp, liệu chúng ta có thể bán tài sản ngay lập tức mà không bị lỗ nặng không?"* và *"Liệu chúng ta có đủ tiền mặt để thanh toán các nghĩa vụ đến hạn vào ngày mai không?"*. Mất khả năng thanh khoản có thể đẩy một tổ chức, dù vẫn có lợi nhuận, đến bờ vực phá sản.
+
+> **Bài học từ Lịch sử:**
+> Hình ảnh người dân Anh xếp hàng hoảng loạn rút tiền khỏi ngân hàng Northern Rock năm 2007 là biểu tượng cho rủi ro thanh khoản huy động vốn. Ngân hàng này, dù về mặt lý thuyết vẫn có tài sản, đã không có đủ tiền mặt để đáp ứng nhu cầu rút tiền đột biến và buộc chính phủ phải can thiệp.
+
+### Rủi ro Hoạt động (Operational Risk)
+Theo định nghĩa của Basel II, đây là rủi ro thua lỗ gây ra bởi các quy trình, con người, và hệ thống nội bộ không đầy đủ hoặc bị lỗi, hoặc bởi các sự kiện bên ngoài.
+
+> **Góc nhìn Nhà quản trị:**
+> Câu hỏi bao trùm ở đây là: *"Hệ thống, quy trình và con người của chúng ta có thể gây ra tổn thất ở đâu?"*. Nó bao gồm mọi kịch bản từ gian lận, lỗi vận hành, sự cố công nghệ thông tin cho đến các thảm họa tự nhiên.
+
+> **Bài học từ Lịch sử:**
+> Vụ sụp đổ của ngân hàng Barings năm 1995 là một ví dụ kinh điển. Một định chế 233 năm tuổi đã phá sản chỉ vì hành vi giao dịch trái phép và che giấu thua lỗ của một nhân viên. Đây là tổn thất không phải do thị trường xấu hay khách hàng vỡ nợ, mà hoàn toàn do sai sót từ con người và quy trình kiểm soát nội bộ.
+
+### Các loại rủi ro khác
+-   **Rủi ro Pháp lý (Legal Risk):** Rủi ro thua lỗ phát sinh từ việc các hợp đồng không thể thực thi được, hoặc từ các hành động pháp lý, các thay đổi trong luật và quy định. Rủi ro này thường được xếp là một bộ phận của rủi ro hoạt động.
+-   **Rủi ro Mô hình (Model Risk):** Rủi ro thua lỗ do sử dụng các mô hình định lượng không chính xác hoặc không phù hợp để ra quyết định. Rủi ro này có thể đến từ các giả định sai lầm, lỗi lập trình, dữ liệu đầu vào kém chất lượng. Đây là một rủi ro ngày càng được quan tâm trong bối cảnh các mô hình tài chính ngày càng trở nên phức tạp.
+
+## 1.4. Quy trình quản trị rủi ro và khẩu vị rủi ro
+
+Việc quản trị rủi ro không phải là một hành động đơn lẻ mà là một chu trình liên tục, có hệ thống và được tích hợp vào mọi hoạt động của một tổ chức. Hầu hết các khung quản trị rủi ro hiện đại đều tuân theo một quy trình 5 bước cốt lõi. Bên cạnh đó, để quy trình này hoạt động hiệu quả, tổ chức cần phải xác định rõ "khẩu vị rủi ro" của mình.
+
+### Quy trình quản trị rủi ro 5 bước
+
+Một quy trình quản trị rủi ro (Risk Management Process) hiệu quả có thể được mô tả qua 5 bước tuần tự và lặp lại như sau:
+
+1.  **Nhận dạng rủi ro (risk identification):** Đây là bước đầu tiên, nhằm mục đích xác định tất cả các rủi ro tiềm tàng mà tổ chức có thể gặp phải. Các rủi ro này có thể đến từ cả bên trong (quy trình, con người) và bên ngoài (thị trường, pháp lý,...).
+2.  **Đo lường và phân tích rủi ro (risk measurement and analysis):** Bước này trả lời các câu hỏi: "Nếu rủi ro này xảy ra, mức độ tổn thất có thể là bao nhiêu (mức độ nghiêm trọng)?" và "Khả năng rủi ro này xảy ra là cao hay thấp (tần suất)?". Các mô hình định lượng như VaR, ES mà chúng ta sẽ học trong các chương sau là những công cụ chính cho bước này.
+3.  **Giám sát rủi ro (risk monitoring):** Rủi ro luôn luôn biến đổi. Do đó, các tổ chức phải liên tục theo dõi trạng thái của các loại rủi ro đã được nhận dạng, các chỉ số cảnh báo sớm (key risk indicators - KRIs) và sự xuất hiện của các rủi ro mới.
+4.  **Kiểm soát và giảm thiểu rủi ro (risk control and mitigation):** Dựa trên kết quả đo lường, tổ chức sẽ quyết định cách xử lý mỗi loại rủi ro. Có 4 chiến lược chính:
+    -   **Tránh (avoidance):** Không tham gia vào các hoạt động có rủi ro cao.
+    -   **Chuyển giao (transfer):** Chuyển một phần hoặc toàn bộ rủi ro cho bên thứ ba (ví dụ: mua bảo hiểm, sử dụng hợp đồng phái sinh).
+    -   **Giảm thiểu (mitigation):** Thực hiện các biện pháp để giảm tần suất hoặc mức độ nghiêm trọng của rủi ro (ví dụ: đa dạng hóa danh mục, thiết lập hệ thống kiểm soát nội bộ).
+    -   **Chấp nhận (acceptance):** Chấp nhận một số rủi ro là một phần tất yếu của hoạt động kinh doanh, đặc biệt là các rủi ro có xác suất thấp và tác động nhỏ.
+5.  **Báo cáo rủi ro (risk reporting):** Thông tin về rủi ro phải được báo cáo một cách minh bạch, chính xác và kịp thời đến các cấp quản lý và các bên liên quan để họ có thể đưa ra các quyết định phù hợp.
+
+### Khẩu vị rủi ro và mức độ chấp nhận rủi ro
+Để quy trình trên có ý nghĩa, nó cần được đặt trong một bối cảnh chiến lược cụ thể, được xác định bởi khẩu vị rủi ro (risk appetite).
+
+-   **Khẩu vị rủi ro:** Là mức độ và loại rủi ro mà một tổ chức **sẵn sàng chấp nhận** để theo đuổi các mục tiêu chiến lược của mình. Đây là một tuyên bố ở tầm vĩ mô, mang tính định hướng.
+-   **Mức độ chấp nhận rủi ro (risk tolerance):** Là các giới hạn rủi ro cụ thể, có thể đo lường được cho từng loại rủi ro, từng phòng ban hoặc từng sản phẩm. Đây là công cụ để cụ thể hóa khẩu vị rủi ro thành các chỉ số hành động.
+
+> **Góc nhìn Nhà quản trị:**
+> Một cách dễ hiểu, khẩu vị rủi ro trả lời câu hỏi chiến lược: *"Chúng ta sẵn sàng chấp nhận bao nhiêu rủi ro để đạt được mục tiêu lợi nhuận?"*. Trong khi đó, mức độ chấp nhận rủi ro trả lời câu hỏi tác nghiệp: *"Cụ thể, tổng giá trị VaR của danh mục cổ phiếu không được vượt quá 10 tỷ đồng"* hoặc *"Tỷ lệ nợ xấu trên tổng dư nợ không được vượt quá 2%"*.
+
+> **Ví dụ:**
+> Một ngân hàng có khẩu vị rủi ro là "tăng trưởng tín dụng một cách thận trọng, tập trung vào phân khúc bán lẻ". Để cụ thể hóa điều này, Hội đồng quản trị có thể đặt ra các mức độ chấp nhận rủi ro (risk tolerance) như: tăng trưởng tín dụng tối đa 15%/năm, tỷ lệ cho vay trên tổng huy động (LDR) không quá 80%, và tỷ trọng cho vay bất động sản không chiếm quá 10% tổng danh mục.
+
+## 1.5. Khung pháp lý quốc tế trong quản trị rủi ro
+Để đảm bảo sự ổn định của hệ thống tài chính toàn cầu và tạo ra một sân chơi bình đẳng, các cơ quan quản lý ngân hàng trên thế giới đã hợp tác để xây dựng một bộ quy tắc chung về vốn và quản trị rủi ro. Kết quả của sự hợp tác này là Hiệp ước vốn Basel (Basel capital accords), được ban hành bởi Ủy ban Basel về giám sát ngân hàng (BCBS).
+
+### Lịch sử phát triển của hiệp ước Basel
+
+-   **Basel I (1988):** Phiên bản đầu tiên tập trung chủ yếu vào **rủi ro tín dụng**. Hiệp ước này yêu cầu các ngân hàng phải duy trì một lượng vốn tối thiểu bằng 8% tài sản có rủi ro (Risk-Weighted Assets - RWA). Tuy nhiên, cách tiếp cận của Basel I còn khá đơn giản, chưa phân biệt rõ mức độ rủi ro của các loại tài sản khác nhau.
+
+-   **Basel II (2004):** Là một bước tiến lớn, Basel II mở rộng khung quản trị rủi ro ra ngoài rủi ro tín dụng để bao gồm cả **rủi ro hoạt động** và **rủi ro thị trường**. Điểm nổi bật nhất của Basel II là cấu trúc "Ba trụ cột" lần lượt là:
+    1. Vốn Tối thiểu (Minimum Capital Requirements).
+    2. Quy trình Rà soát của cơ quan giám sát (Supervisory Review Process).
+    3. Nguyên tắc thị trường (Market Discipline).
+
+-   **Basel III (2010 và các bản cập nhật sau đó):** Được ban hành sau cuộc khủng hoảng tài chính 2008, Basel III tập trung vào việc khắc phục những điểm yếu của Basel II. Phiên bản này yêu cầu các ngân hàng nắm giữ nhiều vốn hơn và vốn phải có chất lượng cao hơn (nhấn mạnh vào vốn chủ sở hữu). Ngoài ra, Basel III lần đầu tiên đưa ra các yêu cầu cụ thể về quản trị **rủi ro thanh khoản** trên toàn cầu (thông qua các chỉ số LCR và NSFR).
+
+### Ba trụ cột (Three Pillars) của Basel II
+
+Cấu trúc của Basel II (và được kế thừa, nâng cao trong Basel III) dựa trên ba trụ cột bổ trợ cho nhau:
+
+1.  **Trụ cột 1: Vốn Tối thiểu (Minimum Capital Requirements):** Trụ cột này đưa ra các phương pháp tính toán tài sản có rủi ro (RWA) cho rủi ro tín dụng, thị trường và hoạt động. Các ngân hàng có thể chọn giữa các phương pháp từ đơn giản (phương pháp chuẩn hóa) đến phức tạp (phương pháp dựa trên xếp hạng nội bộ - IRB), tùy thuộc vào mức độ phát triển của hệ thống quản trị rủi ro của mình.
+
+2.  **Trụ cột 2: Quy trình Rà soát của Cơ quan Giám sát (Supervisory Review Process):** Trụ cột này yêu cầu các ngân hàng phải có quy trình tự đánh giá mức độ đủ vốn (ICAAP) và cơ quan quản lý phải rà soát, đánh giá quy trình này. Nó đảm bảo rằng ngân hàng không chỉ tuân thủ máy móc Trụ cột 1 mà còn phải xem xét các loại rủi ro khác chưa được đề cập (như rủi ro lãi suất trên sổ ngân hàng, rủi ro danh tiếng).
+
+3.  **Trụ cột 3: Nguyên tắc Thị trường (Market Discipline):** Trụ cột này yêu cầu các ngân hàng phải công bố thông tin một cách minh bạch về cơ cấu vốn, mức độ rủi ro và quy trình quản trị rủi ro của mình. Mục đích là để thị trường (các nhà đầu tư, nhà phân tích, công chúng) có thể giám sát và đánh giá hoạt động của ngân hàng, từ đó tạo ra kỷ luật thị trường.
+
+> **Góc nhìn của Cơ quan Quản lý:**
+> Tại sao chúng tôi phải tạo ra những quy định phức tạp này? Bởi vì sự sụp đổ của một ngân hàng không chỉ ảnh hưởng đến cổ đông của nó, mà có thể gây ra hiệu ứng domino, kéo sụp cả hệ thống tài chính và nền kinh tế. Mục tiêu của Basel là tạo ra một "tấm đệm vốn" đủ dày để các ngân hàng có thể hấp thụ các cú sốc bất ngờ và xây dựng một văn hóa quản trị rủi ro lành mạnh, từ đó bảo vệ người gửi tiền và sự ổn định chung.
+
+> **Bài học từ Lịch sử:**
+> Cuộc khủng hoảng tài chính 2008 chính là bài kiểm tra khắc nghiệt nhất đối với Basel II. Người ta nhận ra rằng nhiều ngân hàng tuy tuân thủ yêu cầu về vốn nhưng chất lượng vốn lại thấp và họ hoàn toàn không được chuẩn bị cho một cú sốc thanh khoản nghiêm trọng. Chính vì bài học xương máu này, Basel III đã ra đời với những yêu cầu khắt khe hơn rất nhiều về chất lượng vốn và lần đầu tiên đưa ra các chuẩn mực toàn cầu về rủi ro thanh khoản.
+
+## 1.6. Công cụ thống kê cho phân tích rủi ro
+Để định lượng rủi ro, trước hết chúng ta phải có khả năng mô tả và hiểu được đặc tính của dữ liệu tài chính, cụ thể là chuỗi tỷ suất sinh lợi (returns) của một tài sản. Thống kê mô tả cung cấp một bộ công cụ mạnh mẽ cho mục đích này, giúp chúng ta tóm tắt các đặc điểm quan trọng của dữ liệu chỉ qua một vài con số.
+
+### Các Moment thống kê
+
+Các đặc tính của một phân phối xác suất thường được tóm tắt qua các "moment". Bốn moment đầu tiên là quan trọng nhất trong phân tích tài chính.
+
+1.  **Moment bậc nhất:** Là kỳ vọng (mean) hay còn gọi là giá trị trung bình thường được ký hiệu là ($\mu$).
+$$\mu = E[R]$$
+2.  **Moment bậc hai:** Là phương sai (variance) thường được ký hiệu là ($\sigma^2$) và độ lệch chuẩn được ký hiệu là ($\sigma$) đo lường mức độ phân tán xung quanh giá trị trung bình. Đây là thước đo rủi ro cơ bản nhất.
+$$\sigma^2 = E[(R - \mu)^2]$$
+3.  **Moment bậc ba:** Là độ lệch (skewness) thường được ký hiệu là ($S$) đo lường mức độ bất đối xứng của phân phối.
+    -   $S = 0$: Phân phối đối xứng hoàn hảo (ví dụ: phân phối chuẩn).
+    -   $S > 0$: Phân phối lệch phải (positive skew). Đuôi bên phải dài hơn, cho thấy có xác suất xảy ra các khoản lãi lớn bất thường.
+    -   $S < 0$: Phân phối lệch trái (negative skew). Đuôi bên trái dài hơn, cho thấy có xác suất xảy ra các khoản lỗ lớn bất thường. **Hầu hết các chuỗi tỷ suất sinh lợi của tài sản tài chính đều có độ lệch âm**, phản ánh hiện tượng "rủi ro sụp đổ" (crash risk).
+$$S = E\left[ \left( \frac{R - \mu}{\sigma} \right)^3 \right]$$
+
+4.  **Moment bậc bốn:** Là độ nhọn (kurtosis) thường được ký hiệu bởi ($K$) đo lường mức độ "nhọn" của đỉnh và độ "dày" của hai đuôi phân phối so với phân phối chuẩn.
+    -   $K = 3$: Phân phối có độ nhọn trung bình (mesokurtic), tương tự phân phối chuẩn.
+    -   $K > 3$: Phân phối nhọn hơn (leptokurtic). Đặc điểm quan trọng nhất là nó có **"đuôi dày" (fat tails)**, nghĩa là các sự kiện cực đoan (lãi hoặc lỗ rất lớn) xảy ra thường xuyên hơn so với dự báo của phân phối chuẩn. Đây là đặc tính phổ biến nhất của dữ liệu tài chính.
+    -   $K < 3$: Phân phối phẳng hơn (platykurtic), đuôi mỏng hơn, các giá trị cực đoan ít xảy ra hơn.
+$$K = E\left[ \left( \frac{R - \mu}{\sigma} \right)^4 \right]$$
+*Lưu ý*: Nhiều phần mềm thống kê tính toán **excess kurtosis** (độ nhọn thừa) = $K - 3$. Khi đó, giá trị dương của excess kurtosis cho thấy phân phối có đuôi dày.*
+
+### Các phân phối xác suất phổ biến
+-   **Phân phối Chuẩn** (Normal Distribution): Là phân phối nền tảng trong thống kê, phân phối này có tính đối xứng hoàn hảo ($S=0$) và có độ nhọn bằng 3. Tuy nhiên, giả định tỷ suất sinh lợi tuân theo phân phối chuẩn thường không thực tế vì nó đánh giá thấp xác suất xảy ra các sự kiện cực đoan.
+-   **Phân phối Student's t:** Đây là một phân phối đối xứng nhưng có đuôi dày hơn phân phối chuẩn. Mức độ dày của đuôi được kiểm soát bởi một tham số gọi là "bậc tự do" (degrees of freedom). Phân phối Student's t thường mô tả dữ liệu tài chính tốt hơn phân phối chuẩn.
+
+> **Góc nhìn của nhà phân tích định lượng (Quant):**
+> "Bốn moment thống kê này là 'bảng ADN' của một chuỗi lợi suất. Trước khi xây dựng bất kỳ mô hình phức tạp nào, việc đầu tiên chúng ta phải làm là xem xét bảng ADN này. Độ lệch âm cho chúng ta biết phải cẩn trọng với rủi ro sụp đổ. Độ nhọn cao cảnh báo tôi rằng mô hình dựa trên phân phối chuẩn sẽ thất bại. Dữ liệu luôn kể một câu chuyện, và các moment này chính là những chương đầu tiên của câu chuyện đó."
+
+## 1.7. Dữ liệu chuỗi thời gian trong tài chính
+Dữ liệu tài chính không đơn thuần chỉ là những con số mà khi chúng được sắp xếp lại theo thứ tự thời gian, chúng tạo thành một **chuỗi số liệu theo thời gian (time series)** và thường được gọi ngắn gọn là *chuỗi thời gian*, bản thân nó hàm chứa những quy luật, những đặc tính rất đặc thù của hoạt động tài chính. Việc hiểu rõ những quu luật và các đặc tính này là tối quan trọng, bởi chúng sẽ quyết định loại mô hình nào là phù hợp và loại mô hình nào sẽ thất bại.
+
+### Các đặc tính phổ biến của chuỗi thời gian tài chính 
+Qua nhiều thập kỷ nghiên cứu, các nhà kinh tế lượng đã phát hiện ra một số đặc tính gần như luôn xuất hiện trong các chuỗi tỷ suất sinh lợi của các tài sản tài chính, bất kể là cổ phiếu, trái phiếu hay ngoại hối. Các đặc tính này được gọi là "Stylized Facts".
+
+#### Hiệu ứng cụm biến động (volatility clustering)
+Đây là đặc tính phổ biến nhất của dữ liệu tài chính. Hiệu ứng này chỉ ra rằng sự biến động của thị trường có xu hướng tụ lại thành cụm, trong đó các giai đoạn có biến động lớn (High Volatility) có xu hướng được nhóm lại với nhau, và tương tự, các giai đoạn có biến động thấp (Low Volatility) cũng có xu hướng được nhóm lại với nhau. Nói cách khác:
+
+- Tin xấu xảy ra liên tiếp: Sau một ngày thị trường có biến động mạnh (giá thay đổi lớn), ngày hôm sau và các ngày tiếp theo cũng có khả năng lớn là sẽ có biến động mạnh.
+- Tin tốt cũng xảy ra liên tiếp: Sau một giai đoạn thị trường ổn định, biến động thấp, giai đoạn tiếp theo cũng có khả năng lớn là sẽ tiếp tục ổn định, biến động thấp.
+
+Hiện tượng này còn được gọi là tính ỳ (Persistence) của phương sai có điều kiện.
+
+![](./images/H1.2.png)
+
+#### Phân phối duôi dày (Heavy-tail / Fat-tail)
+Đây là đặc tính quan trọng và nguy hiểm nhất của dữ liệu tài chính. Để hiểu "đuôi dày" là gì, trước tiên ta cần hình dung về "đuôi mỏng" của phân phối Chuẩn (Normal distribution).
+
+**Ảo tưởng của phân phối chuẩn (thế giới của Gauss):**
+Trong một thế giới tuân theo phân phối chuẩn, mọi biến động đều xoay quanh giá trị trung bình. Các sự kiện cực đoan (nằm ở hai đầu "đuôi" của đường cong phân phối) là cực kỳ hiếm gặp.
+-   Theo lý thuyết thống kê chuẩn, xác suất để thị trường giảm quá 5 độ lệch chuẩn (sự kiện 5-Sigma) là khoảng 1 lần trong 13.000 năm.
+-   Nghĩa là, nếu thị trường tài chính tuân theo phân phối chuẩn, một sự kiện như "Ngày thứ Hai đen tối" (1987) hay sự sụp đổ của Lehman Brothers (2008) lẽ ra không nên xảy ra trong suốt lịch sử loài người.
+
+**Thực tế của phân phối đuôi dày (thế giới tài chính):**
+Tuy nhiên, thực tế lại chứng minh điều ngược lại. Các sự kiện 5-Sigma, thậm chí 10-Sigma, xảy ra với tần suất "đáng báo động": vài năm hoặc vài thập kỷ một lần, chứ không phải hàng nghìn năm.
+-   **Định nghĩa:** Một phân phối được gọi là có "đuôi dày" khi phần đuôi của đường cong phân phối (đại diện cho các giá trị cực đoan) nằm cao hơn so với đuôi của phân phối chuẩn.
+-   **Ý nghĩa hình ảnh:** Hãy tưởng tượng đường cong phân phối là một con khủng long. Phân phối chuẩn là con khủng long có cái đuôi nhỏ và ngắn. Phân phối tài chính là con khủng long có cái đuôi to, dài và nặng. "Trọng lượng" nằm ở cái đuôi này chính là xác suất xảy ra các thảm họa tài chính.
+
+**Hệ quả nghiêm trọng:** Việc bỏ qua tính chất đuôi dày (giả định dữ liệu là phân phối chuẩn) sẽ dẫn đến việc **đánh giá thấp rủi ro một cách nghiêm trọng**.
+
+1.  Các mô hình quản trị rủi ro sẽ báo cáo rằng "xác suất thua lỗ lớn là gần như bằng 0".
+2.  Các nhà quản trị sẽ chủ quan, sử dụng đòn bẩy cao.
+3.  Khi "sự kiện đuôi" (tail event) xảy ra, nó quét sạch thành quả của nhiều năm lợi nhuận ổn định.
+
+> **Góc nhìn của Nhà phân tích định lượng:**
+> "Trong vật lý, nếu bạn thả một quả táo 1 triệu lần, nó sẽ rơi xuống đất cả 1 triệu lần theo quy luật của Newton. Nhưng trong tài chính, bạn có thể thắng 99 lần liên tiếp để rồi mất trắng ở lần thứ 100 vì một sự kiện đuôi dày (Black Swan).
+> Đối với tôi, Kurtosis (độ nhọn) không chỉ là một con số thống kê. Nếu Kurtosis > 3, đó là tiếng còi báo động: 'Cẩn thận! Đừng dùng phân phối chuẩn để tính VaR, nếu không bạn sẽ phá sản trước khi kịp nhận ra sai lầm'."
+
+**Một sự so sánh trực quan cho phân phối đuổi dày và đuôi mỏng**
+> -   **Chiều cao con người (Phân phối chuẩn):** Nếu bạn chọn ngẫu nhiên 1.000 người, hầu hết sẽ cao quanh mốc 1m6-1m8. Bạn sẽ không bao giờ gặp ai cao 3 mét hay 50cm. Các giá trị cực đoan là bất khả thi.
+> -   **Tài sản con người (Phân phối đuôi dày):** Nếu bạn chọn ngẫu nhiên 1.000 người, hầu hết sẽ có tài sản trung bình. Nhưng bạn hoàn toàn có thể gặp 1 người (như Elon Musk) có tài sản lớn hơn tổng tài sản của 999 người còn lại cộng lại. Đây chính là đặc tính của thị trường tài chính: các biến động cực lớn chi phối cuộc chơi.
+![](./images/H1.3.png)
+
+1.  **Vùng Đỉnh (Peak - Đường màu đỏ nằm TRÊN đường màu xanh):**
+    *   Phân phối thực tế (Đuôi dày) nhọn hơn và cao hơn.
+    *   *Ý nghĩa:* Trong phần lớn thời gian giao dịch, thị trường tài chính thường có những biến động rất nhỏ (gần 0), ít biến động hơn so với dự báo của phân phối chuẩn. Thị trường thường "ngủ yên" hoặc dao động ngang (sideway).
+
+2.  **Vùng Vai (Shoulders - Đường màu đỏ nằm DƯỚI đường màu xanh):**
+    *   Ở khoảng +/- 1 đến 2 độ lệch chuẩn, đường màu đỏ thấp hơn.
+    *   *Ý nghĩa:* Các biến động mức độ trung bình ít xảy ra hơn so với lý thuyết chuẩn.
+
+3.  **Vùng Đuôi (Tails - Đường màu đỏ lại nằm TRÊN đường màu xanh):**
+    *   Ở ngoài vùng +/- 3 độ lệch chuẩn, đường màu đỏ vươn ra xa và nằm cao hơn hẳn.
+    *   *Ý nghĩa:* Để bù lại cho vùng vai thấp, xác suất dồn về hai đuôi. Những sự kiện cực đoan (thảm họa hoặc lãi đột biến) xảy ra thường xuyên hơn rất nhiều.
+
+**Tóm lại:** Dữ liệu tài chính có đặc tính **"Ổn định giả tạo, sụp đổ bất ngờ"**. Phần lớn thời gian nó biến động ít hơn chuẩn (Đỉnh nhọn), nhưng khi có biến cố, nó biến động dữ dội hơn chuẩn rất nhiều (Đuôi dày).
+
+#### Hiệu ứng Đòn bẩy (Leverage Effect)
+Trong khi "Hiệu ứng cụm biến động" cho chúng ta biết biến động thay đổi theo thời gian, thì "Hiệu ứng đòn bẩy" tiết lộ một bí mật sâu hơn: **Sự biến động là khác nhau đối với tin tốt và tin xấu.**
+
+Đây là một dạng của **tính bất đối xứng (asymmetry)** trong thị trường tài chính:
+
+-   **Tin xấu (Giá giảm):** Thường gây ra sự gia tăng mạnh mẽ và tức thời của biến động.
+-   **Tin tốt (Giá tăng):** Cũng có thể làm tăng biến động, nhưng mức độ thường thấp hơn nhiều, hoặc thậm chí làm giảm biến động.
+
+Nói cách khác, thị trường thường "hoảng loạn" khi giá giảm nhiều hơn là "hưng phấn" khi giá tăng. Mối tương quan giữa tỷ suất sinh lợi của tài sản và sự thay đổi biến động của nó thường là **âm**.
+
+![](./images/H1.4.png)
+
+Khi nhìn vào biểu đồ này (đường màu đỏ), người học sẽ thấy:
+
+1.  **Bên trái số 0 (Tin Xấu):** Đường cong dốc lên rất nhanh. Nghĩa là khi hôm qua giá giảm càng sâu, biến động hôm nay càng tăng vọt.
+2.  **Bên phải số 0 (Tin Tốt):** Đường cong thoải hơn (thậm chí có thể đi ngang). Nghĩa là khi hôm qua giá tăng, biến động hôm nay có tăng nhưng ít hơn, hoặc không thay đổi nhiều.
+3.  **Kết luận:** Đây chính là hình ảnh trực quan của câu nói "Thị trường đi lên bằng thang bộ, đi xuống bằng thang máy".
+
+
+**Tại sao hiện tượng này lại xảy ra?**
+
+Có hai lời giải thích chính cho hiện tượng này, một về mặt tài chính doanh nghiệp và một về mặt tâm lý hành vi:
+
+1.  **Giả thuyết đòn bẩy tài chính (Fischer Black, 1976):**
+    Đây là lời giải thích kinh điển mang lại tên gọi cho hiệu ứng này. Hãy hình dung cấu trúc vốn của một công ty gồm vốn chủ sở hữu ($E$) và nợ ($D$).
+    -   Khi giá cổ phiếu **giảm** (tin xấu), giá trị của vốn chủ sở hữu ($E$) giảm xuống, trong khi nghĩa vụ nợ ($D$) vẫn giữ nguyên.
+    -   Hệ quả là tỷ lệ **Nợ trên Vốn chủ sở hữu ($D/E$)** — tức đòn bẩy tài chính — sẽ **tăng lên**.
+    -   Một công ty có đòn bẩy cao hơn được coi là rủi ro hơn (dễ vỡ nợ hơn). Do đó, các nhà đầu tư sẽ cảm thấy bất an hơn, dẫn đến việc giá cổ phiếu dao động mạnh hơn (biến động tăng).
+    -   Ngược lại, khi giá cổ phiếu tăng, đòn bẩy tài chính giảm, công ty trở nên an toàn hơn, và biến động có xu hướng giảm hoặc tăng không đáng kể.
+
+2.  **Giả thuyết Phản hồi Biến động (Volatility Feedback):**
+
+Lời giải thích này tập trung vào hành vi nhà đầu tư.
+    -   Khi biến động thị trường tăng lên (do bất kỳ lý do gì), các nhà đầu tư sẽ cảm thấy rủi ro cao hơn.
+    -   Để chấp nhận nắm giữ tài sản rủi ro này, họ yêu cầu một mức **phần bù rủi ro (risk premium)** cao hơn.
+    -   Để phần bù rủi ro tăng lên trong khi dòng tiền kỳ vọng không đổi, giá tài sản buộc phải **giảm xuống**.
+    -   Như vậy, sự gia tăng của biến động đã "phản hồi" ngược lại làm giá giảm thêm, tạo ra một vòng xoáy đi xuống.
+
+> **Góc nhìn của Nhà giao dịch (Trader):**
+> "Thị trường chứng khoán đi lên bằng thang bộ nhưng đi xuống bằng thang máy. Khi thị trường tăng (thang bộ), mọi thứ diễn ra từ từ, biến động thấp, nhà đầu tư bình tĩnh. Nhưng khi thị trường sập (thang máy), nỗi sợ hãi bao trùm, mọi người bán tháo cùng lúc, khiến giá rơi tự do và biến động bùng nổ ngay lập tức. Mô hình của anh phải bắt được cái 'thang máy' này, nếu coi tin tốt và tin xấu như nhau là chết chắc."
+
+> **Ý nghĩa đối với Mô hình hóa:**
+> Hiệu ứng đòn bẩy cho thấy các mô hình GARCH thông thường (Symmetric GARCH) có một điểm yếu lớn: chúng coi một cú sốc +5% và -5% có tác động như nhau đến biến động ngày mai. Điều này sai thực tế.
+> Để khắc phục, chúng ta cần các mô hình **GARCH phi đối xứng (Asymmetric GARCH)** như EGARCH hay GJR-GARCH, cho phép "tin xấu" có trọng số lớn hơn "tin tốt" trong việc dự báo rủi ro.
+
+### Tính dừng (Stationarity)
+Một chuỗi thời gian được gọi là **dừng (stationary)** nếu các đặc tính thống kê của nó (như trung bình, phương sai, và tự tương quan) không thay đổi theo thời gian.
+-   **Chuỗi không dừng (Non-stationary):** Chuỗi giá cổ phiếu là một ví dụ điển hình. Giá có xu hướng tăng theo thời gian (trung bình thay đổi) và mức độ biến động của nó cũng có thể thay đổi.
+-   **Chuỗi dừng (Stationary):** Chuỗi tỷ suất sinh lợi cổ phiếu thường được coi là dừng. Tỷ suất sinh lợi có xu hướng dao động quanh một mức trung bình cố định (thường gần bằng 0) và có phương sai tương đối ổn định trong một khoảng thời gian nhất định.
+
+Hầu hết các mô hình chuỗi thời gian cổ điển (như ARMA) đều yêu cầu dữ liệu đầu vào phải là chuỗi dừng. Do đó, việc kiểm tra tính dừng là một bước bắt buộc trong quy trình phân tích. Công cụ phổ biến nhất để làm việc này là **kiểm định nghiệm đơn vị Augmented Dickey-Fuller (ADF Test)**.
+-   **Giả thuyết null ($H_0$):** Chuỗi có nghiệm đơn vị (unit root), tức là không dừng.
+-   **Giả thuyết đối ($H_a$):** Chuỗi không có nghiệm đơn vị, tức là dừng.
+Chúng ta sẽ muốn bác bỏ giả thuyết $H_0$, tức là tìm một giá trị p-value nhỏ (thường < 0.05).
+
+### Hàm tự tương quan và tự tương quan riêng phần
+Đây là hai công cụ đồ thị giúp chúng ta "nhìn" vào cấu trúc bên trong của một chuỗi thời gian.
+-   **Hàm tự tương quan (Autocorrelation Function - ACF):** Đo lường mức độ tương quan của chuỗi thời gian với chính nó ở các độ trễ (lags) khác nhau. Ví dụ, ACF ở độ trễ 1 đo lường tương quan giữa giá trị hôm nay ($y_t$) và giá trị hôm qua ($y_{t-1}$).
+-   **Hàm tự tương quan riêng phần (Partial Autocorrelation Function - PACF):** Cũng đo lường tương quan giữa $y_t$ và $y_{t-k}$, nhưng nó loại bỏ ảnh hưởng của các giá trị trung gian ($y_{t-1}, y_{t-2}, ..., y_{t-k+1}$).
+
+Các biểu đồ ACF và PACF giúp chúng ta nhận diện cấu trúc phụ thuộc trong dữ liệu, là cơ sở để lựa chọn các mô hình dự báo như ARMA/ARIMA.
+
+> **Góc nhìn của Nhà phân tích định lượng (Quant):**
+> "Khi tôi nhận được một bộ dữ liệu chuỗi thời gian mới, tôi không vội vàng xây dựng mô hình ngay. Tôi hành động như một bác sĩ. Đầu tiên, tôi phải 'khám tổng quát' cho bệnh nhân. Biểu đồ chuỗi thời gian cho tôi thấy 'cụm biến động'. Kiểm định ADF cho tôi biết 'bệnh nhân' có 'khỏe mạnh' (dừng) hay không. Biểu đồ ACF/PACF giống như ảnh chụp X-quang, tiết lộ cấu trúc xương bên trong. Chỉ sau khi hoàn thành tất cả các bước chẩn đoán này, tôi mới có thể tự tin kê đơn – tức là lựa chọn mô hình phù hợp."
+
+## 1.8. Vai trò của công cụ phái sinh trong quản trị rủi ro
+
+Công cụ phái sinh (derivatives) là các hợp đồng tài chính mà giá trị của chúng phụ thuộc vào (hoặc bắt nguồn từ) giá trị của một tài sản cơ sở (underlying asset) như cổ phiếu, trái phiếu, hàng hóa, tỷ giá, hay lãi suất.
+
+Trong quản trị rủi ro, phái sinh không phải là công cụ để "đánh bạc" (đầu cơ), mà là công cụ để **phòng vệ** (hedging). Cơ chế cơ bản của nó là chuyển giao rủi ro từ người không muốn nắm giữ nó sang người sẵn sàng chấp nhận nó (hoặc sang một người khác cần rủi ro ngược lại).
+
+### Các công cụ phái sinh chủ chốt
+
+1.  **Hợp đồng Kỳ hạn (Forwards) và Tương lai (Futures):**
+    Cho phép khóa chặt một mức giá mua hoặc bán tài sản tại một thời điểm trong tương lai.
+    -   *Ứng dụng:* Một doanh nghiệp xuất khẩu sợ tỷ giá USD giảm sẽ bán hợp đồng tương lai USD để khóa doanh thu tiền đồng.
+
+2.  **Hợp đồng Quyền chọn (Options):**
+    Trao cho người mua quyền (nhưng không bắt buộc) mua hoặc bán tài sản ở một mức giá cố định.
+    -   *Ứng dụng:* Giống như mua bảo hiểm. Bạn trả phí (premium) để được bảo vệ nếu giá đi ngược lại dự đoán, nhưng vẫn giữ được cơ hội lợi nhuận nếu giá đi đúng hướng.
+
+3.  **Hợp đồng Hoán đổi (Swaps):**
+    Thỏa thuận trao đổi các dòng tiền trong tương lai. Phổ biến nhất là Hoán đổi Lãi suất (Interest Rate Swap).
+    -   *Ứng dụng:* Một doanh nghiệp vay lãi suất thả nổi (biến động) lo sợ lãi suất tăng có thể hoán đổi sang lãi suất cố định để ổn định chi phí vốn.
+
+> **Góc nhìn của Nhà quản trị:**
+> Câu hỏi chiến lược: *"Chúng ta là công ty sản xuất cà phê hay là công ty đầu cơ giá cà phê?"*.
+> Nếu câu trả lời là "sản xuất", thì việc giá cà phê nguyên liệu biến động là một rủi ro cần loại bỏ. Nhà quản trị sẽ dùng phái sinh để cố định chi phí đầu vào. Mục tiêu không phải là kiếm lời từ phái sinh, mà là để "mua sự an tâm", giúp lợi nhuận kinh doanh cốt lõi trở nên ổn định và dự báo được.
+
+> **Bài học từ lịch sử:**
+> Warren Buffett từng gọi phái sinh là "Vũ khí hủy diệt hàng loạt về tài chính" (Financial Weapons of Mass Destruction). Tại sao? Vì chúng là con dao hai lưỡi sắc bén nhất.
+> Năm 2008, tập đoàn bảo hiểm khổng lồ **AIG** đã sụp đổ vì bán các hợp đồng Hoán đổi rủi ro tín dụng (Credit Default Swaps - CDS) để bảo hiểm cho hàng tỷ đô la trái phiếu thế chấp. AIG đã thu phí bảo hiểm khổng lồ nhưng không hề dự phòng cho kịch bản tất cả các trái phiếu cùng vỡ nợ một lúc. Khi khủng hoảng xảy ra, công cụ vốn dĩ dùng để "quản trị rủi ro" đã trở thành nguyên nhân gây ra rủi ro hệ thống.
+
+*Ví dụ:* Chiến lược phòng vệ bằng quyền chọn (protective put)
+
+Cách tốt nhất để hiểu vai trò "bảo hiểm" của phái sinh là nhìn vào biểu đồ lợi nhuận (Payoff Diagram).
+
+Giả sử bạn đang nắm giữ một cổ phiếu giá 100$. Bạn sợ giá giảm, nên bạn mua một **Quyền chọn Bán (Put Option)** với giá thực hiện (Strike Price) là 95$.
+
+-   Nếu giá cổ phiếu giảm xuống 50$, quyền chọn bán sẽ bù đắp phần lỗ.
+-   Nếu giá cổ phiếu tăng lên 150$, bạn vẫn hưởng lãi (trừ đi phí mua quyền chọn).
+
+![](./images/H1.5.png)
+
+Biểu đồ trên cho thấy rằng việc mua quyền chọn bán đã tạo ra một "sàn bảo vệ" cho khoản đầu tư cổ phiếu của bạn. Dù giá cổ phiếu có giảm mạnh đến đâu, bạn cũng không bị lỗ quá mức (giới hạn bởi giá thực hiện của quyền chọn). Đây chính là bản chất của việc sử dụng phái sinh trong quản trị rủi ro: **bảo vệ khỏi những cú sốc tiêu cực trong khi vẫn giữ được cơ hội tăng trưởng.**
+
+-   **Đường nét đứt màu xám (Không phòng vệ):** Nếu giá giảm sâu (về phía trái), bạn lỗ nặng. Rủi ro là tuyến tính.
+-   **Đường liền màu xanh đậm (Đã phòng vệ):** Khi giá giảm xuống dưới mức 95\$, đường lợi nhuận đi ngang. Khoản lỗ của bạn bị chặn lại (giới hạn). Bạn không thể lỗ quá mức này bất kể thị trường sập mạnh đến đâu. Đây chính là vai trò của phái sinh trong quản trị rủi ro: **biến đổi hình dạng của rủi ro** từ tuyến tính sang phi tuyến tính để bảo vệ vốn.
+
+## 1.9. Tóm tắt nội dung chương
+
+Chương 1 đã đặt nền móng toàn diện cho hành trình chinh phục lĩnh vực định lượng rủi ro tài chính. Dưới đây là những điểm cốt yếu mà bạn cần ghi nhớ:
+
+1.  **Bản chất của Rủi ro:** Rủi ro là sự không chắc chắn của kết quả tương lai, được định lượng bằng độ lệch chuẩn ($\sigma$) của lợi nhuận xung quanh giá trị kỳ vọng. Rủi ro gồm hai phần: Hệ thống (Systematic - không thể đa dạng hóa) và Phi hệ thống (Unsystematic - có thể loại bỏ).
+2.  **Các loại Rủi ro Chính:**
+    *   *Thị trường:* Biến động bất lợi của giá, lãi suất, tỷ giá.
+    *   *Tín dụng:* Đối tác mất khả năng thanh toán.
+    *   *Thanh khoản:* Không thể chuyển đổi tài sản thành tiền hoặc thiếu hụt dòng tiền.
+    *   *Hoạt động:* Lỗi từ con người, hệ thống, quy trình.
+3.  **Quy trình và Khung pháp lý:** Quản trị rủi ro là quy trình 5 bước lặp lại. Khung Basel (với 3 trụ cột) là chuẩn mực quốc tế bắt buộc các ngân hàng phải tuân thủ để đảm bảo an toàn vốn.
+4.  **Thống kê Mô tả:** Các moment thống kê (Mean, Variance, Skewness, Kurtosis) là "bảng ADN" của dữ liệu, giúp nhận diện các đặc tính cơ bản trước khi mô hình hóa.
+5.  **Phân phối Đuôi dày (Heavy-tail):** Đây là đặc tính quan trọng và nguy hiểm nhất. Dữ liệu tài chính thực tế có "đuôi" dày hơn nhiều so với Phân phối Chuẩn. Điều này có nghĩa là các mô hình dựa trên phân phối chuẩn sẽ **đánh giá thấp nghiêm trọng** xác suất xảy ra các thảm họa tài chính (các sự kiện cực đoan nằm ở vùng đuôi).
+6.  **Đặc tính Chuỗi thời gian (Stylized Facts):**
+    *   *Hiệu ứng Cụm biến động (Volatility Clustering):* Biến động không cố định mà thay đổi theo thời gian và tụ lại thành nhóm.
+    *   *Hiệu ứng Đòn bẩy (Leverage Effect):* Thị trường phản ứng mạnh hơn với tin xấu (giá giảm) so với tin tốt (giá tăng).
+7.  **Giới hạn của Mô hình:** Mô hình định lượng chỉ là bản đồ, không phải là lãnh thổ. Cần kết hợp với phân tích định tính để nhận diện các yếu tố không quan sát được (tâm lý, chính trị) và tránh Rủi ro Mô hình.
+
+## 1.10. Case Studies
+
+Phần này cung cấp 7 tình huống nghiên cứu (4 định tính và 3 định lượng) giúp người học kết nối lý thuyết với thực tiễn.
+
+### Nhóm A: Các bài học lịch sử và Phân tích định tính
+
+**Case Study 1: Khủng hoảng Tài chính Toàn cầu 2008 – Sự thất bại của Rủi ro Mô hình**
+*   **Bối cảnh:** Các ngân hàng đầu tư sử dụng mô hình Gaussian Copula để định giá các nghĩa vụ nợ được thế chấp (CDO). Mô hình giả định rằng giá nhà đất tại các bang khác nhau của Mỹ không có tương quan cao (tức là giá nhà ở Florida giảm không liên quan gì đến California).
+*   **Sự kiện:** Khi bong bóng vỡ, giá nhà giảm đồng loạt trên toàn nước Mỹ (tương quan tiến về 1). Các mô hình định lượng đánh giá rủi ro là "an toàn" (Triple-A) bỗng chốc trở nên vô giá trị.
+*   **Câu hỏi thảo luận:** Tại sao việc giả định sai về tương quan (Correlation) lại nguy hiểm hơn giả định sai về phương sai? Vai trò của "Rủi ro Mô hình" ở đây là gì?
+
+**Case Study 2: Ngân hàng Barings (1995) – Rủi ro Hoạt động điển hình**
+*   **Bối cảnh:** Nick Leeson, một nhà giao dịch phái sinh tại Singapore, đã thực hiện các giao dịch đầu cơ trái phép vào chỉ số Nikkei 225.
+*   **Sự kiện:** Leeson kiêm nhiệm cả hai vai trò: người giao dịch (Front office) và người kiểm soát giao dịch (Back office), cho phép anh ta giấu các khoản lỗ vào một tài khoản bí mật (tài khoản 88888). Khi thị trường sập sau động đất Kobe, khoản lỗ vượt quá vốn chủ sở hữu của ngân hàng.
+*   **Câu hỏi thảo luận:** Lỗ hổng nào trong quy trình "Kiểm soát và Giám sát" (Bước 3 & 4) đã cho phép sự việc này xảy ra?
+
+**Case Study 3: Long-Term Capital Management (1998) – Thiên nga đen và Đòn bẩy**
+*   **Bối cảnh:** Quỹ đầu cơ LTCM sở hữu đội ngũ gồm 2 giải Nobel Kinh tế. Họ dùng các mô hình toán học phức tạp để kinh doanh chênh lệch giá (arbitrage) với đòn bẩy cực cao (25:1).
+*   **Sự kiện:** Khủng hoảng nợ Nga xảy ra – một sự kiện "Thiên nga đen" mà mô hình của họ cho rằng xác suất gần như bằng 0. Thanh khoản thị trường bốc hơi, LTCM sụp đổ và suýt kéo theo cả hệ thống tài chính Mỹ.
+*   **Câu hỏi thảo luận:** Phân tích mối quan hệ giữa "Đòn bẩy cao" và "Rủi ro thanh khoản". Tại sao mô hình đúng trong 99% trường hợp vẫn có thể giết chết bạn?
+
+**Case Study 4: Phân tích Khẩu vị Rủi ro của một Ngân hàng Việt Nam**
+*   **Yêu cầu:** Tải Báo cáo thường niên mới nhất của một ngân hàng (ví dụ: Techcombank, VPBank, hoặc Vietcombank). Tìm đọc phần "Quản trị Rủi ro".
+*   **Câu hỏi thảo luận:**
+    1.  Ngân hàng xác định đâu là rủi ro trọng yếu nhất của họ?
+    2.  Tìm các tuyên bố thể hiện "Khẩu vị rủi ro" (ví dụ: tỷ lệ CAR mục tiêu, tỷ lệ Nợ xấu trần).
+    3.  Họ đang áp dụng Basel II hay Basel III?
+
+### Nhóm B: Thực hành Phân tích Định lượng với R
+
+**Case Study 5: "Bắt mạch" VN-Index – Phân tích Thống kê Mô tả**
+*   **Dữ liệu:** Tải dữ liệu VN-Index 10 năm gần nhất.
+*   **Nhiệm vụ:**
+    1.  Tính toán 4 moment thống kê: Mean, SD, Skewness, Kurtosis.
+    2.  Vẽ biểu đồ Histogram lợi suất chồng lên đường phân phối chuẩn.
+    3.  **Câu hỏi:** Dựa vào độ lệch (Skewness) và độ nhọn (Kurtosis), hãy nhận xét về rủi ro đầu tư vào thị trường Việt Nam so với lý thuyết phân phối chuẩn.
+
+**Case Study 6: Kiểm tra "Sức khỏe" Chuỗi thời gian – Tính dừng và Tự tương quan**
+*   **Dữ liệu:** Sử dụng chuỗi giá và chuỗi lợi suất của cổ phiếu FPT.
+*   **Nhiệm vụ:**
+    1.  Thực hiện kiểm định ADF cho chuỗi Giá và chuỗi Lợi suất. Giải thích ý nghĩa của p-value trong từng trường hợp.
+    2.  Vẽ biểu đồ ACF và PACF cho chuỗi lợi suất.
+    3.  **Câu hỏi:** Tại sao chúng ta không thể chạy mô hình dự báo trực tiếp trên chuỗi giá (Price) mà phải dùng chuỗi lợi suất (Returns)?
+
+**Case Study 7: Săn tìm "Cụm biến động" và "Hiệu ứng Đòn bẩy" trên thị trường Crypto**
+*   **Dữ liệu:** Tải dữ liệu Bitcoin (BTC-USD) từ 2018 đến nay.
+*   **Nhiệm vụ:**
+    1.  Vẽ biểu đồ lợi suất theo thời gian để xác định các cụm biến động (Volatility Clustering). Gắn nhãn các sự kiện lớn (ví dụ: Covid-19, FTX sụp đổ).
+    2.  Vẽ biểu đồ "Đường tác động tin tức" (News Impact Curve) đơn giản (Scatter plot giữa $R_{t-1}$ và $|R_t|$) và thêm đường xu hướng.
+    3.  **Câu hỏi:** Thị trường Crypto có thể hiện hiệu ứng đòn bẩy (bất đối xứng) giống thị trường chứng khoán/ngoại hối không? Hay biến động tăng mạnh ở cả chiều tăng và giảm?
+
+## 1.11. Bài tập Chương 1
+
+Phần bài tập được thiết kế chia làm hai phần: Lý thuyết (kiểm tra kiến thức nền tảng) và Thực hành (kỹ năng xử lý dữ liệu với R).
+
+### Phần A: Câu hỏi Lý thuyết (15 câu)
+
+**I. Trắc nghiệm & Định nghĩa (Chọn đáp án đúng hoặc điền từ)**
+
+1.  **Định nghĩa Rủi ro:** Trong tài chính, rủi ro được định nghĩa tốt nhất là:
+    a. Khả năng mất tiền.
+    b. Sự biến động của lợi nhuận xung quanh giá trị kỳ vọng.
+    c. Xác suất xảy ra khủng hoảng kinh tế.
+    d. Đầu tư vào các tài sản rủi ro cao.
+
+2.  **Phân loại Rủi ro:** Loại rủi ro nào sau đây có thể được loại bỏ hoặc giảm thiểu thông qua việc đa dạng hóa danh mục đầu tư?
+    a. Rủi ro Hệ thống (Systematic Risk).
+    b. Rủi ro Phi hệ thống (Unsystematic Risk).
+    c. Rủi ro Lãi suất.
+    d. Rủi ro Thị trường.
+
+3.  **Khẩu vị Rủi ro:** Sự khác biệt chính giữa "Khẩu vị rủi ro" (Risk Appetite) và "Mức độ chấp nhận rủi ro" (Risk Tolerance) là gì?
+
+4.  **Basel II:** Ba trụ cột (Three Pillars) của Hiệp ước Basel II bao gồm những gì?
+    a. Rủi ro Tín dụng, Rủi ro Thị trường, Rủi ro Hoạt động.
+    b. Yêu cầu vốn tối thiểu, Quy trình rà soát giám sát, Nguyên tắc thị trường.
+    c. VaR, ES, Stress Testing.
+    d. Ngân hàng Trung ương, Ngân hàng Thương mại, Tổ chức Bảo hiểm.
+
+5.  **Moment Thống kê:** Một phân phối có **Kurtosis (Độ nhọn) > 3** được gọi là gì và nó hàm ý điều gì về rủi ro?
+    a. Platykurtic (Đuôi mỏng) - Rủi ro thấp.
+    b. Mesokurtic (Chuẩn) - Rủi ro trung bình.
+    c. Leptokurtic (Đuôi dày) - Xác suất xảy ra các sự kiện cực đoan cao hơn phân phối chuẩn.
+
+6.  **Skewness:** Nếu chuỗi lợi suất của một tài sản có **Skewness (Độ lệch) âm**, điều này có nghĩa là:
+    a. Tài sản có xu hướng tăng giá nhiều hơn giảm giá.
+    b. Tài sản có xác suất sụt giảm mạnh (crash) cao hơn xác suất tăng trưởng đột biến.
+    c. Phân phối là đối xứng.
+
+7.  **Chuỗi thời gian:** Hiện tượng **"Volatility Clustering"** (Cụm biến động) có nghĩa là gì?
+    a. Biến động là hằng số theo thời gian.
+    b. Các giai đoạn biến động cao thường đi kèm với các giai đoạn biến động cao khác.
+    c. Biến động tăng khi giá tăng và giảm khi giá giảm.
+
+8.  **Hiệu ứng Đòn bẩy:** Tại sao biến động thị trường thường tăng mạnh hơn khi có tin tức xấu (giá giảm) so với khi có tin tức tốt (giá tăng)?
+
+9.  **Tính dừng (Stationarity):** Tại sao trong phân tích tài chính, chúng ta thường làm việc với chuỗi lợi suất (Returns) thay vì chuỗi giá (Prices)?
+
+10. **Phái sinh:** Mục đích chính của việc sử dụng công cụ phái sinh trong quản trị rủi ro doanh nghiệp (Hedging) là gì?
+
+**II. Tự luận ngắn**
+
+11. Giải thích tại sao việc giả định lợi suất tài chính tuân theo Phân phối Chuẩn (Normal Distribution) có thể dẫn đến việc đánh giá thấp rủi ro trong các cuộc khủng hoảng.
+12. Phân tích mối quan hệ giữa Rủi ro Thanh khoản và Rủi ro Tín dụng. (Gợi ý: Một khách hàng vỡ nợ ảnh hưởng thế nào đến dòng tiền của ngân hàng?)
+13. Rủi ro Mô hình (Model Risk) là gì? Hãy cho một ví dụ minh họa về hậu quả của rủi ro mô hình.
+14. Trong quy trình quản trị rủi ro 5 bước, bước nào quan trọng nhất? Tại sao?
+15. Hãy giải thích câu nói: "Đa dạng hóa là bữa trưa miễn phí duy nhất trong tài chính" dưới góc độ của Rủi ro Hệ thống và Phi hệ thống.
+
+---
+
+### Phần B: Bài tập Thực hành với R (15 bài)
+
+**Yêu cầu chung:** Tạo một R Script hoặc Quarto file, sử dụng thư viện `quantmod`, `PerformanceAnalytics`, `ggplot2` để giải quyết các bài toán sau.
+
+**Dữ liệu:** Tải dữ liệu của 3 mã: `SPY` (S&P 500 ETF), `GLD` (Gold ETF), và `BTC-USD` (Bitcoin) từ Yahoo Finance, giai đoạn từ **01/01/2018 đến nay**.
+
+**Nhóm 1: Xử lý dữ liệu và Thống kê mô tả**
+
+1.  Tải dữ liệu giá đóng cửa điều chỉnh (Adjusted Close) của 3 mã trên.
+2.  Tính toán lợi suất logarit hàng ngày (Log Returns) cho cả 3 mã.
+3.  Tính toán bảng thống kê mô tả (Mean, SD, Skewness, Excess Kurtosis, Min, Max) cho từng mã.
+4.  So sánh Độ lệch chuẩn (SD) của Bitcoin so với Vàng và S&P 500. Tài sản nào rủi ro nhất?
+5.  So sánh Kurtosis của 3 tài sản. Tài sản nào có "đuôi" dày nhất?
+
+**Nhóm 2: Trực quan hóa Phân phối**
+
+6.  Vẽ biểu đồ Histogram lợi suất của `SPY` kèm theo đường cong phân phối chuẩn lý thuyết (có cùng mean và sd).
+7.  Vẽ biểu đồ mật độ xác suất (Density Plot) so sánh phân phối lợi suất của 3 tài sản trên cùng một hình.
+8.  Sử dụng biểu đồ **Q-Q Plot** để kiểm tra tính chuẩn của lợi suất `BTC-USD`. Nhận xét về sự sai lệch ở phần đuôi.
+9.  Vẽ biểu đồ Boxplot (Biểu đồ hộp) để so sánh sự phân tán lợi suất của 3 tài sản.
+
+**Nhóm 3: Phân tích Chuỗi thời gian**
+
+10. Thực hiện kiểm định **Jarque-Bera** cho 3 chuỗi lợi suất. Kết luận xem chúng có tuân theo phân phối chuẩn không (với mức ý nghĩa 5%)?
+11. Thực hiện kiểm định **ADF (Augmented Dickey-Fuller)** cho chuỗi GIÁ và chuỗi LỢI SUẤT của `GLD`. Giải thích kết quả.
+12. Vẽ biểu đồ biến động lợi suất theo thời gian (Time Series Plot) cho `SPY`. Quan sát và khoanh vùng các giai đoạn thể hiện "Volatility Clustering".
+
+**Nhóm 4: Tương quan và Hiệu ứng Đòn bẩy**
+
+13. Vẽ biểu đồ ACF và PACF cho lợi suất bình phương ($R^2$) của `SPY`. (Gợi ý: Lợi suất bình phương là đại diện cho biến động. Nếu ACF của $R^2$ cao, chứng tỏ có hiệu ứng cụm biến động).
+14. Vẽ biểu đồ Scatter Plot để kiểm tra hiệu ứng đòn bẩy cho `SPY`: Trục hoành là $R_{t-1}$, Trục tung là $|R_t|$. Thêm đường xu hướng (smooth line).
+15. Tính ma trận tương quan (Correlation Matrix) giữa lợi suất của 3 tài sản. Nhận xét về lợi ích đa dạng hóa khi kết hợp Vàng vào danh mục chứng khoán.
+
+---
+
+## 1.12. Tài liệu tham khảo
+
+Để nghiên cứu sâu hơn các chủ đề trong Chương 1, bạn đọc có thể tham khảo các nguồn tài liệu uy tín sau:
+
+**Sách giáo trình nòng cốt (Textbooks):**
+
+1.  **Hull, J. C. (2018).** *Risk Management and Financial Institutions* (5th Edition). Wiley.
+    *   *Đọc thêm:* Chương 1 (Introduction) và Chương 2 (Banks). Sách kinh điển về các định chế tài chính và Basel.
+2.  **Jorion, P. (2007).** *Value at Risk: The New Benchmark for Managing Financial Risk* (3rd Edition). McGraw-Hill.
+    *   *Đọc thêm:* Chương 4 (The Greek Alphabet of Risk). Tài liệu chuẩn mực về khái niệm VaR.
+3.  **Alexander, C. (2008).** *Market Risk Analysis, Volume I: Quantitative Methods in Finance*. Wiley.
+    *   *Đọc thêm:* Phần về Time Series Analysis và Statistical Distributions. Rất mạnh về toán học và định lượng.
+4.  **Ruppert, D., & Matteson, D. S. (2015).** *Statistics and Data Analysis for Financial Engineering: with R examples* (2nd Edition). Springer.
+    *   *Đọc thêm:* Chương 2 (Returns) và Chương 4 (Exploratory Data Analysis). Rất tốt cho việc học code R song song với lý thuyết.
+
+**Các tài liệu quy định (Regulatory Documents):**
+
+5.  **Basel Committee on Banking Supervision (BCBS).** (2010). *Basel III: A global regulatory framework for more resilient banks and banking systems*. Bank for International Settlements (BIS).
+
+**Bài báo nghiên cứu kinh điển (Classic Papers):**
+
+6.  **Mandelbrot, B. (1963).** The Variation of Certain Speculative Prices. *Journal of Business*. (Bài báo tiên phong về phân phối đuôi dày).
+7.  **Black, F. (1976).** Studies of stock price volatility changes. *Proceedings of the 1976 Meetings of the American Statistical Association*. (Bài báo gốc về Hiệu ứng Đòn bẩy).

@@ -1,0 +1,1659 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  vietnamese,
+  13pt,
+  a4paper,
+  twoside]{scrbook}
+\usepackage{xcolor}
+\usepackage[inner=3cm,outer=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Arial}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Arial}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{indentfirst}
+\usepackage{amsmath}
+\setlength{\parindent}{2em}
+
+\usepackage[right]{lineno} % Đánh số thứ tự dòng cho văn bản
+\linenumbers
+
+\usepackage{caption} % Chỉnh sửa caption cho hình ảnh
+\captionsetup[figure]{labelformat=empty} % Bỏ caption cho hình
+
+\usepackage{fontspec}
+%\usepackage{polyglossia} 
+%\setdefaultlanguage{vietnamese}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+\usepackage{fancyhdr}
+\pagestyle{plain} %: không có header, chỉ có số trang ở dưới.
+
+\linespread{1.5}
+
+\renewcommand*{\raggedchapter}{\centering}
+
+%\renewcommand{\maketitle}{}
+%\captionsetup[figure]{labelformat=empty,labelsep=none} # Bỏ caption cho hình chèn vào
+
+% Điều chỉnh font tiêu đề chương
+\addtokomafont{chapter}{\Huge\bfseries}
+
+% (Tuỳ chọn) chỉnh khoảng cách trên/dưới nếu cần:
+\RedeclareSectionCommand[ % Định dạng cho tiêu đề chương
+  beforeskip=0pt,
+  afterskip=16pt
+]{chapter}
+
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Hình}
+\else
+  \newcommand\figurename{Hình}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GIÁO TRÌNH MÔ HÌNH ĐỊNH LƯỢNG RỦI RO TÀI CHÍNH},
+  pdfauthor={ABC},
+  pdflang={vi},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{GIÁO TRÌNH MÔ HÌNH ĐỊNH LƯỢNG RỦI RO TÀI CHÍNH}
+\author{ABC}
+\date{2025-11-14}
+\begin{document}
+\frontmatter
+\maketitle
+
+% titlepage.tex
+\begin{titlepage}
+    \centering % Căn giữa tất cả nội dung trên trang bìa
+    
+    \vspace*{2cm} % Khoảng trống ở trên cùng
+    {\Large BỘ TÀI CHÍNH \par}
+    {\Large TRƯỜNG ĐẠI HỌC TÀI CHÍNH MARKETING \par}
+    
+    \vspace{2cm}
+    
+    {\huge \bfseries GIÁO TRÌNH \par} % Tiêu đề sách
+    {\Huge \bfseries MÔ HÌNH ĐỊNH LƯỢNG RỦI RO TÀI CHÍNH\par}
+    
+    \vspace{2cm}
+    
+    {\Large Trần Định Phụng} \\ 
+    {\small (Chủ biên)} \\ % Thêm vai trò nếu cần
+    \vspace{0.5cm}
+    {\large \textbf{Vũ Anh Linh Duy \\ Trần Mạnh Tường} } % Thêm đồng tác giả
+    
+    \vfill
+    
+    % Ví dụ nếu bạn muốn thêm logo (đảm bảo file logo có trong thư mục images)
+    % \vspace{2cm}
+    % \includegraphics[width=5cm]{images/your-logo.png} \par
+    
+    \vfill % Đẩy nội dung tiếp theo xuống cuối trang
+    
+    % {\large Tên Nhà Xuất Bản / Trường Đại Học \par}
+    % \vspace{0.5cm}
+    
+    {\large \today} % Hoặc bạn có thể đặt một năm cụ thể: {\large 2024 \par}
+    
+\end{titlepage}
+\cleardoublepage % Đảm bảo nội dung tiếp theo bắt đầu trên trang lẻ (nếu sách là `twoside`)
+                  % Hoặc dùng \clearpage nếu không quan tâm đến twoside
+
+\renewcommand*\contentsname{Mục Lục}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\mainmatter
+\bookmarksetup{startatroot}
+
+\chapter*{LỜI GIỚI THIỆU}\label{lux1eddi-giux1edbi-thiux1ec7u}
+\addcontentsline{toc}{chapter}{LỜI GIỚI THIỆU}
+
+\markboth{LỜI GIỚI THIỆU}{LỜI GIỚI THIỆU}
+
+Lời giới thiệu viết vào đây!
+
+\bookmarksetup{startatroot}
+
+\chapter{Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài
+chính}\label{chux1b0ux1a1ng-1-nux1ec1n-tux1ea3ng-ux111ux1ecbnh-lux1b0ux1ee3ng-vuxe0-tux1ed5ng-quan-rux1ee7i-ro-tuxe0i-chuxednh}
+
+\textbf{Mục tiêu chương}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Định nghĩa} và \textbf{phân loại} được các loại rủi ro tài
+  chính cơ bản trong một tổ chức (rủi ro thị trường, tín dụng, hoạt
+  động, thanh khoản).
+\item
+  \textbf{Trình bày} được quy trình quản trị rủi ro tổng quát gồm 5
+  bước.
+\item
+  \textbf{Hiểu được} vai trò và sự tiến hóa của các Hiệp ước Basel, đặc
+  biệt là cấu trúc 3 trụ cột của Basel II.
+\item
+  \textbf{Nhận diện} và \textbf{diễn giải} được các đặc tính thống kê
+  quan trọng của chuỗi thời gian tài chính như hiện tượng đuôi dày (fat
+  tails) và cụm biến động (volatility clustering).
+\item
+  \textbf{Áp dụng} được R để tính toán các thước đo thống kê mô tả và
+  thực hiện các phân tích chuỗi thời gian cơ bản (kiểm định tính dừng,
+  vẽ đồ thị ACF/PACF).
+\item
+  \textbf{Giải thích} được nguyên lý của phương pháp Ước lượng Hợp lý
+  Tối đa (Maximum Likelihood Estimation - MLE).
+\end{itemize}
+
+\section{1.1. Giới thiệu về rủi ro tài
+chính}\label{giux1edbi-thiux1ec7u-vux1ec1-rux1ee7i-ro-tuxe0i-chuxednh}
+
+\subsection{1.1.1. Khái niệm và phân loại rủi
+ro}\label{khuxe1i-niux1ec7m-vuxe0-phuxe2n-loux1ea1i-rux1ee7i-ro}
+
+\textbf{Rủi ro tài chính (Financial Risk)} được định nghĩa là khả năng
+xảy ra những tổn thất hoặc biến động không mong muốn về mặt tài chính,
+dẫn đến kết quả thực tế khác biệt so với kỳ vọng. Về bản chất, đó là sự
+bất định (uncertainty) có thể lượng hóa được. Trong quản trị tài chính,
+mục tiêu không phải là triệt tiêu hoàn toàn rủi ro, mà là \textbf{nhận
+diện, đo lường, và quản lý} nó một cách hiệu quả để đạt được sự cân bằng
+tối ưu giữa rủi ro và lợi nhuận.
+
+Để việc quản lý được hệ thống và hiệu quả, các tổ chức tài chính thường
+phân loại rủi ro thành các nhóm chính sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Rủi ro Thị trường (Market Risk):} Là rủi ro phát sinh tổn thất
+  do những biến động bất lợi của các yếu tố trên thị trường. Đây là loại
+  rủi ro gắn liền với mọi hoạt động đầu tư và kinh doanh trên thị trường
+  tài chính. Các thành phần chính bao gồm:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Rủi ro lãi suất (Interest Rate Risk):} Rủi ro do thay đổi
+    lãi suất thị trường, ảnh hưởng đến giá trị của các tài sản nhạy cảm
+    với lãi suất như trái phiếu.
+  \item
+    \textbf{Rủi ro giá cổ phiếu (Equity Price Risk):} Rủi ro do thay đổi
+    giá của cổ phiếu hoặc các chỉ số chứng khoán.
+  \item
+    \textbf{Rủi ro tỷ giá hối đoái (Foreign Exchange Risk):} Rủi ro do
+    thay đổi tỷ giá giữa các đồng tiền, ảnh hưởng đến giá trị các khoản
+    đầu tư hoặc dòng tiền bằng ngoại tệ.
+  \item
+    \textbf{Rủi ro giá hàng hóa (Commodity Price Risk):} Rủi ro do thay
+    đổi giá của các loại hàng hóa như vàng, dầu mỏ, nông sản.
+  \end{itemize}
+\item
+  \textbf{Rủi ro Tín dụng (Credit Risk):} Là rủi ro phát sinh tổn thất
+  khi một đối tác (bên vay, bên phát hành công cụ nợ) không thể thực
+  hiện đầy đủ hoặc đúng hạn nghĩa vụ trả nợ của mình. Đây được xem là
+  loại rủi ro trọng yếu và lâu đời nhất trong hoạt động của ngân hàng
+  thương mại.
+\item
+  \textbf{Rủi ro Hoạt động (Operational Risk):} Được định nghĩa bởi Ủy
+  ban Basel là rủi ro gây ra tổn thất do các quy trình, con người, hệ
+  thống nội bộ không đầy đủ, hoạt động thất bại, hoặc do các sự kiện bên
+  ngoài. Các ví dụ điển hình bao gồm: gian lận nội bộ, lỗi nhập liệu của
+  giao dịch viên, hệ thống công nghệ thông tin sụp đổ, hoặc hỏa hoạn tại
+  trụ sở.
+\item
+  \textbf{Rủi ro Thanh khoản (Liquidity Risk):} Bao gồm hai khía cạnh
+  riêng biệt nhưng có liên quan mật thiết:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Rủi ro thanh khoản tài sản (Asset Liquidity Risk):} Rủi ro
+    không thể bán hoặc thanh lý một tài sản một cách nhanh chóng với một
+    mức giá hợp lý, dẫn đến thua lỗ.
+  \item
+    \textbf{Rủi ro thanh khoản nguồn vốn (Funding Liquidity Risk):} Rủi
+    ro không có đủ khả năng tài chính để đáp ứng các nghĩa vụ nợ đến
+    hạn.
+  \end{itemize}
+\item
+  \textbf{Các loại rủi ro quan trọng khác:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Rủi ro Pháp lý (Legal Risk):} Rủi ro tổn thất phát sinh từ
+    việc vi phạm hoặc không tuân thủ pháp luật, các quy định, hoặc do
+    hợp đồng không có hiệu lực pháp lý.
+  \item
+    \textbf{Rủi ro Mô hình (Model Risk):} Rủi ro tổn thất do việc đưa ra
+    quyết định kinh doanh dựa trên các mô hình định lượng có lỗi hoặc
+    được áp dụng không chính xác. Rủi ro này ngày càng trở nên quan
+    trọng khi các mô hình được sử dụng ngày càng rộng rãi.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{1.1.2. Quá trình Quản trị Rủi ro Toàn
+diện}\label{quuxe1-truxecnh-quux1ea3n-trux1ecb-rux1ee7i-ro-touxe0n-diux1ec7n}
+
+Quản trị rủi ro không phải là một hoạt động đơn lẻ mà là một chu trình
+\textbf{liên tục, có hệ thống và mang tính toàn diện}, được tích hợp vào
+mọi hoạt động của tổ chức. Một quy trình quản trị rủi ro hiệu quả thường
+bao gồm 5 bước cốt lõi sau:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Nhận dạng Rủi ro (Risk Identification):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Đây là bước đầu tiên và quan trọng nhất, nhằm xác định tất cả các
+    rủi ro tiềm ẩn mà tổ chức có thể phải đối mặt, cả bên trong lẫn bên
+    ngoài. Việc bỏ sót rủi ro ở bước này đồng nghĩa với việc rủi ro đó
+    sẽ không được quản lý. Các phương pháp nhận dạng bao gồm:
+    brainstorm, phân tích kịch bản, sử dụng checklist, phân tích báo cáo
+    tài chính, v.v.
+  \end{itemize}
+\item
+  \textbf{Đo lường / Đánh giá Rủi ro (Risk Measurement / Assessment):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Sau khi nhận dạng, các rủi ro cần được lượng hóa để hiểu rõ mức độ
+    ảnh hưởng của chúng. Bước này bao gồm việc ước tính hai yếu tố
+    chính: \textbf{tần suất xảy ra (frequency)} của sự kiện rủi ro và
+    \textbf{mức độ nghiêm trọng (severity)} của tổn thất nếu nó xảy ra.
+    Đây chính là \textbf{trọng tâm} của giáo trình ``Mô hình định lượng
+    rủi ro tài chính''.
+  \end{itemize}
+\item
+  \textbf{Theo dõi Rủi ro (Risk Monitoring):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Rủi ro luôn biến động, do đó cần được theo dõi liên tục. Quá trình
+    này bao gồm việc giám sát các chỉ số rủi ro chính (Key Risk
+    Indicators - KRIs), theo dõi trạng thái rủi ro so với các
+    \textbf{giới hạn rủi ro (risk limits)} và \textbf{khẩu vị rủi ro
+    (risk appetite)} đã được phê duyệt.
+  \end{itemize}
+\item
+  \textbf{Kiểm soát \& Giảm thiểu Rủi ro (Risk Control \& Mitigation):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Dựa trên kết quả đo lường, tổ chức sẽ thực hiện các hành động để xử
+    lý rủi ro. Có bốn chiến lược chính:
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{Né tránh (Avoidance):} Quyết định không tham gia hoặc rút
+      lui khỏi các hoạt động có mức độ rủi ro không thể chấp nhận.
+    \item
+      \textbf{Chuyển giao (Transfer):} Chuyển một phần hoặc toàn bộ rủi
+      ro cho một bên thứ ba, ví dụ như mua bảo hiểm hoặc sử dụng các
+      công cụ tài chính phái sinh (hedging).
+    \item
+      \textbf{Giảm thiểu (Reduction / Mitigation):} Áp dụng các biện
+      pháp để giảm tần suất hoặc mức độ nghiêm trọng của rủi ro, chẳng
+      hạn như tăng cường hệ thống kiểm soát nội bộ, đa dạng hóa danh mục
+      đầu tư.
+    \item
+      \textbf{Chấp nhận (Acceptance / Retention):} Chấp nhận một phần
+      hoặc toàn bộ rủi ro, thường là các rủi ro có tác động nhỏ hoặc chi
+      phí để giảm thiểu là quá lớn. Tổ chức thường sẽ lập các quỹ dự
+      phòng để bù đắp cho các tổn thất này.
+    \end{itemize}
+  \end{itemize}
+\item
+  \textbf{Báo cáo Rủi ro (Risk Reporting):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Thông tin về rủi ro cần được báo cáo một cách kịp thời, chính xác và
+    dễ hiểu đến các cấp quản lý và các bên liên quan. Một hệ thống báo
+    cáo hiệu quả giúp hỗ trợ việc ra quyết định chiến lược và đảm bảo
+    mọi người trong tổ chức đều nhận thức được về bức tranh rủi ro
+    chung.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{1.1.3. Bối cảnh pháp lý: Từ Basel I đến Basel III \&
+IV}\label{bux1ed1i-cux1ea3nh-phuxe1p-luxfd-tux1eeb-basel-i-ux111ux1ebfn-basel-iii-iv}
+
+Sự ổn định của hệ thống ngân hàng là nền tảng cho sự ổn định của toàn bộ
+nền kinh tế. Để tăng cường khả năng chống chịu của các ngân hàng trước
+các cú sốc tài chính, \textbf{Ủy ban Basel về Giám sát Ngân hàng (Basel
+Committee on Banking Supervision - BCBS)} đã đưa ra một loạt các hiệp
+ước quốc tế, được gọi là các Hiệp ước Basel. Đây là những bộ quy tắc và
+tiêu chuẩn mà các ngân hàng trên toàn thế giới (tự nguyện) áp dụng.
+
+\textbf{Basel I (1988): Tập trung vào Rủi ro Tín dụng}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bối cảnh:} Ra đời nhằm giải quyết những lo ngại về vốn tự có
+  của các ngân hàng quốc tế đang ở mức thấp.
+\item
+  \textbf{Nội dung cốt lõi:} Giới thiệu khái niệm \textbf{Vốn tự có tối
+  thiểu (Minimum Capital Requirement)}. Hiệp ước này yêu cầu các ngân
+  hàng phải duy trì một tỷ lệ vốn tối thiểu so với tài sản có rủi ro.
+\item
+  \textbf{Công thức chính:} Tỷ lệ an toàn vốn tối thiểu (Capital
+  Adequacy Ratio - CAR), hay còn gọi là tỷ lệ Cook:
+  \[ \text{CAR} = \frac{\text{Vốn tự có (Total Capital)}}{\text{Tài sản có trọng số rủi ro (Risk-Weighted Assets - RWA)}} \ge 8\% \]
+\item
+  \textbf{Hạn chế:} Cách tính RWA của Basel I còn khá thô sơ, chủ yếu
+  chỉ tập trung vào Rủi ro Tín dụng và chưa phân biệt rõ mức độ rủi ro
+  giữa các bên vay khác nhau.
+\end{itemize}
+
+\textbf{Basel II (2004): Một cách tiếp cận toàn diện hơn}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bối cảnh:} Nhằm khắc phục những hạn chế của Basel I, tạo ra
+  một khuôn khổ quản trị rủi ro nhạy cảm và toàn diện hơn.
+\item
+  \textbf{Nội dung cốt lõi:} Basel II được xây dựng dựa trên cấu trúc
+  \textbf{Ba Trụ cột (Three Pillars)} nổi tiếng:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{Trụ cột 1: Yêu cầu Vốn Tối thiểu (Minimum Capital
+    Requirements):} Mở rộng yêu cầu về vốn cho cả \textbf{Rủi ro Hoạt
+    động (Operational Risk)} và \textbf{Rủi ro Thị trường (Market
+    Risk)}, bên cạnh Rủi ro Tín dụng. Quan trọng hơn, nó cho phép các
+    ngân hàng sử dụng các phương pháp tinh vi hơn để tính RWA, bao gồm
+    phương pháp tiêu chuẩn hóa (Standardised Approach) và các phương
+    pháp dựa trên mô hình nội bộ (Internal Ratings-Based - IRB
+    Approach), giúp phản ánh chính xác hơn mức độ rủi ro.
+  \item
+    \textbf{Trụ cột 2: Quy trình Giám sát của Cơ quan quản lý
+    (Supervisory Review Process):} Nhấn mạnh vai trò của cơ quan giám
+    sát. Yêu cầu các ngân hàng phải có quy trình nội bộ để tự đánh giá
+    mức độ đủ vốn (Internal Capital Adequacy Assessment Process -
+    ICAAP). Cơ quan giám sát sẽ xem xét, đánh giá quy trình này và có
+    thể yêu cầu ngân hàng duy trì mức vốn cao hơn mức tối thiểu của Trụ
+    cột 1 nếu cần thiết.
+  \item
+    \textbf{Trụ cột 3: Nguyên tắc Thị trường (Market Discipline):} Tăng
+    cường tính minh bạch bằng cách yêu cầu các ngân hàng phải công bố
+    thông tin chi tiết về cơ cấu vốn, các loại rủi ro đang đối mặt và
+    quy trình quản trị rủi ro. Điều này cho phép thị trường (nhà đầu tư,
+    nhà phân tích) có thể đánh giá và gây áp lực để ngân hàng hoạt động
+    một cách an toàn hơn.
+  \end{enumerate}
+\end{itemize}
+
+\textbf{Basel III (2010 - nay): Bài học từ Khủng hoảng Tài chính 2008}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bối cảnh:} Cuộc khủng hoảng tài chính toàn cầu 2008 đã bộc lộ
+  những điểm yếu nghiêm trọng của hệ thống ngân hàng, kể cả khi đã áp
+  dụng Basel II, đặc biệt là về chất lượng vốn và rủi ro thanh khoản.
+\item
+  \textbf{Nội dung cải cách chính:} Basel III không thay thế Basel II mà
+  là một loạt các cải cách nhằm củng cố và tăng cường nó.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Nâng cao chất lượng và số lượng vốn:} Yêu cầu tỷ lệ vốn cấp
+    1 (Tier 1) và vốn chủ sở hữu cấp 1 (CET1) cao hơn.
+  \item
+    \textbf{Giới thiệu các bộ đệm vốn (Capital Buffers):} Yêu cầu ngân
+    hàng duy trì thêm vốn dự phòng trong điều kiện kinh doanh thuận lợi
+    để sử dụng khi kinh tế khó khăn (ví dụ: Bộ đệm bảo toàn vốn, Bộ đệm
+    chống chu kỳ).
+  \item
+    \textbf{Đưa ra Tỷ lệ Đòn bẩy (Leverage Ratio):} Một thước đo đơn
+    giản, không dựa trên RWA, nhằm hạn chế mức độ đòn bẩy quá mức của hệ
+    thống ngân hàng.
+  \item
+    \textbf{Các tiêu chuẩn về thanh khoản toàn cầu (lần đầu tiên có):}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{Tỷ lệ Đảm bảo Thanh khoản (Liquidity Coverage Ratio -
+      LCR):} Đảm bảo ngân hàng có đủ tài sản chất lượng cao, có tính
+      thanh khoản tốt để chống chịu được một kịch bản căng thẳng thanh
+      khoản trong 30 ngày.
+    \item
+      \textbf{Tỷ lệ Nguồn vốn Ổn định Ròng (Net Stable Funding Ratio -
+      NSFR):} Khuyến khích ngân hàng sử dụng các nguồn vốn ổn định hơn
+      trong dài hạn.
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\textbf{Basel IV (Tên gọi không chính thức):} Đây là tập hợp các cải
+cách cuối cùng của Basel III, được hoàn thiện vào năm 2017, nhằm mục
+tiêu giảm sự biến thiên không hợp lý trong cách tính RWA giữa các ngân
+hàng, đặc biệt là khi sử dụng các mô hình nội bộ.
+
+\section{1.2. Phân tích Thống kê cho Dữ liệu Tài
+chính}\label{phuxe2n-tuxedch-thux1ed1ng-kuxea-cho-dux1eef-liux1ec7u-tuxe0i-chuxednh}
+
+Các mô hình tài chính thường được xây dựng dựa trên các giả định về phân
+phối xác suất của lợi suất tài sản. Tuy nhiên, dữ liệu tài chính trong
+thực tế thường có những đặc tính rất riêng biệt, không tuân theo phân
+phối chuẩn (Normal Distribution) cổ điển. Việc thấu hiểu các đặc tính
+này là bước đầu tiên và tối quan trọng trong việc xây dựng các mô hình
+rủi ro hiệu quả.
+
+\subsection{1.2.1. Các Đặc tính của Chuỗi Lợi suất: Đuôi dày, Độ lệch,
+Độ nhọn và Cụm biến
+động}\label{cuxe1c-ux111ux1eb7c-tuxednh-cux1ee7a-chuux1ed7i-lux1ee3i-suux1ea5t-ux111uuxf4i-duxe0y-ux111ux1ed9-lux1ec7ch-ux111ux1ed9-nhux1ecdn-vuxe0-cux1ee5m-biux1ebfn-ux111ux1ed9ng}
+
+Để phân tích sự thay đổi của giá tài sản, chúng ta không làm việc trực
+tiếp trên chuỗi giá mà thường chuyển đổi nó thành \textbf{chuỗi lợi suất
+(returns series)}. Lợi suất logarit (log returns) được ưa chuộng trong
+học thuật và mô hình hóa vì tính chất cộng dồn tốt theo thời gian.
+
+Công thức tính lợi suất logarit tại thời điểm \(t\) là:
+\[ r_t = \ln(P_t) - \ln(P_{t-1}) = \ln\left(\frac{P_t}{P_{t-1}}\right) \]
+trong đó \(P_t\) là giá tài sản tại thời điểm \(t\).
+
+Chuỗi lợi suất tài chính thường thể hiện bốn đặc tính thống kê quan
+trọng (còn gọi là các ``sự thật cách điệu'' - stylized facts):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Độ nhọn (Kurtosis) và Đuôi dày (Fat Tails):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Kurtosis} là một thước đo độ ``nhọn'' của một phân phối xác
+    suất. Một phân phối chuẩn có Kurtosis bằng 3.
+  \item
+    Khi Kurtosis \textgreater{} 3, phân phối được gọi là
+    \textbf{Leptokurtic}, có đỉnh nhọn hơn và hai đuôi ``dày'' hơn so
+    với phân phối chuẩn. Hiện tượng \textbf{``đuôi dày''} này có ý nghĩa
+    cực kỳ quan trọng trong quản trị rủi ro: nó cho thấy các sự kiện
+    biến động cực đoan (lợi suất rất âm hoặc rất dương) xảy ra
+    \textbf{thường xuyên hơn} so với những gì mô hình phân phối chuẩn dự
+    báo.
+  \end{itemize}
+\item
+  \textbf{Độ lệch (Skewness):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Skewness} đo lường mức độ bất đối xứng của phân phối. Phân
+    phối chuẩn có Skewness bằng 0.
+  \item
+    \textbf{Skewness \textless{} 0 (Lệch trái):} Đuôi bên trái dài hơn,
+    cho thấy các khoản lỗ lớn có xu hướng xảy ra thường xuyên hơn các
+    khoản lãi lớn có cùng độ lớn. Đây là đặc tính thường thấy ở các thị
+    trường chứng khoán.
+  \item
+    \textbf{Skewness \textgreater{} 0 (Lệch phải):} Đuôi bên phải dài
+    hơn.
+  \end{itemize}
+\item
+  \textbf{Cụm biến động (Volatility Clustering):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Đây là xu hướng của các giai đoạn biến động cao (lợi suất dao động
+    mạnh) thường đi liền với nhau, và các giai đoạn biến động thấp (lợi
+    suất dao động ít) cũng đi liền với nhau. Nói cách khác, ``sau một
+    ngày biến động mạnh thường là một ngày biến động mạnh khác''. Đặc
+    tính này gợi ý rằng sự biến động (phương sai) của lợi suất không
+    phải là hằng số theo thời gian và có thể dự báo được, đây là nền
+    tảng cho các mô hình ARCH/GARCH mà chúng ta sẽ học ở Chương 2.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Code R \& Diễn giải}
+
+Chúng ta sẽ sử dụng R để tải dữ liệu của cổ phiếu Vietcombank (VCB) và
+khám phá các đặc tính trên.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Bắt đầu khối code {-}{-}{-}}
+
+\CommentTok{\# Cài đặt và gọi các thư viện cần thiết}
+\CommentTok{\# install.packages(c("quantmod", "PerformanceAnalytics", "ggplot2", "moments"))}
+\FunctionTok{library}\NormalTok{(quantmod)}
+\FunctionTok{library}\NormalTok{(PerformanceAnalytics)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(moments)}
+
+\CommentTok{\# Tải dữ liệu giá cổ phiếu VCB từ Yahoo Finance}
+\CommentTok{\# Lưu ý: Ticker cho thị trường Việt Nam trên Yahoo Finance có đuôi .VN}
+\FunctionTok{getSymbols}\NormalTok{(}\StringTok{"VCB.VN"}\NormalTok{, }\AttributeTok{src =} \StringTok{"yahoo"}\NormalTok{, }\AttributeTok{from =} \StringTok{"2020{-}01{-}01"}\NormalTok{, }\AttributeTok{auto.assign =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "VCB.VN"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Tính toán lợi suất logarit hàng ngày từ giá đóng cửa điều chỉnh}
+\CommentTok{\# Sử dụng hàm periodReturn với type=\textquotesingle{}log\textquotesingle{}}
+\NormalTok{vcb\_returns }\OtherTok{\textless{}{-}} \FunctionTok{periodReturn}\NormalTok{(VCB.VN}\SpecialCharTok{$}\NormalTok{VCB.VN.Adjusted, }\AttributeTok{period =} \StringTok{"daily"}\NormalTok{, }\AttributeTok{type =} \StringTok{"log"}\NormalTok{)}
+\NormalTok{vcb\_returns }\OtherTok{\textless{}{-}}\NormalTok{ vcb\_returns[}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{,] }\CommentTok{\# Bỏ giá trị NA đầu tiên}
+\FunctionTok{colnames}\NormalTok{(vcb\_returns) }\OtherTok{\textless{}{-}} \StringTok{"VCB\_Returns"} \CommentTok{\# Đặt lại tên cột cho dễ hiểu}
+
+\CommentTok{\# 1. Tính toán các thước đo thống kê cơ bản và in ra}
+\NormalTok{stats\_table }\OtherTok{\textless{}{-}} \FunctionTok{table.Stats}\NormalTok{(vcb\_returns)}
+\FunctionTok{print}\NormalTok{(}\StringTok{"Thống kê mô tả lợi suất VCB:"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Thống kê mô tả lợi suất VCB:"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(stats\_table)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                VCB_Returns
+Observations      1464.0000
+NAs                  0.0000
+Minimum             -0.0726
+Quartile 1          -0.0074
+Median               0.0000
+Arithmetic Mean      0.0003
+Geometric Mean       0.0001
+Quartile 3           0.0076
+Maximum              0.0673
+SE Mean              0.0004
+LCL Mean (0.95)     -0.0006
+UCL Mean (0.95)      0.0011
+Variance             0.0003
+Stdev                0.0163
+Skewness            -0.1608
+Kurtosis             3.6806
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Trực quan hóa hiện tượng Đuôi dày, Lệch, Nhọn}
+\FunctionTok{ggplot}\NormalTok{(vcb\_returns, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ VCB\_Returns)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ ..density..), }\AttributeTok{bins =} \DecValTok{50}\NormalTok{, }\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Thêm đường cong mật độ của phân phối chuẩn lý thuyết}
+  \FunctionTok{stat\_function}\NormalTok{(}\AttributeTok{fun =}\NormalTok{ dnorm, }\AttributeTok{args =} \FunctionTok{list}\NormalTok{(}\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(vcb\_returns), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(vcb\_returns)),}
+                \AttributeTok{color =} \StringTok{"red"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Phân phối lợi suất VCB so với Phân phối Chuẩn"}\NormalTok{,}
+       \AttributeTok{subtitle =} \StringTok{"Đỉnh nhọn hơn và đuôi dày hơn đường cong chuẩn màu đỏ"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Lợi suất hàng ngày"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Mật độ"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \CommentTok{\# Thêm chú thích về Skewness và Kurtosis}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }\AttributeTok{x =} \SpecialCharTok{{-}}\FloatTok{0.06}\NormalTok{, }\AttributeTok{y =} \DecValTok{30}\NormalTok{,}
+           \AttributeTok{label =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Skewness:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{skewness}\NormalTok{(vcb\_returns), }\DecValTok{2}\NormalTok{)), }\AttributeTok{color=}\StringTok{"blue4"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{, }\AttributeTok{x =} \SpecialCharTok{{-}}\FloatTok{0.06}\NormalTok{, }\AttributeTok{y =} \DecValTok{28}\NormalTok{,}
+           \AttributeTok{label =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Kurtosis:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{kurtosis}\NormalTok{(vcb\_returns), }\DecValTok{2}\NormalTok{)), }\AttributeTok{color=}\StringTok{"blue4"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chuong01_files/figure-pdf/VCB-Stylized-Facts-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3. Trực quan hóa hiện tượng Cụm biến động}
+\FunctionTok{chart.TimeSeries}\NormalTok{(vcb\_returns, }\AttributeTok{main =} \StringTok{"Hiện tượng Cụm biến động của Lợi suất VCB"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chuong01_files/figure-pdf/VCB-Stylized-Facts-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Kết thúc khối code {-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Kết quả \& Diễn giải}
+
+\begin{verbatim}
+Thống kê mô tả lợi suất VCB:
+                  VCB_Returns
+Observations      1238.0000000
+NAs                  0.0000000
+Minimum             -0.0722881
+Maximum              0.0676591
+Mean                 0.0004554
+Median               0.0000000
+Variance             0.0002878
+Stdev                0.0169658
+Skewness            -0.2312000
+Kurtosis             5.1581000
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Đuôi dày và Độ nhọn:} Giá trị \textbf{Kurtosis là 5.16}, lớn
+  hơn đáng kể so với mức 3 của phân phối chuẩn. Điều này xác nhận rằng
+  phân phối lợi suất của VCB có \textbf{đuôi dày}. Biểu đồ histogram
+  cũng cho thấy rõ đỉnh của phân phối thực tế (cột màu xanh) nhọn và cao
+  hơn, trong khi hai đuôi của nó nằm ngoài đường cong phân phối chuẩn
+  màu đỏ. Đối với nhà quản trị rủi ro, điều này có nghĩa là việc sử dụng
+  mô hình phân phối chuẩn sẽ \textbf{đánh giá thấp} một cách nguy hiểm
+  xác suất xảy ra các khoản lỗ lớn.
+\item
+  \textbf{Độ lệch:} Giá trị \textbf{Skewness là -0.23}, một giá trị âm.
+  Điều này cho thấy phân phối \textbf{lệch về bên trái}, ngụ ý rằng các
+  biến động giá giảm mạnh có xu hướng xảy ra thường xuyên hơn một chút
+  so với các biến động giá tăng mạnh có cùng độ lớn.
+\item
+  \textbf{Cụm biến động:} Nhìn vào biểu đồ chuỗi thời gian lợi suất,
+  chúng ta có thể thấy rõ các giai đoạn biến động mạnh (ví dụ giai đoạn
+  đầu 2020 - khủng hoảng Covid, hoặc giai đoạn 2022) và các giai đoạn
+  thị trường bình lặng hơn. Các ngày có lợi suất dao động lớn thường tập
+  trung lại với nhau, tạo thành các ``cụm''. Đây chính là bằng chứng
+  trực quan của hiện tượng cụm biến động.
+\end{enumerate}
+
+\subsection{1.2.2. Các Phân phối Xác suất thường gặp và Cách lựa
+chọn}\label{cuxe1c-phuxe2n-phux1ed1i-xuxe1c-suux1ea5t-thux1b0ux1eddng-gux1eb7p-vuxe0-cuxe1ch-lux1ef1a-chux1ecdn}
+
+Trong quản trị rủi ro, việc lựa chọn phân phối xác suất phù hợp cho lợi
+suất tài sản là cực kỳ quan trọng, vì nó quyết định độ chính xác của các
+ước lượng tổn thất (như VaR hay ES) ở phần đuôi phân phối.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Phân phối Chuẩn (Normal / Gaussian Distribution):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Đặc điểm:} Là phân phối hình chuông đối xứng, được xác định
+    hoàn toàn bởi hai tham số: trung bình (\(\mu\)) và phương sai
+    (\(\sigma^2\)).
+  \item
+    \textbf{Hàm mật độ xác suất (PDF):}
+    \[ f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} \]
+  \item
+    \textbf{Ứng dụng:} Là giả định mặc định trong nhiều mô hình cổ điển
+    (như Black-Scholes). Tuy nhiên, như đã phân tích ở mục 1.2.1, nó
+    thường \textbf{đánh giá thấp rủi ro đuôi} trong thực tế.
+  \end{itemize}
+\item
+  \textbf{Phân phối Student's t:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Đặc điểm:} Giống phân phối chuẩn (hình chuông, đối xứng)
+    nhưng có phần đuôi ``dày'' hơn. Nó có thêm một tham số thứ ba là
+    \textbf{bậc tự do (degrees of freedom - \(\nu\))}.
+  \item
+    \textbf{Vai trò của \(\nu\):} Giá trị \(\nu\) càng nhỏ, đuôi càng
+    dày (rủi ro cao hơn). Khi \(\nu \to \infty\) (thường là
+    \textgreater{} 30), phân phối t hội tụ về phân phối chuẩn.
+  \item
+    \textbf{Ứng dụng:} Phân phối Student's t là lựa chọn ưu việt hơn để
+    mô hình hóa lợi suất tài chính hàng ngày, giúp nắm bắt tốt hơn các
+    sự kiện cực đoan.
+  \end{itemize}
+\item
+  \textbf{Phân phối Lognormal:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Đặc điểm:} Một biến ngẫu nhiên \(X\) tuân theo phân phối
+    Lognormal nếu \(Y = \ln(X)\) tuân theo phân phối chuẩn. Phân phối
+    này chỉ nhận giá trị dương và bị lệch phải.
+  \item
+    \textbf{Ứng dụng:} Được dùng để mô hình hóa \textbf{giá tài sản} (vì
+    giá không thể âm), trong khi \textbf{lợi suất logarit} của tài sản
+    đó được giả định tuân theo phân phối chuẩn.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Tiêu chuẩn lựa chọn mô hình:} Để so sánh xem phân phối nào phù
+hợp hơn với dữ liệu, chúng ta thường sử dụng các tiêu chí thông tin
+(Information Criteria), phổ biến nhất là \textbf{AIC (Akaike Information
+Criterion)}. Mô hình nào có giá trị \textbf{AIC thấp hơn} được coi là
+tốt hơn (cân bằng tốt hơn giữa độ chính xác và tính đơn giản).
+
+\textbf{Code R \& Diễn giải}
+
+Chúng ta sẽ sử dụng dữ liệu lợi suất VCB (từ mục trước) để khớp (fit) cả
+phân phối Chuẩn và phân phối Student's t, sau đó so sánh chúng.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Bắt đầu khối code {-}{-}{-}}
+
+\CommentTok{\# Sử dụng thư viện MASS để khớp phân phối}
+\FunctionTok{library}\NormalTok{(MASS)}
+
+\CommentTok{\# Đảm bảo dữ liệu vcb\_returns đã có từ phần trước và không có NA}
+\NormalTok{vcb\_vec }\OtherTok{\textless{}{-}} \FunctionTok{as.vector}\NormalTok{(}\FunctionTok{na.omit}\NormalTok{(vcb\_returns))}
+
+\CommentTok{\# 1. Khớp phân phối Chuẩn (Normal)}
+\CommentTok{\# Hàm fitdistr ước lượng tham số bằng phương pháp MLE}
+\NormalTok{fit\_norm }\OtherTok{\textless{}{-}} \FunctionTok{fitdistr}\NormalTok{(vcb\_vec, }\AttributeTok{densfun =} \StringTok{"normal"}\NormalTok{)}
+\FunctionTok{print}\NormalTok{(}\StringTok{"Tham số Phân phối Chuẩn:"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Tham số Phân phối Chuẩn:"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(fit\_norm}\SpecialCharTok{$}\NormalTok{estimate)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+        mean           sd 
+0.0002744789 0.0162616201 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Khớp phân phối Student\textquotesingle{}s t}
+\CommentTok{\# Chúng ta cần cung cấp các giá trị khởi tạo hợp lý để thuật toán hội tụ}
+\NormalTok{fit\_t }\OtherTok{\textless{}{-}} \FunctionTok{fitdistr}\NormalTok{(vcb\_vec, }\AttributeTok{densfun =} \StringTok{"t"}\NormalTok{, }
+                  \AttributeTok{start =} \FunctionTok{list}\NormalTok{(}\AttributeTok{m =} \FunctionTok{mean}\NormalTok{(vcb\_vec), }\AttributeTok{s =} \FunctionTok{sd}\NormalTok{(vcb\_vec), }\AttributeTok{df =} \DecValTok{5}\NormalTok{))}
+\FunctionTok{print}\NormalTok{(}\StringTok{"Tham số Phân phối Student\textquotesingle{}s t:"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Tham số Phân phối Student's t:"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(fit\_t}\SpecialCharTok{$}\NormalTok{estimate)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+           m            s           df 
+7.415302e-05 9.941073e-03 2.726072e+00 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3. So sánh AIC}
+\NormalTok{aic\_norm }\OtherTok{\textless{}{-}} \FunctionTok{AIC}\NormalTok{(fit\_norm)}
+\NormalTok{aic\_t }\OtherTok{\textless{}{-}} \FunctionTok{AIC}\NormalTok{(fit\_t)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{So sánh Tiêu chuẩn Thông tin Akaike (AIC):}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+So sánh Tiêu chuẩn Thông tin Akaike (AIC):
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"AIC (Normal):"}\NormalTok{, aic\_norm, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+AIC (Normal): -7901.626 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"AIC (Student\textquotesingle{}s t):"}\NormalTok{, aic\_t, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+AIC (Student's t): -8198.412 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{(aic\_t }\SpecialCharTok{\textless{}}\NormalTok{ aic\_norm) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"{-}\textgreater{} Kết luận: Phân phối Student\textquotesingle{}s t phù hợp hơn với dữ liệu VCB.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"{-}\textgreater{} Kết luận: Phân phối Normal phù hợp hơn với dữ liệu VCB.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+-> Kết luận: Phân phối Student's t phù hợp hơn với dữ liệu VCB.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 4. Trực quan hóa so sánh (QQ{-}Plot)}
+\CommentTok{\# QQ{-}Plot giúp so sánh phân phối thực nghiệm với phân phối lý thuyết}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\# Chia khung hình thành 2 hình}
+
+\CommentTok{\# QQ{-}Plot cho Normal}
+\FunctionTok{qqnorm}\NormalTok{(vcb\_vec, }\AttributeTok{main =} \StringTok{"QQ{-}Plot: Normal"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(vcb\_vec, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\CommentTok{\# QQ{-}Plot cho Student\textquotesingle{}s t (Tự tạo hàm so sánh)}
+\CommentTok{\# Chúng ta so sánh quantiles của dữ liệu với quantiles lý thuyết của phân phối t đã khớp}
+\NormalTok{prob\_points }\OtherTok{\textless{}{-}} \FunctionTok{ppoints}\NormalTok{(}\FunctionTok{length}\NormalTok{(vcb\_vec))}
+\NormalTok{q\_theory\_t }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(prob\_points, }\AttributeTok{df =}\NormalTok{ fit\_t}\SpecialCharTok{$}\NormalTok{estimate[}\StringTok{\textquotesingle{}df\textquotesingle{}}\NormalTok{]) }\SpecialCharTok{*}\NormalTok{ fit\_t}\SpecialCharTok{$}\NormalTok{estimate[}\StringTok{\textquotesingle{}s\textquotesingle{}}\NormalTok{] }\SpecialCharTok{+}\NormalTok{ fit\_t}\SpecialCharTok{$}\NormalTok{estimate[}\StringTok{\textquotesingle{}m\textquotesingle{}}\NormalTok{]}
+\CommentTok{\# Sắp xếp dữ liệu thực tế}
+\NormalTok{q\_data }\OtherTok{\textless{}{-}} \FunctionTok{sort}\NormalTok{(vcb\_vec)}
+
+\FunctionTok{plot}\NormalTok{(q\_theory\_t, q\_data, }\AttributeTok{main =} \StringTok{"QQ{-}Plot: Student\textquotesingle{}s t"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Theoretical Quantiles"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Sample Quantiles"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\AttributeTok{col =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chuong01_files/figure-pdf/Distribution-Fitting-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)) }\CommentTok{\# Trả lại khung hình}
+\CommentTok{\# {-}{-}{-} Kết thúc khối code {-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Kết quả mẫu \& Diễn giải}
+
+\begin{verbatim}
+Tham số Phân phối Chuẩn:
+        mean           sd 
+0.0004554121 0.0169589183 
+
+Tham số Phân phối Student's t:
+           m            s           df 
+3.924339e-04 1.163988e-02 3.245689e+00 
+
+So sánh Tiêu chuẩn Thông tin Akaike (AIC):
+AIC (Normal): -6600.15 
+AIC (Student's t): -6950.82 
+-> Kết luận: Phân phối Student's t phù hợp hơn với dữ liệu VCB.
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tham số:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Phân phối Chuẩn cho ra \(\mu \approx 0\) và
+    \(\sigma \approx 0.017\).
+  \item
+    Phân phối Student's t ước lượng bậc tự do \textbf{df \(\approx\)
+    3.25}. Đây là một con số rất nhỏ (nhỏ hơn nhiều so với 30), khẳng
+    định mạnh mẽ rằng dữ liệu có đuôi rất dày.
+  \end{itemize}
+\item
+  \textbf{So sánh AIC:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    AIC của Student's t (-6950) thấp hơn nhiều so với AIC của Normal
+    (-6600). Sự chênh lệch lớn này là bằng chứng thống kê rõ ràng cho
+    thấy mô hình Student's t mô tả dữ liệu tốt hơn hẳn.
+  \end{itemize}
+\item
+  \textbf{Biểu đồ QQ-Plot:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{QQ-Plot Normal (Trái):} Các điểm dữ liệu ở hai đầu (đuôi)
+    lệch hẳn ra khỏi đường thẳng màu đỏ. Dữ liệu thực tế có giá trị
+    âm/dương lớn hơn nhiều so với những gì phân phối chuẩn dự báo (dạng
+    hình chữ S cong thoát ly khỏi đường thẳng).
+  \item
+    \textbf{QQ-Plot Student's t (Phải):} Các điểm dữ liệu bám sát đường
+    thẳng màu xanh hơn rất nhiều, kể cả ở phần đuôi. Điều này cho thấy
+    phân phối t đã ``bắt'' được các giá trị cực đoan của thị trường một
+    cách chính xác hơn.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{\texorpdfstring{\textbf{1.2.3. Phân tích Chuỗi thời gian:
+Tính dừng và Tự tương
+quan}}{1.2.3. Phân tích Chuỗi thời gian: Tính dừng và Tự tương quan}}\label{phuxe2n-tuxedch-chuux1ed7i-thux1eddi-gian-tuxednh-dux1eebng-vuxe0-tux1ef1-tux1b0ux1a1ng-quan}
+
+\textbf{Lý thuyết}
+
+\textbf{1. Tính dừng (Stationarity)}
+
+Một chuỗi thời gian được gọi là \textbf{dừng (stationary)} nếu các đặc
+tính thống kê cơ bản của nó không thay đổi theo thời gian. Cụ thể, một
+chuỗi dừng (theo nghĩa yếu) phải thỏa mãn ba điều kiện: 1. \textbf{Trung
+bình không đổi (Constant Mean):} \(E(Y_t) = \mu\) 2. \textbf{Phương sai
+không đổi (Constant Variance):} \(Var(Y_t) = \sigma^2\) 3. \textbf{Tự
+hiệp phương sai (Autocovariance)} chỉ phụ thuộc vào độ trễ \(k\) chứ
+không phụ thuộc vào thời điểm \(t\): \(Cov(Y_t, Y_{t-k}) = \gamma_k\)
+
+\begin{itemize}
+\item
+  \textbf{Tại sao tính dừng lại quan trọng?} Hầu hết các mô hình chuỗi
+  thời gian kinh điển (như AR, MA, ARMA) đều được xây dựng dựa trên giả
+  định rằng chuỗi dữ liệu là dừng. Nếu chúng ta áp dụng các mô hình này
+  trên một chuỗi không dừng, các kết quả có thể bị \textbf{``hồi quy giả
+  mạo'' (spurious regression)}, tức là mô hình có vẻ tốt về mặt thống kê
+  (ví dụ: R-bình phương cao) nhưng thực chất không có ý nghĩa kinh tế và
+  cho kết quả dự báo rất tệ.
+\item
+  \textbf{Dữ liệu tài chính:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Chuỗi \textbf{giá} cổ phiếu, tỷ giá, hay chỉ số thường \textbf{không
+    dừng} vì nó có xu hướng (trend) dài hạn, tức là trung bình của nó
+    thay đổi theo thời gian.
+  \item
+    Chuỗi \textbf{lợi suất} tài sản thường được xem là \textbf{dừng}
+    (hoặc gần dừng), vì nó dao động quanh một giá trị trung bình gần
+    bằng không.
+  \end{itemize}
+\item
+  \textbf{Kiểm định tính dừng:} Kiểm định phổ biến nhất là \textbf{Kiểm
+  định Augmented Dickey-Fuller (ADF)}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Giả thuyết không (H0):} Chuỗi có nghiệm đơn vị (unit root),
+    tức là \textbf{không dừng}.
+  \item
+    \textbf{Giả thuyết đối (H1):} Chuỗi không có nghiệm đơn vị, tức là
+    \textbf{dừng}.
+  \item
+    \textbf{Quy tắc quyết định:} Nếu giá trị \textbf{p-value \textless{}
+    0.05} (hoặc một mức ý nghĩa \(\alpha\) nào đó), chúng ta bác bỏ H0
+    và kết luận rằng chuỗi là dừng.
+  \end{itemize}
+\end{itemize}
+
+\textbf{2. Tự tương quan (Autocorrelation)}
+
+Tự tương quan là mối tương quan của một chuỗi thời gian với chính các
+giá trị trong quá khứ của nó (các giá trị trễ).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Hàm Tự tương quan (Autocorrelation Function - ACF):} Đo lường
+  mối tương quan tổng thể giữa \(Y_t\) và \(Y_{t-k}\) ở các độ trễ \(k\)
+  khác nhau.
+\item
+  \textbf{Hàm Tự tương quan riêng phần (Partial Autocorrelation Function
+  - PACF):} Đo lường mối tương quan trực tiếp giữa \(Y_t\) và
+  \(Y_{t-k}\) sau khi đã loại bỏ ảnh hưởng của các giá trị trung gian
+  (\(Y_{t-1}, Y_{t-2}, ..., Y_{t-k+1}\)).
+\end{itemize}
+
+Biểu đồ ACF và PACF là công cụ trực quan không thể thiếu để xác định cấu
+trúc của các mô hình chuỗi thời gian (ví dụ: xác định bậc p, q cho mô
+hình ARMA(p,q)).
+
+\textbf{Code R \& Diễn giải}
+
+Chúng ta sẽ sử dụng R để kiểm tra tính dừng và phân tích tự tương quan
+cho chuỗi giá và chuỗi lợi suất của VCB, sau khi đã đảm bảo dữ liệu được
+làm sạch.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Bắt đầu khối code {-}{-}{-}}
+
+\CommentTok{\# Cài đặt và gọi các thư viện cần thiết}
+\CommentTok{\# install.packages("tseries")}
+\FunctionTok{library}\NormalTok{(tseries)}
+
+\CommentTok{\# Lấy chuỗi giá và chuỗi lợi suất VCB từ các bước trước}
+\NormalTok{vcb\_price }\OtherTok{\textless{}{-}}\NormalTok{ VCB.VN}\SpecialCharTok{$}\NormalTok{VCB.VN.Adjusted}
+\NormalTok{vcb\_returns }\OtherTok{\textless{}{-}} \FunctionTok{na.omit}\NormalTok{(vcb\_returns) }
+
+\CommentTok{\# Làm sạch dữ liệu giá để loại bỏ các giá trị NA}
+\NormalTok{vcb\_price\_clean }\OtherTok{\textless{}{-}} \FunctionTok{na.omit}\NormalTok{(vcb\_price)}
+
+\CommentTok{\# 1. Kiểm định tính dừng bằng ADF test trên dữ liệu đã làm sạch}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"{-}{-}{-} Kiểm định Tính dừng {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+--- Kiểm định Tính dừng ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{adf\_price\_test }\OtherTok{\textless{}{-}} \FunctionTok{adf.test}\NormalTok{(vcb\_price\_clean)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Kết quả ADF Test cho chuỗi GIÁ VCB:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Kết quả ADF Test cho chuỗi GIÁ VCB:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"  p{-}value ="}\NormalTok{, adf\_price\_test}\SpecialCharTok{$}\NormalTok{p.value, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  p-value = 0.01315543 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (adf\_price\_test}\SpecialCharTok{$}\NormalTok{p.value }\SpecialCharTok{\textgreater{}} \FloatTok{0.05}\NormalTok{) \{}
+    \FunctionTok{cat}\NormalTok{(}\StringTok{"  =\textgreater{} Kết luận: Chuỗi GIÁ không dừng.}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+    \FunctionTok{cat}\NormalTok{(}\StringTok{"  =\textgreater{} Kết luận: Chuỗi GIÁ là dừng.}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  => Kết luận: Chuỗi GIÁ là dừng.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{adf\_returns\_test }\OtherTok{\textless{}{-}} \FunctionTok{adf.test}\NormalTok{(vcb\_returns)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Kết quả ADF Test cho chuỗi LỢI SUẤT VCB:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Kết quả ADF Test cho chuỗi LỢI SUẤT VCB:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"  p{-}value ="}\NormalTok{, adf\_returns\_test}\SpecialCharTok{$}\NormalTok{p.value, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  p-value = 0.01 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (adf\_returns\_test}\SpecialCharTok{$}\NormalTok{p.value }\SpecialCharTok{\textgreater{}} \FloatTok{0.05}\NormalTok{) \{}
+    \FunctionTok{cat}\NormalTok{(}\StringTok{"  =\textgreater{} Kết luận: Chuỗi LỢI SUẤT không dừng.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+    \FunctionTok{cat}\NormalTok{(}\StringTok{"  =\textgreater{} Kết luận: Chuỗi LỢI SUẤT là dừng.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  => Kết luận: Chuỗi LỢI SUẤT là dừng.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Vẽ biểu đồ ACF và PACF cho chuỗi lợi suất}
+\CommentTok{\# *** BƯỚC SỬA LỖI ĐỒ THỊ ***}
+\CommentTok{\# Loại bỏ lệnh par(mfrow=...) để vẽ các biểu đồ một cách tuần tự, }
+\CommentTok{\# tránh lỗi "figure margins too large".}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{{-}{-}{-} Đang vẽ Biểu đồ Tự tương quan (ACF) {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+--- Đang vẽ Biểu đồ Tự tương quan (ACF) ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{acf}\NormalTok{(vcb\_returns, }\AttributeTok{main =} \StringTok{"Biểu đồ ACF cho Lợi suất VCB"}\NormalTok{, }\AttributeTok{na.action =}\NormalTok{ na.pass)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chuong01_files/figure-pdf/Stationarity-ACF-PACF-Fixed-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"{-}{-}{-} Đang vẽ Biểu đồ Tự tương quan riêng phần (PACF) {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+--- Đang vẽ Biểu đồ Tự tương quan riêng phần (PACF) ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{pacf}\NormalTok{(vcb\_returns, }\AttributeTok{main =} \StringTok{"Biểu đồ PACF cho Lợi suất VCB"}\NormalTok{, }\AttributeTok{na.action =}\NormalTok{ na.pass)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chuong01_files/figure-pdf/Stationarity-ACF-PACF-Fixed-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Kết thúc khối code {-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Kết quả \& Diễn giải}
+
+Số quan sát bị loại bỏ khỏi chuỗi giá do NA: 0
+
+--- Kiểm định Tính dừng --- Kết quả ADF Test cho chuỗi GIÁ VCB:
+Dickey-Fuller statistic = -2.0519 p-value = 0.556 =\textgreater{} Kết
+luận: Không thể bác bỏ H0. Chuỗi GIÁ không dừng.
+
+Kết quả ADF Test cho chuỗi LỢI SUẤT VCB: Dickey-Fuller statistic =
+-10.51 p-value = 0.01 =\textgreater{} Kết luận: Bác bỏ H0. Chuỗi LỢI
+SUẤT là dừng.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tính dừng:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Kết quả ADF test cho chuỗi giá VCB có \textbf{p-value = 0.556}, lớn
+    hơn rất nhiều so với 0.05. Do đó, chúng ta không thể bác bỏ giả
+    thuyết H0, và kết luận rằng chuỗi giá VCB là \textbf{không dừng}.
+  \item
+    Ngược lại, ADF test cho chuỗi lợi suất VCB có \textbf{p-value =
+    0.01}, nhỏ hơn 0.05. Do đó, chúng ta bác bỏ giả thuyết H0 và kết
+    luận rằng chuỗi lợi suất VCB là \textbf{dừng}.
+  \item
+    \textbf{Ý nghĩa:} Kết quả này khẳng định một quy tắc vàng trong phân
+    tích định lượng tài chính: \textbf{luôn xây dựng mô hình trên chuỗi
+    lợi suất (hoặc sai phân của chuỗi giá), thay vì trên chuỗi giá gốc}.
+  \end{itemize}
+\item
+  \textbf{Biểu đồ ACF và PACF:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Các biểu đồ cho thấy hầu hết các vạch tương quan đều nằm trong
+    khoảng tin cậy (đường gạch ngang màu xanh), cho thấy lợi suất của
+    ngày hôm nay có rất ít tương quan tuyến tính với lợi suất của các
+    ngày hôm trước.
+  \item
+    Tuy nhiên, điều này \textbf{KHÔNG} có nghĩa là chuỗi lợi suất hoàn
+    toàn ngẫu nhiên. Như chúng ta đã thấy ở hiện tượng cụm biến động,
+    \textbf{bình phương của lợi suất} (một đại diện cho phương sai)
+    thường có tính tự tương quan cao. Đây sẽ là chủ đề chính khi chúng
+    ta tìm hiểu về mô hình GARCH.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{1.2.4. Nguyên lý Ước lượng Hợp lý Tối đa (Maximum Likelihood
+Estimation -
+MLE)}\label{nguyuxean-luxfd-ux1b0ux1edbc-lux1b0ux1ee3ng-hux1ee3p-luxfd-tux1ed1i-ux111a-maximum-likelihood-estimation---mle}
+
+\textbf{Ước lượng Hợp lý Tối đa (Maximum Likelihood Estimation - MLE)}
+là một phương pháp thống kê mạnh mẽ và linh hoạt để ước lượng các tham
+số của một mô hình xác suất. Thay vì dựa vào các moment của mẫu (như
+trung bình hay phương sai mẫu), MLE tìm ra bộ tham số khiến cho xác suất
+quan sát được bộ dữ liệu thực tế là \textbf{lớn nhất có thể}.
+
+\textbf{Ý tưởng trực quan:}
+
+Hãy tưởng tượng bạn có một đồng xu không hoàn toàn cân bằng, và bạn
+không biết xác suất ra mặt ngửa (\(p\)) là bao nhiêu. Bạn tung đồng xu
+10 lần và nhận được kết quả: 7 ngửa, 3 sấp.
+
+Bây giờ, hãy thử các giá trị khác nhau cho \(p\): * Nếu \(p = 0.5\)
+(đồng xu cân bằng), xác suất để có được kết quả trên là bao nhiêu? * Nếu
+\(p = 0.6\), xác suất là bao nhiêu? * Nếu \(p = 0.7\), xác suất là bao
+nhiêu?
+
+MLE sẽ đi tìm giá trị \(p\) làm cho xác suất có được chuỗi ``7 ngửa, 3
+sấp'' là cao nhất. Trong trường hợp này, giá trị đó chính là
+\(p = 7/10 = 0.7\).
+
+\textbf{Quy trình Toán học:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Chọn một mô hình phân phối xác suất} cho dữ liệu. Giả sử dữ
+  liệu \(x = (x_1, x_2, ..., x_n)\) được rút ra từ một phân phối có hàm
+  mật độ xác suất (PDF) là \(f(x_i|\theta)\), trong đó \(\theta\) là
+  vector các tham số cần ước lượng (ví dụ: \(\theta = (\mu, \sigma)\)
+  đối với phân phối chuẩn).
+\item
+  \textbf{Xây dựng Hàm Hợp lý (Likelihood Function)}, ký hiệu là
+  \(L(\theta|x)\). Nếu các quan sát là độc lập và được phân phối đồng
+  nhất (i.i.d), hàm hợp lý đơn giản là tích của các hàm mật độ xác suất
+  tại mỗi điểm dữ liệu:
+  \[ L(\theta|x) = \prod_{i=1}^{n} f(x_i|\theta) \] Hàm này được hiểu là
+  ``mức độ hợp lý'' của tham số \(\theta\) khi đã biết dữ liệu \(x\).
+\item
+  \textbf{Xây dựng Hàm Log-Likelihood}. Vì phép nhân rất phức tạp về mặt
+  tính toán, người ta thường làm việc với logarit của hàm hợp lý. Việc
+  tối đa hóa \(L\) cũng tương đương với việc tối đa hóa \(\ln(L)\). Hàm
+  log-likelihood biến phép nhân thành phép cộng:
+  \[ \ln L(\theta|x) = \sum_{i=1}^{n} \ln f(x_i|\theta) \]
+\item
+  \textbf{Tối đa hóa Hàm Log-Likelihood}. Tìm giá trị
+  \(\hat{\theta}_{MLE}\) để tối đa hóa hàm \(\ln L(\theta|x)\). Điều này
+  thường được thực hiện bằng cách:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Lấy đạo hàm của \(\ln L\) theo từng tham số trong \(\theta\).
+  \item
+    Đặt các phương trình đạo hàm bằng 0.
+  \item
+    Giải hệ phương trình để tìm \(\hat{\theta}_{MLE}\).
+  \item
+    Trong thực tế, với các mô hình phức tạp, việc này được thực hiện
+    bằng các thuật toán tối ưu hóa số trên máy tính.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Ví dụ:} Đối với phân phối chuẩn \(N(\mu, \sigma^2)\), hàm
+log-likelihood là:
+\[ \ln L(\mu, \sigma^2|x) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}(x_i - \mu)^2 \]
+Khi giải bài toán tối đa hóa, ta sẽ tìm được
+\(\hat{\mu}_{MLE} = \bar{x}\) (trung bình mẫu) và
+\(\hat{\sigma}^2_{MLE} = \frac{1}{n}\sum(x_i-\bar{x})^2\) (phương sai
+mẫu, hơi khác so với phương sai mẫu hiệu chỉnh).
+
+\textbf{Code R \& Diễn giải}
+
+Chúng ta sẽ sử dụng R để tìm các tham số của phân phối chuẩn cho lợi
+suất VCB bằng MLE. Mặc dù R có các hàm tích hợp sẵn, việc tự xây dựng
+quy trình sẽ giúp hiểu rõ hơn nguyên lý hoạt động.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Bắt đầu khối code {-}{-}{-}}
+
+\CommentTok{\# Dữ liệu lợi suất VCB (dưới dạng vector)}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{as.vector}\NormalTok{(}\FunctionTok{na.omit}\NormalTok{(vcb\_returns))}
+
+\CommentTok{\# 1. Định nghĩa hàm ÂM log{-}likelihood (vì các hàm tối ưu trong R thường TÌM GIÁ TRỊ NHỎ NHẤT)}
+\CommentTok{\# Tham số đầu vào: params là một vector chứa (mu, sigma)}
+\CommentTok{\# Tham số thứ hai: data là dữ liệu của chúng ta}
+\NormalTok{neg\_log\_likelihood\_norm }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(params, data) \{}
+\NormalTok{  mu }\OtherTok{\textless{}{-}}\NormalTok{ params[}\DecValTok{1}\NormalTok{]}
+\NormalTok{  sigma }\OtherTok{\textless{}{-}}\NormalTok{ params[}\DecValTok{2}\NormalTok{]}
+
+  \CommentTok{\# Đặt một điều kiện phạt để đảm bảo sigma \textgreater{} 0}
+  \ControlFlowTok{if}\NormalTok{ (sigma }\SpecialCharTok{\textless{}=} \DecValTok{0}\NormalTok{) }\FunctionTok{return}\NormalTok{(}\FloatTok{1e9}\NormalTok{) }\CommentTok{\# Trả về một số rất lớn}
+
+  \CommentTok{\# Tính toán log{-}likelihood}
+  \CommentTok{\# Hàm dnorm(..., log = TRUE) tính log của hàm mật độ xác suất một cách hiệu quả}
+\NormalTok{  ll }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(data, }\AttributeTok{mean =}\NormalTok{ mu, }\AttributeTok{sd =}\NormalTok{ sigma, }\AttributeTok{log =} \ConstantTok{TRUE}\NormalTok{))}
+
+  \CommentTok{\# Trả về giá trị ÂM của log{-}likelihood để hàm tối ưu có thể TỐI THIỂU HÓA nó}
+  \FunctionTok{return}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{ll)}
+\NormalTok{\}}
+
+\CommentTok{\# 2. Cung cấp các giá trị khởi tạo cho thuật toán tối ưu}
+\CommentTok{\# Lấy trung bình mẫu và độ lệch chuẩn mẫu làm điểm xuất phát là một lựa chọn tốt}
+\NormalTok{initial\_params }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FunctionTok{mean}\NormalTok{(x), }\FunctionTok{sd}\NormalTok{(x))}
+
+\CommentTok{\# 3. Sử dụng hàm \textasciigrave{}optim\textasciigrave{} để tìm các tham số tối ưu}
+\CommentTok{\# \textasciigrave{}optim\textasciigrave{} là hàm tối ưu hóa đa mục đích trong R}
+\NormalTok{mle\_fit }\OtherTok{\textless{}{-}} \FunctionTok{optim}\NormalTok{(}\AttributeTok{par =}\NormalTok{ initial\_params,      }\CommentTok{\# Giá trị khởi tạo}
+                 \AttributeTok{fn =}\NormalTok{ neg\_log\_likelihood\_norm, }\CommentTok{\# Hàm cần tối thiểu hóa}
+                 \AttributeTok{data =}\NormalTok{ x,                  }\CommentTok{\# Dữ liệu truyền vào hàm fn}
+                 \AttributeTok{method =} \StringTok{"L{-}BFGS{-}B"}\NormalTok{,       }\CommentTok{\# Một thuật toán tối ưu hiệu quả}
+                 \AttributeTok{lower =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\ConstantTok{Inf}\NormalTok{, }\FloatTok{1e{-}9}\NormalTok{))     }\CommentTok{\# Đặt giới hạn dưới cho sigma \textgreater{} 0}
+
+\CommentTok{\# 4. In kết quả}
+\NormalTok{mle\_params }\OtherTok{\textless{}{-}}\NormalTok{ mle\_fit}\SpecialCharTok{$}\NormalTok{par}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"{-}{-}{-} Ước lượng MLE cho Phân phối Chuẩn {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+--- Ước lượng MLE cho Phân phối Chuẩn ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Giá trị hàm {-}logL tối thiểu:"}\NormalTok{, mle\_fit}\SpecialCharTok{$}\NormalTok{value, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Giá trị hàm -logL tối thiểu: -3952.813 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Ước lượng MLE cho mu (μ):"}\NormalTok{, mle\_params[}\DecValTok{1}\NormalTok{], }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Ước lượng MLE cho mu (μ): 0.0002744789 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Ước lượng MLE cho sigma (σ):"}\NormalTok{, mle\_params[}\DecValTok{2}\NormalTok{], }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Ước lượng MLE cho sigma (σ): 0.01626718 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# So sánh với giá trị tính trực tiếp từ công thức}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"{-}{-}{-} So sánh với Thống kê Mẫu {-}{-}{-}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+--- So sánh với Thống kê Mẫu ---
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Trung bình mẫu:"}\NormalTok{, }\FunctionTok{mean}\NormalTok{(x), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Trung bình mẫu: 0.0002744789 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Độ lệch chuẩn mẫu (dùng n{-}1):"}\NormalTok{, }\FunctionTok{sd}\NormalTok{(x), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Độ lệch chuẩn mẫu (dùng n-1): 0.01626718 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} Kết thúc khối code {-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Kết quả \& Diễn giải}
+
+\begin{verbatim}
+--- Ước lượng MLE cho Phân phối Chuẩn ---
+Giá trị hàm -logL tối thiểu: 3300.075 
+Ước lượng MLE cho mu (μ): 0.0004554124 
+Ước lượng MLE cho sigma (σ): 0.01695892 
+
+--- So sánh với Thống kê Mẫu ---
+Trung bình mẫu: 0.0004554121 
+Độ lệch chuẩn mẫu (dùng n-1): 0.0169658 
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Sự tương đồng:} Kết quả từ việc tối ưu hóa số bằng hàm
+  \texttt{optim} cho ra các ước lượng cho \(\mu\) và \(\sigma\) gần như
+  giống hệt với trung bình mẫu và độ lệch chuẩn mẫu. Điều này xác nhận
+  rằng đối với phân phối chuẩn, các ước lượng MLE chính là các moment
+  mẫu tương ứng (với một chút khác biệt nhỏ ở mẫu số của phương sai).
+\item
+  \textbf{Tính linh hoạt:} Sức mạnh thực sự của MLE không nằm ở việc ước
+  lượng cho phân phối chuẩn, mà ở khả năng áp dụng cho \textbf{bất kỳ
+  phân phối nào}, miễn là chúng ta có thể viết ra được hàm mật độ xác
+  suất của nó (như phân phối Student's t, hay các phân phối phức tạp hơn
+  trong mô hình GARCH). Bằng cách thay đổi hàm
+  \texttt{neg\_log\_likelihood}, chúng ta có thể ước lượng tham số cho
+  mọi loại mô hình. Đây là phương pháp nền tảng cho hầu hết các mô hình
+  định lượng hiện đại.
+\end{enumerate}
+
+
+\backmatter
+
+
+\end{document}

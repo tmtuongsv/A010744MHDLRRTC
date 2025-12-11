@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Đo lường rủi ro thị trường</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chuong01.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="no-copy.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chuong02.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Đo lường rủi ro thị trường</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">LỜI GIỚI THIỆU{.unnumbered}</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Đo lường rủi ro thị trường</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#giới-thiệu" id="toc-giới-thiệu" class="nav-link active" data-scroll-target="#giới-thiệu">Giới thiệu</a></li>
+  <li><a href="#các-thước-đo-rủi-ro-cốt-lõi" id="toc-các-thước-đo-rủi-ro-cốt-lõi" class="nav-link" data-scroll-target="#các-thước-đo-rủi-ro-cốt-lõi"><span class="header-section-number">3.1</span> 2.1. Các thước đo rủi ro cốt lõi</a>
+  <ul class="collapse">
+  <li><a href="#giá-trị-chịu-rủi-ro-value-at-risk---var" id="toc-giá-trị-chịu-rủi-ro-value-at-risk---var" class="nav-link" data-scroll-target="#giá-trị-chịu-rủi-ro-value-at-risk---var"><span class="header-section-number">3.1.1</span> 2.1.1. Giá trị chịu rủi ro (Value-at-Risk - VaR)</a></li>
+  <li><a href="#mức-lỗ-kỳ-vọng-expected-shortfall---es" id="toc-mức-lỗ-kỳ-vọng-expected-shortfall---es" class="nav-link" data-scroll-target="#mức-lỗ-kỳ-vọng-expected-shortfall---es"><span class="header-section-number">3.1.2</span> 2.1.2. Mức lỗ kỳ vọng (Expected Shortfall - ES)</a></li>
+  <li><a href="#so-sánh-giữa-var-và-es" id="toc-so-sánh-giữa-var-và-es" class="nav-link" data-scroll-target="#so-sánh-giữa-var-và-es"><span class="header-section-number">3.1.3</span> So sánh giữa VaR và ES</a></li>
+  </ul></li>
+  <li><a href="#các-phương-pháp-tính-toán-vares" id="toc-các-phương-pháp-tính-toán-vares" class="nav-link" data-scroll-target="#các-phương-pháp-tính-toán-vares"><span class="header-section-number">3.2</span> 2.2. Các Phương pháp Tính toán VaR/ES</a>
+  <ul class="collapse">
+  <li><a href="#phương-pháp-tham-số" id="toc-phương-pháp-tham-số" class="nav-link" data-scroll-target="#phương-pháp-tham-số"><span class="header-section-number">3.2.1</span> 2.2.1. Phương pháp tham số</a></li>
+  <li><a href="#phương-pháp-mô-phỏng-lịch-sử" id="toc-phương-pháp-mô-phỏng-lịch-sử" class="nav-link" data-scroll-target="#phương-pháp-mô-phỏng-lịch-sử"><span class="header-section-number">3.2.2</span> 2.2.2. Phương pháp mô phỏng lịch sử</a></li>
+  <li><a href="#phương-pháp-mô-phỏng-monte-carlo" id="toc-phương-pháp-mô-phỏng-monte-carlo" class="nav-link" data-scroll-target="#phương-pháp-mô-phỏng-monte-carlo"><span class="header-section-number">3.2.3</span> 2.2.3. Phương pháp mô phỏng monte carlo</a></li>
+  <li><a href="#so-sánh-3-phương-pháp-tính-var" id="toc-so-sánh-3-phương-pháp-tính-var" class="nav-link" data-scroll-target="#so-sánh-3-phương-pháp-tính-var"><span class="header-section-number">3.2.4</span> So sánh 3 Phương pháp Tính VaR</a></li>
+  </ul></li>
+  <li><a href="#mô-hình-hóa-biến-động-volatility-modeling" id="toc-mô-hình-hóa-biến-động-volatility-modeling" class="nav-link" data-scroll-target="#mô-hình-hóa-biến-động-volatility-modeling"><span class="header-section-number">3.3</span> 2.3. Mô hình hóa biến động (Volatility Modeling)</a>
+  <ul class="collapse">
+  <li><a href="#mô-hình-garch" id="toc-mô-hình-garch" class="nav-link" data-scroll-target="#mô-hình-garch"><span class="header-section-number">3.3.1</span> 2.3.1. Mô hình GARCH</a></li>
+  <li><a href="#mô-hình-garch-phi-đối-xứng-asymmetric-garch" id="toc-mô-hình-garch-phi-đối-xứng-asymmetric-garch" class="nav-link" data-scroll-target="#mô-hình-garch-phi-đối-xứng-asymmetric-garch"><span class="header-section-number">3.3.2</span> 2.3.2. Mô hình GARCH Phi đối xứng (Asymmetric GARCH)</a></li>
+  <li><a href="#var-động-dynamic-var" id="toc-var-động-dynamic-var" class="nav-link" data-scroll-target="#var-động-dynamic-var"><span class="header-section-number">3.3.3</span> 2.3.3. VaR Động (Dynamic VaR)</a></li>
+  <li><a href="#thực-hành-r-xây-dựng-mô-hình-garch-và-var-động" id="toc-thực-hành-r-xây-dựng-mô-hình-garch-và-var-động" class="nav-link" data-scroll-target="#thực-hành-r-xây-dựng-mô-hình-garch-và-var-động"><span class="header-section-number">3.3.4</span> Thực hành R: Xây dựng Mô hình GARCH và VaR Động</a></li>
+  </ul></li>
+  <li><a href="#tóm-tắt-nội-dung-chương" id="toc-tóm-tắt-nội-dung-chương" class="nav-link" data-scroll-target="#tóm-tắt-nội-dung-chương"><span class="header-section-number">3.4</span> 2.4. Tóm tắt nội dung chương</a></li>
+  <li><a href="#case-studies" id="toc-case-studies" class="nav-link" data-scroll-target="#case-studies"><span class="header-section-number">3.5</span> 2.5 Case studies</a>
+  <ul class="collapse">
+  <li><a href="#phần-a-case-study-thảo-luận-tư-duy-quản-trị-định-tính" id="toc-phần-a-case-study-thảo-luận-tư-duy-quản-trị-định-tính" class="nav-link" data-scroll-target="#phần-a-case-study-thảo-luận-tư-duy-quản-trị-định-tính"><span class="header-section-number">3.5.1</span> PHẦN A: CASE STUDY THẢO LUẬN &amp; TƯ DUY QUẢN TRỊ (ĐỊNH TÍNH)</a></li>
+  <li><a href="#phần-b-case-study-thực-hành-với-r-định-lượng" id="toc-phần-b-case-study-thực-hành-với-r-định-lượng" class="nav-link" data-scroll-target="#phần-b-case-study-thực-hành-với-r-định-lượng"><span class="header-section-number">3.5.2</span> PHẦN B: CASE STUDY THỰC HÀNH VỚI R (ĐỊNH LƯỢNG)</a></li>
+  </ul></li>
+  <li><a href="#bài-tập-chương-2" id="toc-bài-tập-chương-2" class="nav-link" data-scroll-target="#bài-tập-chương-2"><span class="header-section-number">3.6</span> 2.6. Bài tập Chương 2</a>
+  <ul class="collapse">
+  <li><a href="#phần-a-trắc-nghiệm-lý-thuyết-15-câu" id="toc-phần-a-trắc-nghiệm-lý-thuyết-15-câu" class="nav-link" data-scroll-target="#phần-a-trắc-nghiệm-lý-thuyết-15-câu"><span class="header-section-number">3.6.1</span> Phần A: Trắc nghiệm &amp; Lý thuyết (15 câu)</a></li>
+  <li><a href="#phần-b-bài-tập-tính-toán-thủ-công-5-bài" id="toc-phần-b-bài-tập-tính-toán-thủ-công-5-bài" class="nav-link" data-scroll-target="#phần-b-bài-tập-tính-toán-thủ-công-5-bài"><span class="header-section-number">3.6.2</span> Phần B: Bài tập Tính toán Thủ công (5 bài)</a></li>
+  <li><a href="#phần-c-bài-tập-thực-hành-với-r-10-bài" id="toc-phần-c-bài-tập-thực-hành-với-r-10-bài" class="nav-link" data-scroll-target="#phần-c-bài-tập-thực-hành-với-r-10-bài"><span class="header-section-number">3.6.3</span> Phần C: Bài tập Thực hành với R (10 bài)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Đo lường rủi ro thị trường</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Mục tiêu chương</strong></p>
+<p>Sau khi hoàn thành chương này, người học có thể:</p>
+<ul>
+<li><strong>Tính toán và diễn giải</strong> thành thạo hai thước đo rủi ro quan trọng nhất trong tài chính hiện đại: Giá trị chịu rủi ro (Value-at-Risk - VaR) và Mức lỗ kỳ vọng (Expected Shortfall - ES).</li>
+<li><strong>Phân biệt và áp dụng</strong> được ba phương pháp tiếp cận chính để tính VaR: Phương pháp Tham số (Parametric), Mô phỏng lịch sử (Historical Simulation), và Mô phỏng Monte Carlo.</li>
+<li><strong>Hiểu và vận dụng</strong> được các mô hình kinh tế lượng tài chính (ARCH/GARCH) để mô hình hóa sự thay đổi của biến động theo thời gian, giải quyết bài toán “Hiệu ứng cụm biến động”.</li>
+<li><strong>Xây dựng hệ thống dự báo VaR Động (Dynamic VaR)</strong> bằng ngôn ngữ R, cho phép cập nhật ước lượng rủi ro hàng ngày dựa trên dữ liệu mới nhất.</li>
+</ul>
+<section id="giới-thiệu" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="giới-thiệu">Giới thiệu</h2>
+<p>Ở Chương 1, chúng ta đã định nghĩa rủi ro là sự không chắc chắn và biết rằng thị trường tài chính chứa đựng những “cái đuôi dày” nguy hiểm. Nhưng đối với một giám đốc tài chính hay một nhà quản lý quỹ, nếu chỉ có được những thông tin định tính là chưa đủ. Họ cần một con số cụ thể. Họ cần trả lời được câu hỏi: <em>“Sáng mai thức dậy, trong trường hợp thị trường diễn biến xấu, chúng ta có thể mất bao nhiêu tiền?”</em>.</p>
+<p>Chương 2 sẽ cung cấp cho bạn bộ công cụ để trả lời câu hỏi đó. Chúng ta sẽ bắt đầu với <strong>Value-at-Risk (VaR)</strong> - thước đo đã thống trị ngành quản trị rủi ro trong suốt 3 thập kỷ qua. Tuy nhiên, chúng ta cũng sẽ vạch trần những điểm mù chết người của VaR đã bị phơi bày trong cuộc khủng hoảng tài chính năm 2008, và giới thiệu người kế nhiệm hoàn hảo hơn của nó: <strong>Expected Shortfall (ES)</strong>.</p>
+<p>Không dừng lại ở các mô hình tĩnh, chương này còn đưa bạn đến với “trái tim” của kinh tế lượng tài chính: Họ mô hình <strong>GARCH</strong>. Đây là công cụ giúp chúng ta nắm bắt kịp thời nhịp đập của thị trường, điều này giúp chúng cho các nhà quản trị điều chỉnh mức độ rủi ro dự báo ngay khi biến động vừa chớm tăng, thay vì chờ đợi thảm họa xảy ra.</p>
+</section>
+<section id="các-thước-đo-rủi-ro-cốt-lõi" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="các-thước-đo-rủi-ro-cốt-lõi"><span class="header-section-number">3.1</span> 2.1. Các thước đo rủi ro cốt lõi</h2>
+<p>Để có thể trao đổi với nhau một cách hiệu quả về rủi ro, chúng ta cần một ngôn ngữ chung. Hai “từ vựng” quan trọng nhất trong ngôn ngữ này là VaR và ES.</p>
+<section id="giá-trị-chịu-rủi-ro-value-at-risk---var" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="giá-trị-chịu-rủi-ro-value-at-risk---var"><span class="header-section-number">3.1.1</span> 2.1.1. Giá trị chịu rủi ro (Value-at-Risk - VaR)</h3>
+<p><strong>Định nghĩa:</strong> Giá trị chịu rủi ro (Value-at-Risk - VaR) là mức tổn thất tối đa (dự kiến) của một danh mục đầu tư trong một khoảng thời gian cụ thể (<span class="math inline">\(T\)</span>) với một độ tin cậy cho trước (<span class="math inline">\(\alpha\)</span>).</p>
+<p>Nói cách khác, VaR trả lời câu hỏi: <em>“Chúng ta chắc chắn <span class="math inline">\(\alpha\%\)</span> rằng khoản lỗ sẽ không vượt quá con số nào?”</em>. Hoặc ngược lại: <em>“Chỉ có <span class="math inline">\((1-\alpha)\%\)</span> khả năng chúng ta lỗ nhiều hơn con số này”</em>.</p>
+<p><strong>Công thức</strong></p>
+<p>Chúng ta ký hiệu:</p>
+<ul>
+<li><span class="math inline">\(P\)</span>: Giá trị danh mục đầu tư ban đầu (Position / Principal).</li>
+<li><span class="math inline">\(\sigma\)</span>: Độ biến động (độ lệch chuẩn) của tỷ suất sinh lợi.</li>
+<li><span class="math inline">\(\mu\)</span>: Tỷ suất sinh lợi kỳ vọng (thường giả định <span class="math inline">\(= 0\)</span> trong tính VaR ngắn hạn).</li>
+<li><span class="math inline">\(z_{\alpha}\)</span>: Giá trị tới hạn từ phân phối chuẩn (với độ tin cậy 95%, <span class="math inline">\(z \approx -1.645\)</span>).</li>
+</ul>
+<section id="var-tương-đối" class="level4" data-number="3.1.1.1">
+<h4 data-number="3.1.1.1" class="anchored" data-anchor-id="var-tương-đối"><span class="header-section-number">3.1.1.1</span> VaR Tương đối</h4>
+<p>Đây là con số thể hiện rủi ro dưới dạng <strong>tỷ lệ phần trăm (%)</strong> trên tổng vốn đầu tư. Nó trả lời câu hỏi: <em>“Danh mục có thể sụt giảm bao nhiêu phần trăm?”</em>. <span class="math display">\[VaR_{\%} = \mu + \sigma \times z_{\alpha}\]</span> <em>Nếu giả định <span class="math inline">\(\mu \approx 0\)</span> (thận trọng), công thức rút gọn là:</em> <span class="math display">\[VaR_{\%} = \sigma \times z_{\alpha}\]</span></p>
+</section>
+<section id="var-tuyệt-đối" class="level4" data-number="3.1.1.2">
+<h4 data-number="3.1.1.2" class="anchored" data-anchor-id="var-tuyệt-đối"><span class="header-section-number">3.1.1.2</span> VaR Tuyệt đối</h4>
+<p>Đây là con số thể hiện rủi ro dưới dạng <strong>Số tiền (VNĐ/USD)</strong> cụ thể. Nó trả lời câu hỏi: <em>“Chúng ta có thể mất tối đa bao nhiêu tiền?”</em>. <span class="math display">\[VaR_{\$} = P \times VaR_{\%}\]</span> <em>Hoặc viết đầy đủ</em>: <span class="math display">\[VaR_{\$} = P \times (\mu + \sigma \times z_{\alpha})\]</span></p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> Hãy tưởng tượng bạn là CEO của một quỹ đầu tư đang quản lý số vốn <strong>500 triệu USD</strong>. Cuối ngày, Giám đốc Rủi ro (CRO) đặt lên bàn bạn một báo cáo: <strong>“VaR 1 ngày, độ tin cậy 99% là -2%, tương đương với -10 triệu USD”</strong>.</p>
+<p>Hai con số này kể cho bạn hai câu chuyện khác nhau:</p>
+<ul>
+<li><strong>VaR Tương đối (-2%):</strong> Cho bạn biết về <strong>“Nhiệt độ thị trường”</strong>. Nó trả lời câu hỏi: <em>Thị trường đang biến động mạnh hay yếu?</em> Nếu hôm qua con số này chỉ là -1% mà hôm nay nhảy lên -2%, nghĩa là rủi ro của danh mục đang tăng lên gấp đôi, dù số vốn bạn quản lý không đổi.</li>
+<li><strong>VaR Tuyệt đối (-10 triệu USD):</strong> Cho bạn biết về <strong>“Túi tiền của bạn”</strong>. Nó trả lời câu hỏi: <em>Sáng mai thức dậy, chúng ta có thể mất bao nhiêu tiền?</em> Con số này giúp bạn quyết định cần phải dự trữ bao nhiêu tiền mặt (vốn đệm) trong két sắt để đảm bảo thanh khoản và không bị phá sản nếu ngày mai là một “ngày xấu trời” (nằm trong 1% rủi ro).</li>
+</ul>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ - Tính VaR cho 1 cổ phiếu
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Kịch bản:</strong> Bạn đang đầu tư <strong>100 triệu VNĐ</strong> vào cổ phiếu <strong>Vinamilk (VNM)</strong>. Qua phân tích dữ liệu quá khứ, bạn biết rằng:</p>
+<ol type="1">
+<li>Tỷ suất sinh lợi trung bình theo ngày (<span class="math inline">\(\mu\)</span>) xấp xỉ <strong>0%</strong> (Đây là giả định thận trọng thường dùng cho VaR ngày, chúng ta có thể sử dụng giá trị tính toán từ số liệu thực tế).</li>
+<li>Độ biến động (độ lệch chuẩn) hàng ngày của VNM là <span class="math inline">\(\sigma = \mathbf{2\%}\)</span>.</li>
+<li>Bạn muốn tính VaR cho ngày mai với độ tin cậy <strong>95%</strong>.</li>
+</ol>
+</div>
+</div>
+<p><strong>Tính toán bằng tay</strong></p>
+<p>Trong ví dụ này, chúng ta tính toán dựa trên <strong>Phương pháp Tham số</strong> và giả định rằng lợi suất tuân theo <strong>Phân phối Chuẩn</strong>. Lưu ý rằng đây chỉ là phương pháp cơ bản nhất; các phương pháp tính toán khác (như Mô phỏng Lịch sử, Monte Carlo) và các giả định phân phối phức tạp hơn (như Student’s t) sẽ được trình bày chi tiết ở phần sau của chương.</p>
+<p>Với giả định lợi suất trung bình (<span class="math inline">\(\mu\)</span>) bằng 0, quy trình tính toán được chia làm hai bước:</p>
+<p><strong>Bước 1: tính VaR Tương đối (<span class="math inline">\(VaR_{\%}\)</span>)</strong> Đây là mức sụt giảm tối đa dự kiến tính theo phần trăm. Công thức: <span class="math display">\[VaR_{\%} = \sigma \times z_{\alpha}\]</span></p>
+<p>Trong đó:</p>
+<ul>
+<li>Độ biến động (<span class="math inline">\(\sigma\)</span>): <span class="math inline">\(2\%\)</span>.</li>
+<li>Độ tin cậy <span class="math inline">\(95\%\)</span> tương ứng với mức phân vị <span class="math inline">\(5\%\)</span> (<span class="math inline">\(0.05\)</span>). Tra bảng phân phối chuẩn tắc, ta có giá trị tới hạn <span class="math inline">\(z_{0.05} \approx \mathbf{-1.645}\)</span>.</li>
+</ul>
+<p>Thay số: <span class="math display">\[VaR_{\%} = 2\% \times (-1.645) = \mathbf{-3.29\%}\]</span></p>
+<p><strong>Bước 2: Tính VaR Tuyệt đối (<span class="math inline">\(VaR_{\$}\)</span>)</strong> Đây là số tiền lỗ tối đa dự kiến dựa trên số vốn đầu tư. Công thức: <span class="math display">\[VaR_{\$} = \text{Vốn đầu tư} \times VaR_{\%}\]</span></p>
+<p>Thay số: <span class="math display">\[VaR_{\$} = 100,000,000 \times (-3.29\%) = \mathbf{-3,290,000 \text{ VNĐ}}\]</span></p>
+<p><strong>Ý nghĩa:</strong></p>
+<ul>
+<li><strong>Số tương đối:</strong> Tỷ suất sinh lợi ngày mai của bạn sẽ không thấp hơn <strong>-3.29%</strong> với độ tin cậy 95%.</li>
+<li><strong>Số tuyệt đối:</strong> Khoản lỗ ngày mai sẽ không vượt quá <strong>3,290,000 VNĐ</strong> với độ tin cậy 95% và được minh họa bởi đồ thị sau:</li>
+</ul>
+<p><img src="./images/H2.1.1.png" class="img-fluid"></p>
+<p>Chúng ta có thể sử dụng R để việc tính toán trong ví dụ trên nhanh chóng, chính xác và hiệu quả hơn:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Khai báo thông số đầu vào</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fl">100e6</span>       <span class="co"># Vốn đầu tư: 100 triệu</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fl">0.02</span>    <span class="co"># Độ biến động: 2%</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> <span class="fl">0.95</span> <span class="co"># Độ tin cậy: 95%</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Tính toán Z-score và VaR</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># qnorm là hàm tìm giá trị phân vị (Quantile) của phân phối chuẩn</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>z_score <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> conf_level) <span class="co"># Kết quả sẽ là -1.644854</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>VaR_pct <span class="ot">&lt;-</span> sigma <span class="sc">*</span> z_score       <span class="co"># VaR theo % (-3.29%)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>VaR_value <span class="ot">&lt;-</span> P <span class="sc">*</span> VaR_pct         <span class="co"># VaR theo tiền</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># In kết quả</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Z-score (95%):"</span>, <span class="fu">round</span>(z_score, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR (%):"</span>, <span class="fu">round</span>(VaR_pct <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">4</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR (Tiền):"</span>, <span class="fu">format</span>(<span class="fu">round</span>(VaR_value, <span class="dv">0</span>), <span class="at">big.mark=</span><span class="st">","</span>), <span class="st">"VNĐ</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ - Tính VaR cho danh mục
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Giả sử bạn là giám đốc đầu tư quản lý một danh mục trị giá <strong>10 tỷ VNĐ</strong>, bao gồm 3 cổ phiếu blue-chip: <strong>HPG, FPT, và MWG</strong>.</p>
+<p><strong>Thông tin đầu vào:</strong></p>
+<ol type="1">
+<li><strong>Tỷ trọng (<span class="math inline">\(w\)</span>):</strong> HPG (50%), FPT (30%), MWG (20%).</li>
+<li><strong>Độ biến động ngày (<span class="math inline">\(\sigma\)</span>):</strong> HPG (2.5%), FPT (1.5%), MWG (3.0%).</li>
+<li><strong>Tương quan (<span class="math inline">\(\rho\)</span>):</strong> Giả sử tương quan giữa các cặp cổ phiếu đều là <strong>0.4</strong>.</li>
+<li><strong>Yêu cầu:</strong> Tính VaR 1 ngày với độ tin cậy <strong>95%</strong>.</li>
+</ol>
+</div>
+</div>
+<p><strong>Tính toán bằng tay</strong></p>
+<p>Để tính VaR cho danh mục, trước hết ta cần xác định độ lệch chuẩn của toàn bộ danh mục (<span class="math inline">\(\sigma_p\)</span>) để nắm bắt hiệu ứng đa dạng hóa. Quá trình tính toán được thực hiện theo trình tự sau:</p>
+<p><strong>Bước 1:</strong> Tính phương sai và độ lệch chuẩn của danh mục (<span class="math inline">\(\sigma_p\)</span>)</p>
+<p>Công thức tính phương sai cho danh mục gồm 3 tài sản: <span class="math display">\[\sigma_p^2 = \sum_{i=1}^3 \sum_{j=1}^3 w_i w_j \sigma_i \sigma_j \rho_{ij}\]</span></p>
+<p>Triển khai cụ thể các thành phần: <span class="math display">\[\sigma_p^2 = \underbrace{(w_1\sigma_1)^2 + (w_2\sigma_2)^2 + (w_3\sigma_3)^2}_{\text{Phương sai riêng}} + \underbrace{2w_1w_2\sigma_1\sigma_2\rho_{12} + 2w_1w_3\sigma_1\sigma_3\rho_{13} + 2w_2w_3\sigma_2\sigma_3\rho_{23}}_{\text{Hiệp phương sai (Tương tác)}}\]</span></p>
+<p>Thay số vào công thức:</p>
+<ul>
+<li>Thành phần riêng: <span class="math inline">\((0.5 \times 0.025)^2 + (0.3 \times 0.015)^2 + (0.2 \times 0.03)^2 = 0.00015625 + 0.00002025 + 0.000036 = \mathbf{0.0002125}\)</span></li>
+<li>Thành phần tương tác (với <span class="math inline">\(\rho = 0.4\)</span>):
+<ul>
+<li>HPG-FPT: <span class="math inline">\(2 \times 0.5 \times 0.3 \times 0.025 \times 0.015 \times 0.4 = 0.000045\)</span></li>
+<li>HPG-MWG: <span class="math inline">\(2 \times 0.5 \times 0.2 \times 0.025 \times 0.03 \times 0.4 = 0.00006\)</span></li>
+<li>FPT-MWG: <span class="math inline">\(2 \times 0.3 \times 0.2 \times 0.015 \times 0.03 \times 0.4 = 0.0000216\)</span></li>
+<li>Tổng tương tác = <span class="math inline">\(\mathbf{0.0001266}\)</span></li>
+</ul></li>
+</ul>
+<p>Tổng phương sai danh mục: <span class="math display">\[\sigma_p^2 = 0.0002125 + 0.0001266 = 0.0003391\]</span></p>
+<p>Độ lệch chuẩn danh mục: <span class="math display">\[\sigma_p = \sqrt{0.0003391} \approx 0.01841 \text{ (hay } \mathbf{1.841\%})\]</span></p>
+<p><strong>Bước 2:</strong> Tính VaR Tương đối (<span class="math inline">\(VaR_{\%}\)</span>)</p>
+<p>Với độ tin cậy 95%, ta có giá trị tới hạn <span class="math inline">\(z_{0.95} \approx -1.645\)</span>. Áp dụng <span class="math inline">\(\sigma_p\)</span> vừa tính được: <span class="math display">\[VaR_{\%} = \sigma_p \times z_{0.95}\]</span> <span class="math display">\[VaR_{\%} = 1.841\% \times (-1.645) \approx \mathbf{-3.03\%}\]</span></p>
+<p><strong>Bước 3:</strong> Tính VaR Tuyệt đối (<span class="math inline">\(VaR_{\$}\)</span>)</p>
+<p>Với giá trị danh mục ban đầu (<span class="math inline">\(P\)</span>) là 10 tỷ VNĐ:</p>
+<p><span class="math display">\[VaR_{\$} = P \times VaR_{\%}\]</span> <span class="math display">\[VaR_{\$} = 10,000,000,000 \times (-3.03\%) = \mathbf{-303,000,000 \text{ VNĐ}}\]</span></p>
+<p><strong>Kết luận:</strong></p>
+<ul>
+<li><strong>Số tương đối:</strong> Với độ tin cậy 95%, tỷ suất sinh lợi ngày mai của danh mục dự kiến sẽ từ <strong>-3.03% trở lên</strong>.</li>
+<li><strong>Số tuyệt đối:</strong> Với độ tin cậy 95%, danh mục này dự kiến sẽ chịu khoản lỗ không vượt quá <strong>303 triệu VNĐ</strong> (các kịch bản còn lại là lỗ ít hơn, hòa vốn hoặc có lãi).</li>
+</ul>
+<p><strong>Góc nhìn Nhà quản trị (Về lợi ích của Đa dạng hóa):</strong></p>
+<p>Hãy phân tích kết quả trên để thấy “quyền năng” của việc phân bổ danh mục:</p>
+<ul>
+<li><p><strong>Về VaR Tương đối:</strong> Nếu bạn chỉ tính trung bình cộng có trọng số độ lệch chuẩn của từng cổ phiếu, rủi ro sẽ là: <span class="math inline">\(0.5(2.5\%) + 0.3(1.5\%) + 0.2(3.0\%) = \mathbf{2.3\%}\)</span>. Tuy nhiên, độ lệch chuẩn thực tế của danh mục chỉ là <strong>1.84%</strong>. <span class="math inline">\(\rightarrow\)</span> Nhờ đa dạng hóa, <strong>VaR Tương đối</strong> của bạn giảm từ mức giả định -3.78% xuống chỉ còn <strong>-3.03%</strong>.</p></li>
+<li><p><strong>Về VaR Tuyệt đối:</strong> Nếu cộng gộp rủi ro riêng lẻ của từng tài sản, tổng rủi ro vốn có thể lên tới khoảng 378 triệu VNĐ. Nhưng thực tế, <strong>VaR Tuyệt đối</strong> của cả danh mục chỉ là <strong>303 triệu VNĐ</strong>.</p></li>
+<li><p><strong>Kết luận:</strong> Khoản chênh lệch <strong>75 triệu VNĐ</strong> “biến mất” khỏi rủi ro chính là lợi ích cụ thể của đa dạng hóa (do hệ số tương quan <span class="math inline">\(\rho &lt; 1\)</span>). Đây là minh chứng cho tính chất <strong>Cộng dưới (Sub-additivity)</strong> trong quản trị rủi ro: <em>VaR Tuyệt đối của một danh mục luôn nhỏ hơn hoặc bằng tổng VaR Tuyệt đối của các tài sản thành phần.</em></p></li>
+</ul>
+<p>Việc tính toán trên có thể thực hiện trong R như sau:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Khai báo dữ liệu đầu vào</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>)        <span class="co"># Tỷ trọng: HPG, FPT, MWG</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.015</span>, <span class="fl">0.03</span>) <span class="co"># Độ biến động</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="fl">0.4</span>                   <span class="co"># Hệ số tương quan chung</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fl">10e9</span>                    <span class="co"># Giá trị danh mục: 10 tỷ</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Tạo Ma trận Hiệp phương sai (Covariance Matrix)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Công thức: Cov(i,j) = sigma_i * sigma_j * rho_ij</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Tạo ma trận tương quan trước</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>Correlation_Matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(rho, <span class="at">nrow=</span><span class="dv">3</span>, <span class="at">ncol=</span><span class="dv">3</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Gán giá trị cho đường chéo chính</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(Correlation_Matrix) <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Tạo ma trận đường chéo của độ lệch chuẩn</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>SD_Matrix <span class="ot">&lt;-</span> <span class="fu">diag</span>(sigma)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Tính Ma trận Hiệp phương sai: Sigma = SD * Corr * SD</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>Cov_Matrix <span class="ot">&lt;-</span> SD_Matrix <span class="sc">%*%</span> Correlation_Matrix <span class="sc">%*%</span> SD_Matrix</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"Ma trận Hiệp phương sai (Covariance Matrix):"</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(Cov_Matrix)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Tính Phương sai và Độ lệch chuẩn Danh mục</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Công thức ma trận: Variance = w_T * Cov_Matrix * w</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Trong R, phép nhân ma trận dùng toán tử %*%</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>port_variance <span class="ot">&lt;-</span> <span class="fu">t</span>(w) <span class="sc">%*%</span> Cov_Matrix <span class="sc">%*%</span> w</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>port_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">as.numeric</span>(port_variance))</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Độ lệch chuẩn danh mục:"</span>, <span class="fu">round</span>(port_sd <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">4</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Tính VaR 95%</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>z_score <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.05</span>) <span class="co"># ~ -1.645</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>VaR_percent <span class="ot">&lt;-</span> port_sd <span class="sc">*</span> z_score</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>VaR_value <span class="ot">&lt;-</span> VaR_percent <span class="sc">*</span> P</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR 95% (tỷ lệ):"</span>, <span class="fu">round</span>(VaR_percent <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">4</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR 95% (giá trị):"</span>, <span class="fu">format</span>(<span class="fu">round</span>(VaR_value, <span class="dv">0</span>), <span class="at">big.mark=</span><span class="st">","</span>), <span class="st">"VNĐ</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="mức-lỗ-kỳ-vọng-expected-shortfall---es" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="mức-lỗ-kỳ-vọng-expected-shortfall---es"><span class="header-section-number">3.1.2</span> 2.1.2. Mức lỗ kỳ vọng (Expected Shortfall - ES)</h3>
+<p><strong>Hạn chế của VaR:</strong> VaR có một điểm mù lớn: Nó chỉ cho biết “ngưỡng” rủi ro, nhưng <strong>không cho biết điều gì xảy ra nếu vượt qua ngưỡng đó</strong>. Nếu VaR là 10 triệu USD, thì khi “ngày xấu trời” xảy ra, chúng ta sẽ lỗ 11 triệu USD hay 1 tỷ USD thì sao? VaR hoàn toàn im lặng trong những tình huống này. Đối với các hiện tượng có phân phối đuôi dày, sự im lặng này rất nguy hiểm.</p>
+<p><strong>Định nghĩa ES:</strong> Mức lỗ kỳ vọng (Expected Shortfall còn gọi là Conditional VaR - CVaR) là <strong>giá trị trung bình</strong> của các khoản lỗ <strong>trong trường hợp khoản lỗ đó đã vượt quá mức VaR</strong>. Công thức tổng quát: <span class="math display">\[ES_{\alpha} = E[L \mid L &gt; VaR_{\alpha}]\]</span></p>
+<p><em>Trong đó:</em> <span class="math inline">\(L\)</span> là mức lỗ (có thể là % hoặc số tiền) với điều kiện <span class="math inline">\(L &gt; VaR_{\alpha}\)</span>, điều này ám chỉ rằng chúng ta chỉ tính trung bình cho các kịch bản rủi ro nằm ngoài ngưỡng an toàn (vùng đuôi). Chúng ta có thể hiểu ES theo hai khía cạnh:</p>
+<ul>
+<li><strong>ES tương đối (<span class="math inline">\(ES_{\%}\)</span>):</strong> Là giá trị trung bình của <em>tỷ suất sinh lợi</em> trong những ngày tồi tệ nhất (cụ thể là khi tỷ suất sinh lợi thực tế thấp hơn ngưỡng <span class="math inline">\(VaR_{\%}\)</span>). <span class="math display">\[ES_{\%} = \sigma \times \frac{\phi(z_{\alpha})}{1-\alpha}\]</span> Trong đó:
+<ul>
+<li><span class="math inline">\(\sigma\)</span>: Độ biến động.</li>
+<li><span class="math inline">\(1-\alpha\)</span>: Phần đuôi rủi ro.</li>
+<li><span class="math inline">\(\phi(z_{\alpha})\)</span>: Hàm mật độ xác suất chuẩn tại <span class="math inline">\(z_{\alpha}\)</span>.</li>
+</ul></li>
+<li><strong>ES tuyệt đối (<span class="math inline">\(ES_{\$}\)</span>):</strong> Là giá trị trung bình của <em>số tiền tổn thất</em> trong những khoảng thời gian tồi tệ nhất (khoản lỗ thực tế vượt quá ngưỡng <span class="math inline">\(VaR_{\$}\)</span>). <span class="math display">\[ES_{\$} = \text{Vốn đầu tư} \times ES_{\%}\]</span></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn nhà quản trị (so sánh VaR và ES):</strong> Hãy tưởng tượng việc quản trị rủi ro như xây dựng một con đê chắn sóng bảo vệ thành phố (ngân hàng) của bạn.</p>
+<ul>
+<li><strong>VaR</strong> chỉ cho bạn biết con đê cần xây cao bao nhiêu mét để chặn được 99% các con sóng. Nó xác định một <strong>ngưỡng an toàn</strong>.</li>
+<li><strong>ES</strong> đi xa hơn khi trả lời câu hỏi về hậu quả: <em>“Trong tình huống xấu nhất (1%) khi sóng thần tràn qua đê, thảm họa sẽ nghiêm trọng đến mức nào?”</em>. Cụ thể:
+<ul>
+<li><strong>ES Tương đối (<span class="math inline">\(ES_{\%}\)</span>):</strong> Cho biết <strong>cường độ</strong> của thảm họa. Ví dụ: Mực nước ngập lụt trung bình sẽ cao thêm bao nhiêu mét? (Tỷ lệ sụt giảm trung bình của danh mục).</li>
+<li><strong>ES Tuyệt đối (<span class="math inline">\(ES_{\$}\)</span>):</strong> Cho biết <strong>thiệt hại kinh tế</strong>. Ví dụ: Thành phố sẽ mất bao nhiêu tiền để khắc phục hậu quả? (Số vốn bằng tiền thực tế cần dự phòng để không bị phá sản).</li>
+</ul></li>
+</ul>
+<p>Rõ ràng, để tồn tại qua khủng hoảng, việc biết trước “chi phí thiệt hại trung bình” (<span class="math inline">\(ES_{\$}\)</span>) hữu ích hơn nhiều so với việc chỉ biết “xác suất vỡ đê”. Chính vì vậy, Ủy ban Basel đã quyết định chuyển từ VaR sang ES trong hiệp ước Basel III.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ - Tính mức lỗ kỳ vọng cho cổ phiếu Vinamilk (VNM)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Kịch bản:</strong> Vẫn là khoản đầu tư <strong>100 triệu VNĐ</strong> vào VNM.</p>
+<ul>
+<li>Độ biến động ngày: <span class="math inline">\(\sigma = 2\%\)</span>.</li>
+<li>Giả định lợi suất tuân theo phân phối chuẩn (để dễ tính toán bằng công thức).</li>
+<li>Ở mục trước, ta đã tính được <strong>VaR 95% = -3.29 triệu VNĐ</strong> (tương ứng với <span class="math inline">\(z = -1.645\)</span>).</li>
+</ul>
+<p><strong>Vấn đề của VaR:</strong> VaR nói rằng: “Có 5% xác suất chúng ta lỗ <strong>lớn hơn 3.29 triệu</strong>”. Nhưng là bao nhiêu? 4 triệu? Hay 10 triệu? VaR không trả lời được. Mức lỗ kỳ vọng sẽ trả lời câu hỏi này.</p>
+</div>
+</div>
+<p><strong>Tính mức lỗ kỳ vọng</strong> bằng phương pháp tham số</p>
+<p>Nếu chấp nhận giả định tỷ suất sinh lợi tuân theo phân phối chuẩn, quy trình tính Mức lỗ kỳ vọng (ES) được thực hiện như sau:</p>
+<p><strong>Bước 1:</strong> Tính ES Tương đối (<span class="math inline">\(ES_{\%}\)</span>) Công thức xác định mức lỗ kỳ vọng tính theo phần trăm: <span class="math display">\[ES_{\%} = \sigma \times \frac{\phi(z_{\alpha})}{1-\alpha}\]</span> Trong đó:</p>
+<ul>
+<li><span class="math inline">\(\sigma = 2\%\)</span> (Độ biến động).</li>
+<li><span class="math inline">\(1-\alpha = 0.05\)</span> (Phần đuôi rủi ro 5%).</li>
+<li><span class="math inline">\(\phi(z_{\alpha})\)</span> là giá trị hàm mật độ xác suất chuẩn tại <span class="math inline">\(z_{0.05} = -1.645\)</span>. Tra bảng ta có <span class="math inline">\(\phi(-1.645) \approx 0.103\)</span>.</li>
+</ul>
+<p>Thay số: <span class="math display">\[ES_{\%} = 2\% \times \frac{0.103}{0.05} = 2\% \times 2.06 = \mathbf{4.12\%}\]</span></p>
+<p><strong>Bước 2:</strong> Tính ES Tuyệt đối (<span class="math inline">\(ES_{\$}\)</span>) Công thức xác định mức lỗ kỳ vọng tính theo số tiền: <span class="math display">\[ES_{\$} = \text{Vốn đầu tư} \times ES_{\%}\]</span></p>
+<p>Thay số: <span class="math display">\[ES_{\$} = 100,000,000 \times 4.12\% = \mathbf{4,120,000 \text{ VNĐ}}\]</span></p>
+<p><em>Lưu ý</em>: Với phân phối chuẩn, <span class="math inline">\(ES\)</span> thường gấp khoảng <strong>1.25 lần</strong> <span class="math inline">\(VaR\)</span> (trong ví dụ này: <span class="math inline">\(4.12 \approx 1.25 \times 3.29\)</span>).</p>
+<p><strong>Kết luận:</strong></p>
+<ul>
+<li><strong>Về mặt tương đối:</strong> Nếu thị trường rơi vào vùng rủi ro (top 5% ngày xấu nhất), danh mục dự kiến sẽ sụt giảm trung bình <strong>4.12%</strong>.</li>
+<li><strong>Về mặt tuyệt đối:</strong> Nếu khoản lỗ vượt quá ngưỡng VaR (3.29 triệu), thì trung bình số tiền bạn mất sẽ là khoảng <strong>4.12 triệu VNĐ</strong>.</li>
+</ul>
+<p><strong>So sánh với VaR:</strong></p>
+<ul>
+<li>VaR chúng ta tính trước đó là <strong>3.29 triệu</strong>.</li>
+<li>Mức lỗ kỳ vọng là <strong>4.12 triệu</strong>.</li>
+<li>Điều này cho ta thấy Mức lỗ kỳ vọng luôn đánh giá rủi ro cao hơn (thận trọng hơn) so với VaR, vì nó tính trung bình cả cái đuôi dài phía sau.</li>
+</ul>
+<p><strong>Tính mức lỗ kỳ vọng bằng R</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># THÔNG SỐ ĐẦU VÀO (VÍ DỤ VINAMILK)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fl">100e6</span>       <span class="co"># Vốn đầu tư: 100 triệu VNĐ</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fl">0.02</span>    <span class="co"># Độ biến động ngày: 2%</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="dv">0</span>          <span class="co"># Giả định lợi suất trung bình = 0</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.95</span>    <span class="co"># Độ tin cậy 95%</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> alpha   <span class="co"># Phần đuôi rủi ro (0.05)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Tìm Z-score tại ngưỡng 5%</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>z_score <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(p, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>) <span class="co"># ~ -1.645</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Tính giá trị hàm mật độ xác suất (PDF) tại điểm Z-score</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Hàm dnorm() trả về chiều cao của đường cong phân phối chuẩn tại điểm z</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>pdf_z <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(z_score)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Áp dụng công thức ES (cho tỷ lệ %)</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ES (%) = Sigma * [PDF(z) / alpha_tail]</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>ES_pct_manual <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">*</span> sigma <span class="sc">*</span> (pdf_z <span class="sc">/</span> p) </span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># (Nhân với -1 để biểu thị đây là khoản lỗ)</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Quy đổi ra tiền</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>ES_value_manual <span class="ot">&lt;-</span> P <span class="sc">*</span> ES_pct_manual</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># In kết quả Cách 1</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"--- CÁCH 1: TÍNH THỦ CÔNG THEO CÔNG THỨC ---</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Z-score:"</span>, <span class="fu">round</span>(z_score, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Hệ số chuẩn hóa (PDF/p):"</span>, <span class="fu">round</span>(pdf_z <span class="sc">/</span> p, <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"ES (%) :"</span>, <span class="fu">round</span>(ES_pct_manual <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">4</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"ES (Tiền):"</span>, <span class="fu">format</span>(<span class="fu">round</span>(ES_value_manual, <span class="dv">0</span>), <span class="at">big.mark=</span><span class="st">","</span>), <span class="st">"VNĐ</span><span class="sc">\n\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ - Tính mức lỗ kỳ cho danh mục đầu tư
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sử dụng lại dữ liệu trong mục 2.1.1. Giả sử bạn là giám đốc đầu tư và đang quản lý một danh mục trị giá <strong>10 tỷ VNĐ</strong>, bao gồm 3 cổ phiếu blue-chip: <strong>HPG, FPT, và MWG</strong>.</p>
+<p><strong>Thông tin đầu vào:</strong></p>
+<ol type="1">
+<li><strong>Tỷ trọng (<span class="math inline">\(w\)</span>):</strong> HPG (50%), FPT (30%), MWG (20%).</li>
+<li><strong>Độ biến động ngày (<span class="math inline">\(\sigma\)</span>):</strong> HPG (2.5%), FPT (1.5%), MWG (3.0%).</li>
+<li><strong>Tương quan (<span class="math inline">\(\rho\)</span>):</strong> Giả sử tương quan giữa các cặp cổ phiếu đều là <strong>0.4</strong>.</li>
+<li><strong>Yêu cầu:</strong> Tính Mức lỗ Kỳ vọng (ES) 1 ngày với độ tin cậy <strong>95%</strong>.</li>
+</ol>
+</div>
+</div>
+<p><strong>Tính toán bằng tay</strong></p>
+<p>Quy trình tính toán gồm 3 bước chính:</p>
+<ol type="1">
+<li>Tính độ lệch chuẩn của danh mục (<span class="math inline">\(\sigma_p\)</span>).</li>
+<li>Tính hệ số điều chỉnh rủi ro đuôi (ES Multiplier).</li>
+<li>Tính giá trị ES cuối cùng.</li>
+</ol>
+<p><strong>Bước 1:</strong> Tính độ lệch chuẩn danh mục (<span class="math inline">\(\sigma_p\)</span>)</p>
+<p>Công thức phương sai danh mục 3 tài sản: <span class="math display">\[\sigma_p^2 = \underbrace{\sum_{i=1}^3 (w_i\sigma_i)^2}_{\text{Phần riêng}} + \underbrace{\sum_{i \neq j} w_i w_j \sigma_i \sigma_j \rho_{ij}}_{\text{Phần tương tác}}\]</span> Thay số: <span class="math display">\[\sigma_p^2 = 0.0002125 + 0.0001266 = 0.0003391\]</span> <span class="math display">\[\sigma_p = \sqrt{0.0003391} \approx \mathbf{1.8415\%}\]</span> <strong>Bước 2:</strong> Tính Hệ số điều chỉnh ES (ES Multiplier)</p>
+<p>Khác với VaR chỉ dùng Z-score, ES cần tính trung bình của vùng đuôi. Công thức hệ số điều chỉnh cho phân phối chuẩn là:</p>
+<p><span class="math display">\[\text{ES Multiplier} = \frac{\phi(z_{\alpha})}{1-\alpha}\]</span> Trong đó:</p>
+<ol type="1">
+<li><strong>Ngưỡng xác suất đuôi (<span class="math inline">\(1-\alpha\)</span>):</strong> Với độ tin cậy 95%, vùng đuôi là <span class="math inline">\(5\%\)</span> hay <strong>0.05</strong>.</li>
+<li><strong>Giá trị Z tới hạn (<span class="math inline">\(z_{0.05}\)</span>):</strong> Tra bảng phân phối chuẩn, ta có <span class="math inline">\(z \approx \mathbf{-1.645}\)</span>.</li>
+<li><strong>Mật độ xác suất tại Z (<span class="math inline">\(\phi(z)\)</span>):</strong> Công thức hàm mật độ chuẩn tắc: <span class="math inline">\(\phi(z) = \frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}z^2}\)</span> Tại <span class="math inline">\(z = -1.645\)</span>: <span class="math display">\[\phi(-1.645) \approx \frac{1}{2.5066} \times e^{-1.353} \approx 0.3989 \times 0.2584 \approx \mathbf{0.1031}\]</span></li>
+<li><strong>Tính Hệ số:</strong> <span class="math display">\[\text{Multiplier} = \frac{0.1031}{0.05} = \mathbf{2.062}\]</span> <strong>Bước 3:</strong> Tính mức lỗ kỳ vọng (ES)</li>
+</ol>
+<p>Cuối cùng, ta nhân độ lệch chuẩn danh mục với hệ số vừa tìm được.</p>
+<p><strong>Tính theo tỷ lệ % (số tương đối):</strong> <span class="math display">\[ES_{\%} = \sigma_p \times \text{Multiplier}\]</span> <span class="math display">\[ES_{\%} = 1.8415\% \times 2.062 \approx \mathbf{3.797\%}\]</span> <strong>Tính theo giá trị tiền tệ (số tuyệt đối):</strong> <span class="math display">\[ES_{\$} = 3.797\% \times 10,000,000,000 \text{ VNĐ} \approx \mathbf{379,700,000 \text{ VNĐ}}\]</span> <strong>Kết luận và Diễn giải</strong></p>
+<ol type="1">
+<li><strong>Kết quả:</strong> Mức lỗ kỳ vọng (ES 95%) của danh mục là <strong>379.7 triệu đồng</strong>.</li>
+<li><strong>Ý nghĩa:</strong>
+<ul>
+<li>VaR 95% (như đã tính ở ví dụ trước) là khoảng 303 triệu đồng. Điều này nghĩa là chúng ta có 5% khả năng lỗ <em>lớn hơn</em> 303 triệu.</li>
+<li>ES 95% cho biết: <strong>Trong trường hợp xấu nhất (khi khoản lỗ đã vượt quá 303 triệu), thì mức lỗ trung bình mà chúng ta phải gánh chịu sẽ là khoảng 380 triệu đồng.</strong></li>
+</ul></li>
+<li><strong>Bài học quản trị:</strong> Nếu ngân hàng chỉ trích lập dự phòng vốn dựa trên VaR (303 triệu), họ sẽ thiếu hụt khoảng 77 triệu khi khủng hoảng thực sự xảy ra. ES giúp bù đắp khoảng thiếu hụt này.</li>
+</ol>
+</section>
+<section id="so-sánh-giữa-var-và-es" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="so-sánh-giữa-var-và-es"><span class="header-section-number">3.1.3</span> So sánh giữa VaR và ES</h3>
+<p>Chúng ta sẽ vẽ đồ thị phân phối lỗ để thấy rõ vị trí của VaR và ES. Chúng ta sẽ sử dụng phân phối Student’s t (đuôi dày) để thấy sự khác biệt rõ rệt (nếu dùng phân phối chuẩn, VaR và ES sẽ nằm khá gần nhau).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Thiết lập thông số</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Giả sử danh mục có tỷ suất sinh lợi suất trung bình = 0, độ lệch chuẩn = 1</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Sử dụng phân phối t với df=4 (Đuôi dày điển hình)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>df_param <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.95</span>  <span class="co"># Độ tin cậy 95%</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Tạo dữ liệu mô phỏng phân phối LỖ (Loss Distribution)</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Lưu ý: Trong quản trị rủi ro, ta thường vẽ "Phân phối Lỗ" (số dương là lỗ)</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># hoặc "Phân phối Lợi nhuận" (số âm là lỗ). Ở đây ta dùng Phân phối Lợi nhuận (Returns).</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>x_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">1000</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>y_values <span class="ot">&lt;-</span> <span class="fu">dt</span>(x_values, <span class="at">df =</span> df_param)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>df_plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> x_values, <span class="at">y =</span> y_values)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Tính toán VaR và ES theo lý thuyết</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># VaR là phân vị thứ 5% (0.05) của phân phối lợi nhuận</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>VaR_value <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">df =</span> df_param) </span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># ES là trung bình của phần đuôi bên trái VaR</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Công thức tích phân số để tính ES: (1/alpha) * integral(-Inf to VaR) of x*f(x) dx</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Hoặc dùng hàm mô phỏng đơn giản:</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>simulated_returns <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">1000000</span>, <span class="at">df =</span> df_param)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>ES_value <span class="ot">&lt;-</span> <span class="fu">mean</span>(simulated_returns[simulated_returns <span class="sc">&lt;</span> VaR_value])</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Vẽ đồ thị</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_plot, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ đường phân phối</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="fl">1.2</span>, <span class="at">color =</span> <span class="st">"navy"</span>) <span class="sc">+</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Tô màu vùng đuôi rủi ro (Vùng lỗ vượt quá VaR)</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_area</span>(<span class="at">data =</span> <span class="fu">subset</span>(df_plot, x <span class="sc">&lt;</span> VaR_value), <span class="fu">aes</span>(<span class="at">y =</span> y), <span class="at">fill =</span> <span class="st">"red"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ đường VaR</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> VaR_value, <span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> VaR_value, <span class="at">y =</span> <span class="fl">0.35</span>, <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"VaR (95%)</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">round</span>(VaR_value, <span class="dv">2</span>)), </span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">vjust =</span> <span class="dv">0</span>, <span class="at">hjust =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ đường ES</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> ES_value, <span class="at">color =</span> <span class="st">"blue"</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> ES_value, <span class="at">y =</span> <span class="fl">0.25</span>, <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"ES (95%)</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">round</span>(ES_value, <span class="dv">2</span>)), </span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">"blue"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">vjust =</span> <span class="dv">0</span>, <span class="at">hjust =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Chú thích vùng đuôi</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="sc">-</span><span class="dv">4</span>, <span class="at">y =</span> <span class="fl">0.05</span>, <span class="at">label =</span> <span class="st">"Vùng Thua lỗ</span><span class="sc">\n</span><span class="st">(Tail Loss)"</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Trang trí</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"So sánh VaR và Expected Shortfall (ES)"</span>,</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste0</span>(<span class="st">"Phân phối Student's t (df="</span>, df_param, <span class="st">"). ES nằm sâu hơn về phía đuôi lỗ so với VaR."</span>),</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Lợi nhuận / Thua lỗ (Returns)"</span>,</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Mật độ xác suất"</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>        <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><img src="./images/H2.1.png" class="img-fluid"></p>
+<p><strong>Diễn giải biểu đồ:</strong></p>
+<ul>
+<li><strong>Trục hoành:</strong> Biểu diễn lợi suất. Càng về bên trái (số âm lớn), mức lỗ càng nặng.</li>
+<li><strong>Đường gạch đứt màu đỏ (VaR):</strong> Đây là ranh giới phân chia giữa “những ngày bình thường” (95% bên phải) và “những ngày tồi tệ” (5% bên trái). Tại độ tin cậy 95%, VaR xấp xỉ -2.13. Nghĩa là xác suất lỗ lớn hơn 2.13 là 5%.</li>
+<li><strong>Vùng tô màu đỏ:</strong> Đại diện cho 5% kịch bản tồi tệ nhất. VaR không quan tâm chuyện gì xảy ra trong vùng này.</li>
+<li><strong>Đường chấm bi màu xanh (ES):</strong> Đây là <strong>trọng tâm</strong> của vùng màu đỏ. ES xấp xỉ -3.38. Điều này có nghĩa là: <em>“Nếu ngày mai là một ngày tồi tệ (rơi vào nhóm 5% xấu nhất), thì trung bình chúng ta sẽ lỗ khoảng 3.38”</em>.</li>
+<li><strong>Kết luận:</strong> ES luôn có giá trị tuyệt đối lớn hơn VaR (<span class="math inline">\(|ES| &gt; |VaR|\)</span>). ES phản ánh trung thực hơn mức độ nghiêm trọng của rủi ro đuôi.</li>
+</ul>
+</section>
+</section>
+<section id="các-phương-pháp-tính-toán-vares" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="các-phương-pháp-tính-toán-vares"><span class="header-section-number">3.2</span> 2.2. Các Phương pháp Tính toán VaR/ES</h2>
+<p>Biết định nghĩa VaR là một chuyện, nhưng làm thế nào để tính ra con số đó từ một mớ dữ liệu hỗn độn lại là chuyện khác. Trong thực tế, có ba phương pháp tiếp cận chính để ước lượng VaR và ES. Mỗi phương pháp giống như một lăng kính khác nhau:</p>
+<ol type="1">
+<li><strong>Phương pháp Tham số</strong> (Parametric Method): Dùng công thức toán học (Giả định hình dáng phân phối).</li>
+<li><strong>Mô phỏng Lịch sử</strong> (Historical Simulation): Dùng dữ liệu quá khứ (Giả định lịch sử lặp lại).</li>
+<li><strong>Mô phỏng Monte Carlo</strong> (Monte Carlo Simulation): Dùng máy tính tạo ra hàng ngàn kịch bản khác nhau với một quy luật được chọn trước.</li>
+</ol>
+<section id="phương-pháp-tham-số" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="phương-pháp-tham-số"><span class="header-section-number">3.2.1</span> 2.2.1. Phương pháp tham số</h3>
+<p><em>Còn được gọi là phương pháp Phương sai - Hiệp phương sai (Variance-Covariance Method).</em></p>
+<p><strong>Cơ chế:</strong> Phương pháp này giả định rằng tỷ suất sinh lợi của danh mục tuân theo một phân phối xác suất cụ thể đã biết trước (thường là phân phối Chuẩn hoặc Student). Khi đó, VaR chỉ đơn giản là một công thức toán học dựa trên tham số của các phân phối tương ứng, <span class="math inline">\(\mu\)</span> và <span class="math inline">\(\sigma\)</span> đối với phân phối chuẩn và <span class="math inline">\(\nu\)</span> (bậc tự do) đối với phân phối student.</p>
+<p><strong>Công thức tính VaR đối với phân phối chuẩn:</strong> <span class="math display">\[VaR_{\alpha} = \mu + \sigma \cdot z_{\alpha}\]</span> Trong đó:</p>
+<ul>
+<li><span class="math inline">\(\mu\)</span>: Tỷ suất sinh lợi kỳ vọng của danh mục.</li>
+<li><span class="math inline">\(\sigma\)</span>: Độ lệch chuẩn của danh mục.</li>
+<li><span class="math inline">\(z_{\alpha}\)</span>: Giá trị tới hạn (critical value) từ bảng phân phối chuẩn tắc (ví dụ: với độ tin cậy 95%, <span class="math inline">\(z_{0.05} \approx -1.645\)</span>).</li>
+</ul>
+<p><strong>Công thức tính VaR đối với phân phối Student - cho trường hợp đuôi dày):</strong> <span class="math display">\[VaR_{\alpha} = \mu + \sigma \cdot t_{\alpha, \nu} \cdot \sqrt{\frac{\nu-2}{\nu}}\]</span> Trong đó:</p>
+<ul>
+<li><span class="math inline">\(\mu\)</span>: Tỷ suất sinh lợi trung bình của danh mục.</li>
+<li><span class="math inline">\(\sigma\)</span>: Độ lệch chuẩn của danh mục.</li>
+<li><span class="math inline">\(t_{\alpha, \nu}\)</span>: Giá trị tới hạn (critical value) từ bảng phân phối Student’s t ứng với độ tin cậy <span class="math inline">\(\alpha\)</span> và bậc tự do <span class="math inline">\(\nu\)</span>.</li>
+<li><span class="math inline">\(\nu\)</span>: Bậc bậc tự do (degrees of freedom) của phân phối t.</li>
+</ul>
+<p>Trong công thức này <span class="math inline">\(\sqrt{\frac{\nu-2}{\nu}}\)</span> gọi là hệ số điều chỉnh.</p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> “Đây là phương pháp ‘Nhanh và Gọn’. Chỉ cần biết Mean và độ biến động (Volatility) là tính ra ngay VaR. Các báo cáo rủi ro hàng ngày (Risk Dashboard) thường dùng cách này vì tốc độ xử lý nhanh. Tuy nhiên, hãy cẩn thận: nếu thị trường không tuân theo hình chuông (phân phối chuẩn) mà có đuôi dày, phương pháp này sẽ đánh giá thấp rủi ro một cách nguy hiểm.”</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ - Tính VaR cho danh mục đầu tư
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Thông tin về danh mục:</strong> Bạn quản lý một danh mục trị giá <strong>10 tỷ VNĐ</strong> gồm 3 cổ phiếu (HPG, FPT, MWG). Dựa trên dữ liệu quá khứ, chúng ta đã tính toán được các thông số cốt lõi sau:</p>
+<ol type="1">
+<li><strong>Độ lệch chuẩn danh mục (<span class="math inline">\(\sigma_p\)</span>):</strong> <span class="math inline">\(\mathbf{1.8415\%}\)</span> (đã tính ở phần trước).</li>
+<li><strong>Tỷ suất sinh lợi trung bình (<span class="math inline">\(\mu\)</span>):</strong> Giả định bằng <span class="math inline">\(\mathbf{0\%}\)</span> (để thận trọng).</li>
+<li><strong>Yêu cầu:</strong> Tính VaR 1 ngày với độ tin cậy <strong>99%</strong> cho 2 kịch bản sau:</li>
+</ol>
+<ul>
+<li><strong>Kịch bản A:</strong> Giả định thị trường bình ổn (phân phối chuẩn).</li>
+<li><strong>Kịch bản B:</strong> Giả định thị trường có biến động mạnh/đuôi dày (phân phối Student với bậc tự do <span class="math inline">\(\nu = 4\)</span>).</li>
+</ul>
+</div>
+</div>
+<p><strong>Kịch bản A: Phân phối chuẩn</strong></p>
+<p>Công thức: <span class="math display">\[VaR^{Norm} = \sigma_p \times z_{0.99}\]</span></p>
+<ul>
+<li>Tra bảng chuẩn tắc (Z-table) với độ tin cậy 99% (đuôi 1%): <span class="math inline">\(z_{0.01} \approx \mathbf{-2.326}\)</span>.</li>
+<li>Tính VaR: <span class="math display">\[VaR^{Norm}_{\%} = 1.8415\% \times (-2.326) \approx \mathbf{-4.28\%}\]</span> <span class="math display">\[VaR^{Norm}_{\$} = 10 \text{ tỷ} \times (-4.28\%) = \mathbf{-428 \text{ triệu VNĐ}}\]</span></li>
+</ul>
+<p><strong>Kịch bản B: Phân phối student</strong> với bậc tự do <span class="math inline">\(\nu = 4\)</span>.</p>
+<p>Công thức: <span class="math display">\[VaR^{Student} = \sigma_p \times t_{0.99, 4} \times \sqrt{\frac{\nu-2}{\nu}}\]</span></p>
+<ul>
+<li><strong>Tra bảng t:</strong> Với độ tin cậy 99% và <span class="math inline">\(df=4\)</span>, giá trị tới hạn là <span class="math inline">\(t_{0.01, 4} \approx \mathbf{-3.747}\)</span>. <em>(Lưu ý: <span class="math inline">\(|-3.747|\)</span> lớn hơn nhiều so với <span class="math inline">\(|-2.326|\)</span> của phân phối chuẩn, thể hiện đuôi dày).</em></li>
+<li><strong>Tính Hệ số điều chỉnh (Scaling Factor):</strong> <span class="math display">\[\text{Scale} = \sqrt{\frac{4-2}{4}} = \sqrt{0.5} \approx \mathbf{0.7071}\]</span></li>
+<li><strong>Tính VaR:</strong> <span class="math display">\[VaR^{Student}_{\%} = 1.8415\% \times (-3.747) \times 0.7071 \approx \mathbf{-4.88\%}\]</span> <span class="math display">\[VaR^{Student}_{\$} = 10 \text{ tỷ} \times (-4.88\%) = \mathbf{-488 \text{ triệu VNĐ}}\]</span></li>
+</ul>
+<p><strong>Bước 2: So sánh và Nhận xét</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phương pháp</th>
+<th style="text-align: center;">Z/t-score</th>
+<th style="text-align: center;">Hệ số điều chỉnh</th>
+<th style="text-align: center;">VaR Tương đối (%)</th>
+<th style="text-align: center;">VaR Tuyệt đối (VNĐ)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phân phối Chuẩn</strong></td>
+<td style="text-align: center;">-2.326</td>
+<td style="text-align: center;">1.000</td>
+<td style="text-align: center;"><strong>-4.28%</strong></td>
+<td style="text-align: center;"><strong>-428 triệu</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phân phối Student’s t</strong></td>
+<td style="text-align: center;">-3.747</td>
+<td style="text-align: center;">0.707</td>
+<td style="text-align: center;"><strong>-4.88%</strong></td>
+<td style="text-align: center;"><strong>-488 triệu</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Chênh lệch</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>0.60%</strong></td>
+<td style="text-align: center;"><strong>60 triệu</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn quản trị rủi ro:</strong> Nếu bạn tin vào sách giáo khoa cũ (phân phối chuẩn), bạn sẽ báo cáo với sếp rằng cần dự phòng <strong>428 triệu</strong>. Nhưng thực tế thị trường có “đuôi dày” (student). Rủi ro thực sự là <strong>488 triệu</strong>. <span class="math inline">\(\rightarrow\)</span> bạn đang <strong>thiếu hụt vốn 60 triệu</strong> (khoảng 14%). Trong những đợt khủng hoảng, con số chênh lệch này chính là nguyên nhân khiến các định chế tài chính mất thanh khoản.</p>
+</blockquote>
+<p><img src="./images/H2.2.1.png" class="img-fluid"> Việ tính toán trên có thể được thực hiện bằng R như sau:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Thông số đầu vào</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fl">10e9</span>         <span class="co"># 10 tỷ VNĐ</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>sigma_p <span class="ot">&lt;-</span> <span class="fl">0.018415</span> <span class="co"># 1.8415% (Đã tính từ ví dụ trước)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.99</span>     <span class="co"># Độ tin cậy 99%</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>nu <span class="ot">&lt;-</span> <span class="dv">4</span>           <span class="co"># Bậc tự do (Mô phỏng đuôi dày)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>prob <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> alpha <span class="co"># 0.01 (Đuôi 1%)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Tính VaR Phân phối Chuẩn (Normal)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>z_score <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(prob) <span class="co"># ~ -2.326</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>VaR_Normal_pct <span class="ot">&lt;-</span> sigma_p <span class="sc">*</span> z_score</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>VaR_Normal_val <span class="ot">&lt;-</span> VaR_Normal_pct <span class="sc">*</span> P</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Tính VaR Phân phối Student's t</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>t_score <span class="ot">&lt;-</span> <span class="fu">qt</span>(prob, <span class="at">df =</span> nu) <span class="co"># ~ -3.747</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>scaling_factor <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((nu <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">/</span> nu) <span class="co"># ~ 0.707</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>VaR_Student_pct <span class="ot">&lt;-</span> sigma_p <span class="sc">*</span> t_score <span class="sc">*</span> scaling_factor</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>VaR_Student_val <span class="ot">&lt;-</span> VaR_Student_pct <span class="sc">*</span> P</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="phương-pháp-mô-phỏng-lịch-sử" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="phương-pháp-mô-phỏng-lịch-sử"><span class="header-section-number">3.2.2</span> 2.2.2. Phương pháp mô phỏng lịch sử</h3>
+<p><strong>Cơ chế:</strong> Phương pháp này không quan tâm đến các giả định về phân phối hay công thức tính toán. Nó giả định rằng những gì đã xảy ra trong quá khứ là bản đại diện hoàn hảo cho tương lai.</p>
+<p><strong>Quy trình thực hiện:</strong></p>
+<ol type="1">
+<li>Thu thập chuỗi tỷ suất sinh lợi lịch sử của danh mục (ví dụ: 500 ngày gần nhất).</li>
+<li>Sắp xếp các lợi suất này từ thấp nhất (lỗ nặng nhất) đến cao nhất (lãi lớn nhất).</li>
+<li>VaR với độ tin cậy <span class="math inline">\(\alpha\)</span> chính là con số nằm ở vị trí phân vị thứ <span class="math inline">\((1-\alpha)\)</span>.</li>
+</ol>
+<p><strong>Ví dụ:</strong> Nếu bạn có 100 ngày dữ liệu. Bạn muốn tính VaR 95% (tức là phân vị 5% tồi tệ nhất). Bạn chỉ cần lấy giá trị lỗ lớn thứ 5 trong dãy số đã sắp xếp.</p>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> “Phương pháp này rất trực quan và dễ giải thích với hội đồng quản trị: <em>‘Chúng ta dự báo rủi ro dựa trên những gì đã thực sự xảy ra trong quá khứ’</em>. Nó tự động nắm bắt được ‘đuôi dày’ và các sự kiện cực đoan đã từng xuất hiện. Nhưng điểm yếu chết người là: Nếu tương lai xuất hiện một cuộc khủng hoảng chưa từng có trong lịch sử (như Covid-19), phương pháp này sẽ hoàn toàn bị động (điều này giống như việc chúng ta nhìn kiếng chiếu hậu để lái xe).”</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ - Tính VaR bằng phương pháp mô phỏng lịch sử
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Kịch bản:</strong> Bạn quản lý một danh mục đầu tư trị giá <strong>10 tỷ VNĐ</strong>. Thay vì dùng công thức phức tạp hay giả định phân phối chuẩn, bạn quyết định dùng phương pháp mô phỏng lịch sử với các tham số sau:</p>
+<ol type="1">
+<li><strong>Cửa sổ lịch sử (<span class="math inline">\(N\)</span>):</strong> <strong>100 ngày</strong> giao dịch gần nhất.</li>
+<li><strong>Độ tin cậy (<span class="math inline">\(\alpha\)</span>):</strong> <strong>95%</strong>.</li>
+</ol>
+</div>
+</div>
+<p><strong>Bước 1: Thu thập và Sắp xếp dữ liệu</strong></p>
+<p>Bạn thu thập dữ liệu và tính toán tỷ suất sinh lợi của 100 ngày vừa qua và sắp xếp theo thứ tự từ thấp đến cao (từ lỗ nặng nhất đến lãi cao nhất). Dưới đây là bảng trích xuất <strong>5 ngày tồi tệ nhất</strong> trong khoảng thời gian 100 ngày:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Thứ hạng</th>
+<th style="text-align: left;">Ngày</th>
+<th style="text-align: center;">Tỷ suất sinh lợi</th>
+<th style="text-align: left;">Diễn giải</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">25/09/2023</td>
+<td style="text-align: center;"><strong>-6.5%</strong></td>
+<td style="text-align: left;">Ngày thị trường giảm sâu nhất trong kỳ</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;">18/10/2023</td>
+<td style="text-align: center;"><strong>-5.2%</strong></td>
+<td style="text-align: left;">Tồi tệ thứ 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;">03/10/2023</td>
+<td style="text-align: center;"><strong>-4.8%</strong></td>
+<td style="text-align: left;">Tồi tệ thứ 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;">22/09/2023</td>
+<td style="text-align: center;"><strong>-3.5%</strong></td>
+<td style="text-align: left;">Tồi tệ thứ 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;"><strong>17/10/2023</strong></td>
+<td style="text-align: center;"><strong>-3.0%</strong></td>
+<td style="text-align: left;"><strong>Tồi tệ thứ 5 (Ngưỡng VaR 95%)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">15/12/2023</td>
+<td style="text-align: center;">-2.8%</td>
+<td style="text-align: left;">…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: center;">…</td>
+<td style="text-align: left;">…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 2: Xác định vị trí VaR</strong> Với độ tin cậy 95% (mức rủi ro 5%), vị trí lấy mẫu là: <span class="math display">\[\text{Vị trí} = 100 \text{ quan sát} \times 5\% = \mathbf{5}\]</span> <span class="math inline">\(\rightarrow\)</span> Chúng ta lấy giá trị lợi suất tại <strong>Thứ hạng 5</strong>.</p>
+<p><strong>Bước 3: Xác định kết quả</strong></p>
+<ul>
+<li><p><strong>VaR Tương đối (<span class="math inline">\(VaR_{\%}\)</span>):</strong> Nhìn vào bảng, giá trị ở dòng thứ 5 là <strong>-3.0%</strong>. <span class="math display">\[VaR_{\%} = \mathbf{-3.0\%}\]</span></p></li>
+<li><p><strong>VaR Tuyệt đối (<span class="math inline">\(VaR_{\$}\)</span>):</strong> <span class="math display">\[VaR_{\$} = 10 \text{ tỷ} \times (-3.0\%) = \mathbf{-300 \text{ triệu VNĐ}}\]</span></p></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Kết luận:</strong> Dựa trên những biến động thực tế đã xảy ra trong 100 ngày qua, chúng ta dự báo rằng ngày mai danh mục sẽ không lỗ quá <strong>300 triệu VNĐ</strong> với xác suất 95%.</p>
+</blockquote>
+<p>Quy trình trên có thể thực hiện bằng R như sau:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quantmod)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Lấy dữ liệu VNM</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Lấy đúng 100 ngày giao dịch gần nhất để khớp với ví dụ thủ công</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">getSymbols</span>(<span class="st">"VNM"</span>, <span class="at">src =</span> <span class="st">"yahoo"</span>, <span class="at">from =</span> <span class="st">"2023-08-01"</span>, <span class="at">to =</span> <span class="fu">Sys.Date</span>())</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>returns <span class="ot">&lt;-</span> <span class="fu">dailyReturn</span>(VNM, <span class="at">type =</span> <span class="st">"log"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>returns <span class="ot">&lt;-</span> <span class="fu">tail</span>(returns, <span class="dv">100</span>) <span class="co"># Chỉ lấy 100 ngày cuối cùng</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fl">10e9</span> <span class="co"># Vốn 10 tỷ</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Quy trình Sắp xếp (Sorting)</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Sắp xếp lợi suất từ thấp nhất đến cao nhất</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>sorted_returns <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">as.numeric</span>(returns))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Hiển thị "Top 5 ngày tồi tệ nhất" (Giống bảng ví dụ trên)</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>top_5_worst <span class="ot">&lt;-</span> <span class="fu">head</span>(sorted_returns, <span class="dv">5</span>)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(top_5_worst) <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Rank"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"--- 5 MỨC LỢI SUẤT THẤP NHẤT TRONG 100 NGÀY ---"</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(top_5_worst <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)) <span class="co"># In ra %</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Xác định VaR 95%</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Vì N=100, VaR 95% chính là giá trị ở Rank 5</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>position <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> alpha) <span class="co"># = 5</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>VaR_relative <span class="ot">&lt;-</span> sorted_returns[position]</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>VaR_absolute <span class="ot">&lt;-</span> P <span class="sc">*</span> VaR_relative</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"># In kết quả</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">--- KẾT QUẢ VAR (MÔ PHỎNG LỊCH SỬ) ---</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Vị trí lấy mẫu: Rank"</span>, position, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR Tương đối (%):"</span>, <span class="fu">round</span>(VaR_relative <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR Tuyệt đối (Tiền):"</span>, <span class="fu">format</span>(<span class="fu">round</span>(VaR_absolute, <span class="dv">0</span>), <span class="at">big.mark=</span><span class="st">","</span>), <span class="st">"VNĐ</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="phương-pháp-mô-phỏng-monte-carlo" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="phương-pháp-mô-phỏng-monte-carlo"><span class="header-section-number">3.2.3</span> 2.2.3. Phương pháp mô phỏng monte carlo</h3>
+<p><strong>Cơ chế:</strong> Thay vì nhìn vào quá khứ, chúng ta dùng máy tính để “tưởng tượng” ra hàng ngàn (hoặc hàng triệu) kịch bản tương lai có thể xảy ra với quy trình như sau:</p>
+<ol type="1">
+<li>Đưa ra một giả định về quy luật biến động của giá tài sản (thường là **chuyển động Brown hình học).</li>
+<li>Dùng máy tính tạo ra hàng ngàn kịch bản (chuỗi giá ngẫu nhiên) dựa trên quy luật đó.</li>
+<li>Tính toán tỷ suất sinh lợi cho từng kịch bản.</li>
+<li>Xác định VaR từ phân phối của các kết quả mô phỏng đó.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn của chuyên gia phân tích định lượng:</strong> “Đây là vũ khí hạng nặng. Monte Carlo cho phép chúng ta mô hình hóa những thứ phức tạp nhất, ví dụ như các quyền chọn phi tuyến tính hay các trái phiếu có cấu trúc lạ. Tuy nhiên, nó chạy rất chậm và kết quả phụ thuộc hoàn toàn vào mô hình sinh ngẫu nhiên số ngẫu nhiên.”</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ví dụ minh họa - Tính VaR bằng phương pháp mô phỏng monte carlo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Kịch bản:</strong> Vẫn là khoản đầu tư <strong>10 tỷ VNĐ</strong> vào cổ phiếu <strong>Vinamilk (VNM)</strong>.</p>
+<ul>
+<li>Độ biến động theo ngày: <span class="math inline">\(\sigma = 2\%\)</span>.</li>
+<li>Lợi suất kỳ vọng: <span class="math inline">\(\mu = 0\%\)</span>.</li>
+<li><strong>Mô hình giả định:</strong> Giá cổ phiếu tuân theo <strong>chuyển động Brown hình học</strong>.</li>
+</ul>
+</div>
+</div>
+<p>Máy tính sẽ tạo một số ngẫu nhiên rất nhiều lần, mỗi số tự nhiên được tạo ra chính là một kịch bản của ngày mai.</p>
+<p><strong>Công thức sinh kịch bản (đơn giản hóa cho 1 ngày):</strong> <span class="math display">\[R_{sim} = \mu + \sigma \times Z_{random}\]</span> Trong đó <span class="math inline">\(Z_{random}\)</span> là một số ngẫu nhiên được máy tính sinh ra từ phân phối chuẩn tắc <span class="math inline">\(N(0,1)\)</span>.</p>
+<p>Hãy xem thử <strong>3 kịch bản</strong> (trong số hàng nghìn kịch bản) mà máy tính có thể tạo ra:</p>
+<ol type="1">
+<li><p><strong>Kịch bản 1 (Ngày đẹp trời):</strong> Máy tính sinh ngẫu nhiên số <span class="math inline">\(Z = 1.2\)</span> (Tin tốt). <span class="math inline">\(\rightarrow R_1 = 0\% + 2\% \times 1.2 = \mathbf{+2.4\%}\)</span>. <span class="math inline">\(\rightarrow\)</span> Lãi 240 triệu.</p></li>
+<li><p><strong>Kịch bản 2 (Ngày bình thường):</strong> Máy tính sinh ngẫu nhiên số <span class="math inline">\(Z = -0.1\)</span> (Biến động nhẹ). <span class="math inline">\(\rightarrow R_2 = 0\% + 2\% \times (-0.1) = \mathbf{-0.2\%}\)</span>. <span class="math inline">\(\rightarrow\)</span> Lỗ 20 triệu.</p></li>
+<li><p><strong>Kịch bản 3 (Ngày thảm họa):</strong> Máy tính sinh ngẫu nhiên số <span class="math inline">\(Z = -2.5\)</span> (Tin cực xấu). <span class="math inline">\(\rightarrow R_3 = 0\% + 2\% \times (-2.5) = \mathbf{-5.0\%}\)</span>. <span class="math inline">\(\rightarrow\)</span> <strong>Lỗ 500 triệu.</strong></p></li>
+</ol>
+<p><strong>Tính VaR:</strong> Sau khi máy tính chạy xong <strong>10,000 kịch bản</strong> như trên, chúng ta sẽ có một danh sách bao gồm 10,000 mức tỷ suất lợi giả lập. Sau đó, làm tương tự phương pháp lịch sử: <strong>Sắp xếp</strong> chúng lại và và lấy giá trị tại mức phân vị <strong>5% tồi tệ nhất</strong>, đây chính là VaR.</p>
+<p>Quá trình trên có thể được thực hiện bằng R như sau:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Thông số đầu vào</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fl">10e9</span>        <span class="co"># Vốn 10 tỷ</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fl">0.02</span>    <span class="co"># Độ biến động 2%</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="dv">0</span>          <span class="co"># Kỳ vọng 0%</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>n_sims <span class="ot">&lt;-</span> <span class="dv">10000</span>  <span class="co"># Số lượng kịch bản mô phỏng (Số vũ trụ song song)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.95</span>    <span class="co"># Độ tin cậy</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Chạy Mô phỏng (Simulating)</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Sinh ra 10,000 số ngẫu nhiên Z</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>) <span class="co"># Cố định hạt giống để kết quả không đổi khi chạy lại</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>Z_random <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_sims, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Tính lợi suất giả lập cho từng kịch bản</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>simulated_returns <span class="ot">&lt;-</span> mu <span class="sc">+</span> sigma <span class="sc">*</span> Z_random</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Tính giá trị Lãi/Lỗ (PnL) giả lập</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>simulated_pnl <span class="ot">&lt;-</span> P <span class="sc">*</span> simulated_returns</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Tính VaR từ dữ liệu mô phỏng</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Cắt đuôi 5% của dữ liệu vừa tạo ra</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>VaR_MC_relative <span class="ot">&lt;-</span> <span class="fu">quantile</span>(simulated_returns, <span class="at">probs =</span> <span class="dv">1</span> <span class="sc">-</span> alpha)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>VaR_MC_absolute <span class="ot">&lt;-</span> <span class="fu">quantile</span>(simulated_pnl, <span class="at">probs =</span> <span class="dv">1</span> <span class="sc">-</span> alpha)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="co"># In kết quả</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"--- KẾT QUẢ MONTE CARLO (10,000 KỊCH BẢN) ---</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR Tương đối (%):"</span>, <span class="fu">round</span>(VaR_MC_relative <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"VaR Tuyệt đối ($):"</span>, <span class="fu">format</span>(<span class="fu">round</span>(VaR_MC_absolute, <span class="dv">0</span>), <span class="at">big.mark=</span><span class="st">","</span>), <span class="st">"VNĐ</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Trực quan hóa "Vũ trụ song song"</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>df_sim <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">PnL =</span> simulated_pnl)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="so-sánh-3-phương-pháp-tính-var" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="so-sánh-3-phương-pháp-tính-var"><span class="header-section-number">3.2.4</span> So sánh 3 Phương pháp Tính VaR</h3>
+<p>Chúng ta sẽ tính VaR 95% cho quỹ <strong>VanEck Vietnam ETF (VNM)</strong> bằng cả 3 phương pháp để thấy sự khác biệt trong kết quả ước lượng.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BƯỚC 1: THIẾT LẬP MÔI TRƯỜNG VÀ TẢI DỮ LIỆU</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quantmod)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PerformanceAnalytics)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Tải dữ liệu VanEck Vietnam ETF (VNM) từ Yahoo Finance</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Lấy dữ liệu đủ dài (2018-nay) để bao gồm cả Covid-19 và giai đoạn 2022</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">getSymbols</span>(<span class="st">"VNM"</span>, <span class="at">src =</span> <span class="st">"yahoo"</span>, <span class="at">from =</span> <span class="st">"2018-01-01"</span>, <span class="at">to =</span> <span class="fu">Sys.Date</span>())</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Tính lợi suất logarit hàng ngày</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>returns <span class="ot">&lt;-</span> <span class="fu">dailyReturn</span>(VNM, <span class="at">type =</span> <span class="st">"log"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>returns <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(returns) <span class="co"># Loại bỏ giá trị NA nếu có</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co"># BƯỚC 2: TÍNH TOÁN VAR THEO 3 PHƯƠNG PHÁP</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Thiết lập tham số</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.99</span>          <span class="co"># Độ tin cậy 99% (Để làm lộ rõ đuôi dày)</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> alpha         <span class="co"># Mức phân vị 1%</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>portfolio_value <span class="ot">&lt;-</span> <span class="fl">1e9</span> <span class="co"># Giả định danh mục 1 tỷ VNĐ</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Phương pháp 1: Tham số (Parametric / Normal VaR) ---</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Giả định phân phối Chuẩn</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(returns)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sd</span>(returns)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>VaR_Parametric <span class="ot">&lt;-</span> mu <span class="sc">+</span> sigma <span class="sc">*</span> <span class="fu">qnorm</span>(p)</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Phương pháp 2: Mô phỏng Lịch sử (Historical Simulation) ---</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Lấy phân vị thực tế từ dữ liệu quá khứ</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>VaR_Historical <span class="ot">&lt;-</span> <span class="fu">quantile</span>(returns, <span class="at">probs =</span> p)</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Phương pháp 3: Mô phỏng Monte Carlo (Simple) ---</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>) <span class="co"># Cố định hạt giống ngẫu nhiên để kết quả tái lập được</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>n_sims <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Giả lập 10,000 ngày dựa trên phân phối chuẩn</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>sim_returns <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_sims, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>VaR_MonteCarlo <span class="ot">&lt;-</span> <span class="fu">quantile</span>(sim_returns, <span class="at">probs =</span> p)</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="co"># BƯỚC 3: TỔNG HỢP VÀ HIỂN THỊ KẾT QUẢ SỐ LIỆU</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">Phuong_Phap =</span> <span class="fu">c</span>(<span class="st">"1. Tham số (Normal)"</span>, <span class="st">"2. Lịch sử (Thực tế)"</span>, <span class="st">"3. Monte Carlo (Normal)"</span>),</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">VaR_Percent =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(VaR_Parametric), <span class="fu">as.numeric</span>(VaR_Historical), <span class="fu">as.numeric</span>(VaR_MonteCarlo))</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Tính ra tiền</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>results<span class="sc">$</span>VaR_VND <span class="ot">&lt;-</span> results<span class="sc">$</span>VaR_Percent <span class="sc">*</span> portfolio_value</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="co"># In bảng kết quả đẹp mắt</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(knitr<span class="sc">::</span><span class="fu">kable</span>(results, <span class="at">digits =</span> <span class="dv">4</span>, </span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>                   <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Phương Pháp"</span>, <span class="st">"VaR (%)"</span>, <span class="st">"VaR (VNĐ)"</span>),</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>                   <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>                   <span class="at">caption =</span> <span class="st">"Bảng so sánh kết quả VaR 99% (1 ngày)"</span>))</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="co"># In nhận xét nhanh ra màn hình console</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">--- NHẬN XÉT NHANH ---</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>diff_val <span class="ot">&lt;-</span> <span class="fu">abs</span>(VaR_Parametric <span class="sc">-</span> VaR_Historical)</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Chênh lệch giữa Lý thuyết và Thực tế:"</span>, <span class="fu">round</span>(diff_val <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">4</span>), <span class="st">"%</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Điều này tương đương việc đánh giá sai:"</span>, <span class="fu">format</span>(<span class="fu">round</span>(diff_val <span class="sc">*</span> portfolio_value, <span class="dv">0</span>), <span class="at">big.mark=</span><span class="st">","</span>), <span class="st">"VNĐ trên danh mục 1 tỷ.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="co"># BƯỚC 4: TRỰC QUAN HÓA (VẼ BIỂU ĐỒ)</span></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Chuyển đổi dữ liệu sang Dataframe để vẽ (Khắc phục lỗi 'Returns' not found)</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>df_viz <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">coredata</span>(returns))</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="co"># QUAN TRỌNG: Đặt tên cột tường minh</span></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(df_viz) <span class="ot">&lt;-</span> <span class="st">"Returns"</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Vẽ đồ thị</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_viz, <span class="fu">aes</span>(<span class="at">x =</span> Returns)) <span class="sc">+</span></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Lớp 1: Histogram nền</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y =</span> ..density..), <span class="at">bins =</span> <span class="dv">100</span>, <span class="at">fill =</span> <span class="st">"#E6F3FF"</span>, <span class="at">color =</span> <span class="st">"gray70"</span>) <span class="sc">+</span></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Lớp 2: Đường mật độ phân phối</span></span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color =</span> <span class="st">"navy"</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Lớp 3: Đường VaR Lịch sử (Thực tế - Màu Xanh lá)</span></span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="fu">aes</span>(<span class="at">xintercept =</span> VaR_Historical, <span class="at">color =</span> <span class="st">"VaR Lịch sử (Thực tế)"</span>), </span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>             <span class="at">linetype =</span> <span class="st">"solid"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Lớp 4: Đường VaR Tham số (Lý thuyết - Màu Đỏ)</span></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="fu">aes</span>(<span class="at">xintercept =</span> VaR_Parametric, <span class="at">color =</span> <span class="st">"VaR Normal (Lý thuyết)"</span>), </span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>             <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Lớp 5: Mũi tên và chú thích khoảng chênh lệch (Gap)</span></span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ mũi tên nối 2 đường</span></span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> VaR_Parametric, <span class="at">xend =</span> VaR_Historical, </span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> <span class="dv">5</span>, <span class="at">yend =</span> <span class="dv">5</span>, </span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>           <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.3</span>, <span class="st">"cm"</span>)), <span class="at">color =</span> <span class="st">"purple"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Ghi chú thích</span></span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> (VaR_Parametric <span class="sc">+</span> VaR_Historical)<span class="sc">/</span><span class="dv">2</span>, <span class="at">y =</span> <span class="dv">8</span>, </span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Khoảng Rủi ro</span><span class="sc">\n</span><span class="st">bị bỏ sót (Fat Tail)"</span>, </span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">"purple"</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Trang trí biểu đồ</span></span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">name =</span> <span class="st">"Chú thích"</span>, </span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>                     <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"VaR Normal (Lý thuyết)"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"VaR Lịch sử (Thực tế)"</span> <span class="ot">=</span> <span class="st">"darkgreen"</span>)) <span class="sc">+</span></span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="fu">percent_format</span>()) <span class="sc">+</span></span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Minh họa sự thất bại của Phân phối Chuẩn (Normal VaR)"</span>,</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Tại độ tin cậy 99%, mô hình Chuẩn (Đỏ) báo lỗ thấp hơn nhiều so với Thực tế (Xanh).</span><span class="sc">\n</span><span class="st">Khoảng cách màu tím chính là rủi ro đuôi dày."</span>,</span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Lợi suất hàng ngày (VNM)"</span>,</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Mật độ xác suất"</span></span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span></span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><img src="./images/H2.2.png" class="img-fluid"></p>
+<p><strong>Diễn giải kết quả:</strong> Khi chạy đoạn code trên với dữ liệu <code>VNM</code>, bạn sẽ quan sát thấy một kết quả rất điển hình trong quản trị rủi ro:</p>
+<ol type="1">
+<li><strong>VaR Tham số (Normal VaR):</strong> Đường nét đứt màu đỏ. Con số này thường thấp hơn (về giá trị tuyệt đối), tức là nó báo mức lỗ ít nghiêm trọng hơn. Đó là vì phương pháp này giả định phân phối là hình chuông chuẩn, bỏ qua các sự kiện cực đoan (đuôi dày).</li>
+<li><strong>VaR Lịch sử (Historical VaR):</strong> Đường nét liền màu xanh lá. Con số này thường lớn hơn (nằm sâu hơn về bên trái), báo mức lỗ nặng hơn. Tại sao? Vì dữ liệu lịch sử của <code>VNM</code> đã ghi nhận những ngày sụt giảm rất mạnh (ví dụ đợt Covid-19 hay đợt sụt giảm 2022). Phương pháp này “nhớ” được các sự kiện đó.</li>
+<li><strong>Kết luận quan trọng:</strong>
+<ul>
+<li>Nếu bạn dùng <strong>VaR Tham số (Normal)</strong> để báo cáo vốn, bạn có thể đang <strong>đánh giá thấp rủi ro</strong> (Underestimating Risk).</li>
+<li><strong>VaR Lịch sử</strong> trong trường hợp này là một thước đo thận trọng và thực tế hơn, vì nó phản ánh đúng bản chất “đuôi dày” của thị trường Việt Nam.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="mô-hình-hóa-biến-động-volatility-modeling" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="mô-hình-hóa-biến-động-volatility-modeling"><span class="header-section-number">3.3</span> 2.3. Mô hình hóa biến động (Volatility Modeling)</h2>
+<p>Trong các phương pháp tính VaR truyền thống (như chúng ta vừa làm ở mục 2.2), độ lệch chuẩn (<span class="math inline">\(\sigma\)</span>) thường được tính toán dựa trên một bộ dữ liệu lịch sử nên độ lệch chuẩn này không đổi trong suốt giai đoạn dự báo.</p>
+<p>Tuy nhiên, chương 1 đã chỉ ra rằng có sự hiện diện của <strong>“Hiệu ứng cụm biến động”</strong> (Volatility Clustering), nghĩa là thị trường có những giai đoạn bình lặng và những giai đoạn <strong>bão tố</strong> xen kẽ nhau. Nếu dùng một con số <span class="math inline">\(\sigma\)</span> trung bình cho cả hai giai đoạn, chúng ta sẽ:</p>
+<ol type="1">
+<li>Đánh giá quá cao rủi ro trong giai đoạn bình lặng (lãng phí vốn).</li>
+<li>Đánh giá quá thấp rủi ro trong giai đoạn bão tố (nguy cơ phá sản).</li>
+</ol>
+<p>Để khắc phục điều này, chúng ta cần các mô hình thuộc họ <strong>ARCH/GARCH</strong> sẽ được trình như bên dưới đây.</p>
+<section id="mô-hình-garch" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="mô-hình-garch"><span class="header-section-number">3.3.1</span> 2.3.1. Mô hình GARCH</h3>
+<p><strong>Ý tưởng cốt lõi:</strong>Biến động của ngày hôm nay (<span class="math inline">\(\sigma_t^2\)</span>) phụ thuộc vào:</p>
+<ol type="1">
+<li>Biến động dài hạn của thị trường (<span class="math inline">\(\omega\)</span>).</li>
+<li>Thông tin mới nhất hay cú sốc của ngày hôm qua (<span class="math inline">\(\varepsilon_{t-1}^2\)</span> - thành phần ARCH).</li>
+<li>Dự báo biến động của chính ngày hôm qua (<span class="math inline">\(\sigma_{t-1}^2\)</span> - thành phần GARCH, hay “ký ức” của thị trường).</li>
+</ol>
+<p><strong>Mô hình GARCH(1,1) tiêu chuẩn:</strong> Đây là mô hình phổ biến nhất trong tài chính (“The Workhorse of Finance”):</p>
+<p><span class="math display">\[\sigma_t^2 = \omega + \alpha \cdot \varepsilon_{t-1}^2 + \beta \cdot \sigma_{t-1}^2\]</span></p>
+<p>Trong đó:</p>
+<ul>
+<li><span class="math inline">\(\alpha\)</span> (Alpha): Đo lường phản ứng với tin tức mới. <span class="math inline">\(\alpha\)</span> càng lớn, thị trường càng “giật mình” mạnh trước các cú sốc.</li>
+<li><span class="math inline">\(\beta\)</span> (Beta): Đo lường tính bền vững (persistence). <span class="math inline">\(\beta\)</span> càng lớn, các cú sốc càng lâu tan (biến động kéo dài).</li>
+<li>Điều kiện dừng: <span class="math inline">\(\alpha + \beta &lt; 1\)</span>. Tổng <span class="math inline">\((\alpha + \beta)\)</span> càng gần 1, tính bền vững càng cao.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Góc nhìn Nhà quản trị:</strong> “Hãy tưởng tượng GARCH giống như dự báo thời tiết. Nếu hôm qua bão to (biến động lớn), khả năng cao hôm nay biển vẫn còn động. GARCH giúp chúng ta cập nhật mức độ rủi ro hàng ngày. Khi thị trường bắt đầu nổi sóng, GARCH sẽ lập tức nâng mức VaR lên để cảnh báo, thay vì chờ đợi trung bình 100 ngày phản ánh điều đó.”</p>
+</blockquote>
+</section>
+<section id="mô-hình-garch-phi-đối-xứng-asymmetric-garch" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="mô-hình-garch-phi-đối-xứng-asymmetric-garch"><span class="header-section-number">3.3.2</span> 2.3.2. Mô hình GARCH Phi đối xứng (Asymmetric GARCH)</h3>
+<p>Mô hình GARCH(1,1) tiêu chuẩn coi tin tốt và tin xấu có tác động như nhau (đối xứng). Nhưng Chương 1 đã chỉ ra <strong>“Hiệu ứng đòn bẩy”</strong>: Tin xấu thường gây biến động mạnh hơn.</p>
+<p>Để nắm bắt điều này, chúng ta sử dụng các biến thể nâng cao:</p>
+<ul>
+<li><strong>EGARCH (Exponential GARCH):</strong> Mô hình hóa logarit của phương sai, cho phép bắt được các tác động bất đối xứng.</li>
+<li><strong>GJR-GARCH:</strong> Thêm một biến giả (dummy variable) để trọng số hóa các cú sốc âm (tin xấu) nặng hơn các cú sốc dương.</li>
+</ul>
+</section>
+<section id="var-động-dynamic-var" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="var-động-dynamic-var"><span class="header-section-number">3.3.3</span> 2.3.3. VaR Động (Dynamic VaR)</h3>
+<p>Khi đã có chuỗi <span class="math inline">\(\sigma_t\)</span> dự báo từ GARCH, chúng ta có thể tính VaR cho từng ngày trong quá khứ và tương lai:</p>
+<p><span class="math display">\[VaR_{t+1} = \mu_{t+1} + \sigma_{t+1} \cdot z_{\alpha}\]</span></p>
+<p>Kết quả là một đường VaR linh hoạt, “uốn lượn” theo diễn biến thị trường, bám sát các cụm biến động.</p>
+</section>
+<section id="thực-hành-r-xây-dựng-mô-hình-garch-và-var-động" class="level3" data-number="3.3.4">
+<h3 data-number="3.3.4" class="anchored" data-anchor-id="thực-hành-r-xây-dựng-mô-hình-garch-và-var-động"><span class="header-section-number">3.3.4</span> Thực hành R: Xây dựng Mô hình GARCH và VaR Động</h3>
+<p>Chúng ta sẽ sử dụng thư viện <strong><code>rugarch</code></strong> - thư viện mạnh mẽ nhất trong R để phân tích GARCH. Chúng ta vẫn tiếp tục với dữ liệu <strong>VNM ETF</strong>.</p>
+<p><em>(Lưu ý: Bạn có thể cần cài đặt gói này: <code>install.packages("rugarch")</code>)</em></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quantmod)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rugarch) <span class="co"># Thư viện chuyên dụng cho GARCH</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Chuẩn bị dữ liệu (Tiếp tục sử dụng VNM từ phần trước)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Đảm bảo biến 'returns' đã có từ các bước trước</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Nếu chưa có, chạy lại:</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># getSymbols("VNM", src="yahoo", from="2020-01-01", to="2023-12-31")</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># returns &lt;- dailyReturn(VNM, type="log")</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Thiết lập Cấu trúc Mô hình (Model Specification)</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Chúng ta chọn mô hình GARCH(1,1) cơ bản</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Phân phối sai số: 'sstd' (Skewed Student-t) để bắt cả Đuôi dày và Độ lệch</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> <span class="fu">ugarchspec</span>(</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">variance.model =</span> <span class="fu">list</span>(<span class="at">model =</span> <span class="st">"sGARCH"</span>, <span class="at">garchOrder =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean.model =</span> <span class="fu">list</span>(<span class="at">armaOrder =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">include.mean =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">distribution.model =</span> <span class="st">"sstd"</span> </span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Ước lượng mô hình (Fitting)</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>garch_fit <span class="ot">&lt;-</span> <span class="fu">ugarchfit</span>(<span class="at">spec =</span> spec, <span class="at">data =</span> returns)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Xem kết quả ước lượng</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Chú ý các tham số alpha1 và beta1 trong bảng kết quả</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">coef</span>(garch_fit))</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Trích xuất chuỗi biến động (Sigma) và tính VaR Động</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Lấy chuỗi độ lệch chuẩn điều kiện (Conditional Sigma)</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>sigma_t <span class="ot">&lt;-</span> <span class="fu">sigma</span>(garch_fit)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Tính VaR 99% Động</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="co"># VaR_t = Mean + Sigma_t * Quantile(0.01) của phân phối sstd</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="co"># rugarch hỗ trợ tính toán quantile tự động qua hàm 'quantile'</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>var_99_dynamic <span class="ot">&lt;-</span> <span class="fu">quantile</span>(garch_fit, <span class="at">probs =</span> <span class="fl">0.01</span>)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Trực quan hóa</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Tạo dataframe để vẽ</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>df_plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> <span class="fu">index</span>(returns),</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">Returns =</span> <span class="fu">coredata</span>(returns),</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">VaR_Dynamic =</span> <span class="fu">as.numeric</span>(var_99_dynamic)</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(df_plot) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Date"</span>, <span class="st">"Returns"</span>, <span class="st">"VaR_Dynamic"</span>)</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_plot, <span class="fu">aes</span>(<span class="at">x =</span> Date)) <span class="sc">+</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ chuỗi lợi suất (Màu xám)</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> Returns), <span class="at">color =</span> <span class="st">"gray70"</span>, <span class="at">size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ điểm vi phạm (Nơi lỗ thực tế vượt quá VaR)</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">subset</span>(df_plot, Returns <span class="sc">&lt;</span> VaR_Dynamic),</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">y =</span> Returns), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vẽ đường VaR Động (Màu Xanh đậm)</span></span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> VaR_Dynamic), <span class="at">color =</span> <span class="st">"darkblue"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Trang trí</span></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Mô hình VaR Động (GARCH-based VaR)"</span>,</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Đường VaR (Xanh) tự động mở rộng khi thị trường biến động (Covid-19, 2022)</span><span class="sc">\n</span><span class="st">và thu hẹp khi thị trường bình ổn."</span>,</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> <span class="st">"Lợi suất / VaR"</span></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span></span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><img src="./images/H2.3.png" class="img-fluid"></p>
+<p><strong>Diễn giải Code và Kết quả:</strong></p>
+<ol type="1">
+<li><strong><code>ugarchspec</code></strong>: Đây là bước thiết kế bản vẽ cho mô hình. Chúng ta chọn <code>sGARCH</code> (Standard GARCH) và phân phối <code>sstd</code> (Student-t có độ lệch) vì chúng ta biết dữ liệu tài chính có đuôi dày và lệch.</li>
+<li><strong><code>ugarchfit</code></strong>: Máy tính tìm ra bộ tham số (<span class="math inline">\(\omega, \alpha, \beta\)</span>) tối ưu nhất khớp với dữ liệu VNM.</li>
+<li><strong>Kết quả đồ thị</strong>:
+<ul>
+<li><strong>Đường màu xanh (VaR Động):</strong> Khác hẳn với đường thẳng cố định của VaR Tĩnh. Đường này “nhảy múa” theo thị trường.</li>
+<li><strong>Giai đoạn Covid-19 (Đầu 2020):</strong> Đường xanh cắm sâu xuống dưới (VaR tăng vọt) để phản ánh rủi ro cực độ.</li>
+<li><strong>Giai đoạn 2021:</strong> Khi thị trường êm ả, đường xanh co lại gần số 0 hơn.</li>
+<li><strong>Các chấm đỏ:</strong> Là những ngày “vỡ VaR” (VaR Breach). Mặc dù đã dùng mô hình động, thỉnh thoảng thị trường vẫn gây bất ngờ, nhưng số lượng điểm đỏ sẽ ít hơn và được kiểm soát tốt hơn so với mô hình tĩnh.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="tóm-tắt-nội-dung-chương" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="tóm-tắt-nội-dung-chương"><span class="header-section-number">3.4</span> 2.4. Tóm tắt nội dung chương</h2>
+<p>Chương 2 đã trang bị cho bạn những công cụ định lượng quan trọng nhất để đo lường rủi ro thị trường với những nội dung chính sau:</p>
+<ol type="1">
+<li><strong>Từ định tính sang định lượng:</strong> Chúng ta đã chuyển hóa sự lo ngại mơ hồ về rủi ro thành hai con số cụ thể:
+<ul>
+<li><strong>VaR</strong> (Value-at-Risk): Ngưỡng lỗ tối đa với độ tin cậy <span class="math inline">\(\alpha\)</span>. (Ví dụ: “99% chắc chắn không lỗ quá 10 tỷ”).</li>
+<li><strong>ES</strong> (Expected Shortfall): Mức lỗ trung bình nếu thảm họa xảy ra. (Ví dụ: “Nếu vỡ trận, trung bình sẽ lỗ 15 tỷ”).</li>
+</ul></li>
+<li><strong>Ba phương pháp tính VaR:</strong>
+<ul>
+<li><em>Phương pháp tham số</em>: Nhanh, gọn, nhưng dễ sai nếu giả định phân phối chuẩn gặp phải “đuôi dày”.</li>
+<li><em>Phương pháp mô phỏng lịch sử</em>: Thực tế, bắt được đuôi dày, nhưng thụ động (phụ thuộc dữ liệu quá khứ).</li>
+<li><em>Phương pháp mô phỏng monte carlo:</em> Linh hoạt nhất, xử lý được các cấu trúc phức tạp, nhưng tốn kém tài nguyên tính toán.</li>
+</ul></li>
+<li><strong>Sự chuyển dịch từ tĩnh sang Động:</strong> Rủi ro không đứng yên.
+<ul>
+<li>Biến động thị trường có tính chất chia cụm (Volatility Clustering).</li>
+<li>Mô hình <strong>GARCH</strong> giúp dự báo sự biến động (thay đổi) của độ lệch chuẩn theo thời gian (<span class="math inline">\(\sigma_t\)</span>), từ đó tạo ra đường <strong>VaR động</strong> bám sát nhịp đập thị trường.</li>
+</ul></li>
+</ol>
+</section>
+<section id="case-studies" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="case-studies"><span class="header-section-number">3.5</span> 2.5 Case studies</h2>
+<p>Bộ Case Study này được chia làm 2 nhóm: <strong>Nhóm thảo luận</strong> để rèn tư duy quản trị, và <strong>Nhóm thực hành</strong> để rèn kỹ năng mô hình hóa với R.</p>
+<section id="phần-a-case-study-thảo-luận-tư-duy-quản-trị-định-tính" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="phần-a-case-study-thảo-luận-tư-duy-quản-trị-định-tính"><span class="header-section-number">3.5.1</span> PHẦN A: CASE STUDY THẢO LUẬN &amp; TƯ DUY QUẢN TRỊ (ĐỊNH TÍNH)</h3>
+<p><strong>Case 1: “Ngày Thứ Hai Đen Tối” (1987) – Sự sụp đổ của Phân phối Chuẩn</strong> * <strong>Bối cảnh:</strong> Ngày 19/10/1987, chỉ số Dow Jones giảm <strong>22.6%</strong> chỉ trong một phiên. Nếu tính theo độ lệch chuẩn lịch sử lúc đó, đây là một sự kiện <strong>20-Sigma</strong>. * <strong>Vấn đề:</strong> Theo phân phối chuẩn, một sự kiện 20-Sigma có xác suất xảy ra là <span class="math inline">\(1\)</span> trên <span class="math inline">\(10^{50}\)</span> năm (lâu hơn tuổi thọ vũ trụ). Nhưng nó đã xảy ra. * <strong>Câu hỏi thảo luận:</strong> 1. Tại sao các mô hình quản trị rủi ro dựa trên phân phối chuẩn thời đó (như Portfolio Insurance) lại thất bại hoàn toàn? 2. Sự kiện này minh họa cho khái niệm “Đuôi dày” (Fat-tail) như thế nào?</p>
+<p><strong>Case 2: Cuộc chuyển đổi lịch sử - Từ VaR sang ES trong Basel III</strong> * <strong>Bối cảnh:</strong> Sau khủng hoảng 2008, Ủy ban Basel nhận thấy VaR không đủ để đảm bảo an toàn vốn. Trong tài liệu <em>Fundamental Review of the Trading Book (FRTB)</em>, họ yêu cầu các ngân hàng chuyển sang dùng <strong>Expected Shortfall (ES)</strong> với độ tin cậy 97.5%. * <strong>Vấn đề:</strong> Các ngân hàng phàn nàn rằng ES khó tính toán hơn, khó backtest hơn (vì nó là một giá trị trung bình chứ không phải một ngưỡng). * <strong>Câu hỏi thảo luận:</strong> 1. Tại sao Basel lại chấp nhận sự phức tạp để đổi lấy ES? ES khắc phục điểm mù nào của VaR? 2. Tại sao ES được gọi là một “Thước đo rủi ro nhất quán” (Coherent Risk Measure) còn VaR thì không? (Gợi ý: Tính cộng dưới - Sub-additivity).</p>
+<p><strong>Case 3: Giá Dầu Âm (Tháng 4/2020) – Thảm họa của Mô phỏng Lịch sử</strong> * <strong>Bối cảnh:</strong> Ngày 20/04/2020, giá dầu WTI tương lai lần đầu tiên trong lịch sử rớt xuống mức âm (<span class="math inline">\(-37 USD/thùng\)</span>). * <strong>Vấn đề:</strong> Hầu hết các mô hình <strong>Mô phỏng Lịch sử (Historical Simulation)</strong> của các quỹ đầu tư đều lấy dữ liệu 3-5 năm gần nhất. Trong lịch sử đó, chưa bao giờ có giá âm. Do đó, mô hình báo cáo VaR là một con số “bình thường”. * <strong>Câu hỏi thảo luận:</strong> 1. Hạn chế lớn nhất của phương pháp Mô phỏng Lịch sử được bộc lộ ở đây là gì? 2. Nếu bạn là Giám đốc Rủi ro, bạn sẽ điều chỉnh mô hình như thế nào khi gặp một tài sản chưa từng có tiền lệ?</p>
+<p><strong>Case 4: Vụ bê bối “London Whale” (JP Morgan 2012) – Thao túng Mô hình</strong> * <strong>Bối cảnh:</strong> JP Morgan lỗ 6 tỷ USD từ các giao dịch phái sinh. Trước đó, để tránh vi phạm hạn mức rủi ro (Risk Limit), các trader đã yêu cầu bộ phận rủi ro đổi mô hình tính VaR mới. * <strong>Vấn đề:</strong> Mô hình mới giả định độ biến động thấp hơn và tương quan thấp hơn, khiến con số VaR giảm 50% “trên giấy tờ”, trong khi rủi ro thực tế đang tăng vọt. * <strong>Câu hỏi thảo luận:</strong> 1. VaR có khách quan không hay phụ thuộc vào người thiết lập? 2. Vai trò của bộ phận “Thẩm định Mô hình” (Model Validation) độc lập quan trọng như thế nào trong trường hợp này?</p>
+<hr>
+</section>
+<section id="phần-b-case-study-thực-hành-với-r-định-lượng" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="phần-b-case-study-thực-hành-với-r-định-lượng"><span class="header-section-number">3.5.2</span> PHẦN B: CASE STUDY THỰC HÀNH VỚI R (ĐỊNH LƯỢNG)</h3>
+<p><strong>Case 5: “Cuộc chiến các Mô hình” trên thị trường Việt Nam</strong> * <strong>Dữ liệu:</strong> Tải dữ liệu <code>VNM</code> (VanEck Vietnam ETF) 5 năm gần nhất. * <strong>Nhiệm vụ:</strong> 1. Tính VaR 99% theo 3 phương pháp: Normal, Student-t (với <span class="math inline">\(\nu\)</span> ước lượng), và Historical. 2. So sánh kết quả: Phương pháp nào cho VaR lớn nhất (thận trọng nhất)? Phương pháp nào cho VaR nhỏ nhất? 3. <strong>Gợi ý:</strong> Sử dụng code so sánh đã học, thêm phần tính Student-t VaR (tham số).</p>
+<p><strong>Case 6: Bitcoin và Thách thức Đuôi dày (Fat-tail Challenge)</strong> * <strong>Dữ liệu:</strong> Tải dữ liệu Bitcoin (<code>BTC-USD</code>). * <strong>Nhiệm vụ:</strong> 1. Vẽ biểu đồ Q-Q Plot (Quantile-Quantile) cho lợi suất Bitcoin so với phân phối chuẩn. 2. Quan sát phần đuôi: Các điểm dữ liệu thực tế lệch khỏi đường thẳng chuẩn như thế nào? 3. Tính Kurtosis. Nếu Kurtosis &gt; 3, hãy thử khớp (fit) dữ liệu với Phân phối Student-t để tìm bậc tự do <span class="math inline">\(\nu\)</span> tối ưu.</p>
+<p><strong>Case 7: Dự báo Bão – GARCH trong đại dịch Covid-19</strong> * <strong>Dữ liệu:</strong> Chỉ số S&amp;P 500 (<code>^GSPC</code>) giai đoạn 2019-2021. * <strong>Nhiệm vụ:</strong> 1. Dùng phương pháp cửa sổ trượt (Rolling Window) 30 ngày để tính độ lệch chuẩn (<span class="math inline">\(\sigma\)</span>). 2. Dùng mô hình GARCH(1,1) để dự báo độ lệch chuẩn (<span class="math inline">\(\sigma_t\)</span>). 3. Vẽ hai đường <span class="math inline">\(\sigma\)</span> này lên cùng đồ thị. 4. <strong>Câu hỏi:</strong> Vào tháng 3/2020 (khi thị trường sập), mô hình nào phản ứng nhanh hơn với sự gia tăng đột ngột của rủi ro?</p>
+<p><strong>Case 8: Hiệu ứng Đòn bẩy – Tại sao thị trường “Đi thang máy”?</strong> * <strong>Dữ liệu:</strong> Một cổ phiếu công nghệ biến động mạnh (ví dụ: Tesla - <code>TSLA</code> hoặc FPT). * <strong>Nhiệm vụ:</strong> 1. Chạy mô hình <strong>Standard GARCH (sGARCH)</strong>. 2. Chạy mô hình <strong>Exponential GARCH (eGARCH)</strong> hoặc <strong>GJR-GARCH</strong>. 3. So sánh chỉ số thông tin (AIC/BIC) xem mô hình nào tốt hơn. 4. Xem xét hệ số đòn bẩy (<span class="math inline">\(\gamma\)</span> trong GJR hoặc <span class="math inline">\(\alpha\)</span> trong eGARCH). Nếu nó có ý nghĩa thống kê, hãy giải thích tác động của tin xấu đến biến động.</p>
+<p><strong>Case 9: Đa dạng hóa Danh mục – 1+1 &lt; 2</strong> * <strong>Dữ liệu:</strong> Hai tài sản có tương quan thấp hoặc âm (Ví dụ: Cổ phiếu Công nghệ <code>XLK</code> và Vàng <code>GLD</code>). * <strong>Nhiệm vụ:</strong> 1. Tính VaR 95% riêng lẻ cho từng tài sản. 2. Tạo một danh mục 50/50. Tính VaR 95% cho danh mục này. 3. Kiểm chứng tính chất: <span class="math inline">\(VaR_{port} &lt; VaR_{XLK} + VaR_{GLD}\)</span>. 4. Lượng hóa “Lợi ích đa dạng hóa” bằng tiền.</p>
+<p><strong>Case 10: Backtesting – Kiểm tra sự trung thực của Mô hình</strong> * <strong>Dữ liệu:</strong> VN-Index hoặc VNM ETF (2 năm gần nhất). * <strong>Nhiệm vụ:</strong> 1. Xây dựng mô hình VaR Động (GARCH) với độ tin cậy 95%. 2. Đếm số ngày mà khoản lỗ thực tế vượt quá VaR dự báo (Số lần vi phạm). 3. Tính tỷ lệ vi phạm (Failure Rate). 4. <strong>Đánh giá:</strong> Nếu tỷ lệ này xấp xỉ 5%, mô hình tốt. Nếu &gt; 7% hoặc &lt; 3%, mô hình có vấn đề gì? (Gợi ý: Dùng <code>Kupiec Test</code> trong thư viện <code>rugarch</code> để có kết luận thống kê).</p>
+</section>
+</section>
+<section id="bài-tập-chương-2" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="bài-tập-chương-2"><span class="header-section-number">3.6</span> 2.6. Bài tập Chương 2</h2>
+<section id="phần-a-trắc-nghiệm-lý-thuyết-15-câu" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="phần-a-trắc-nghiệm-lý-thuyết-15-câu"><span class="header-section-number">3.6.1</span> Phần A: Trắc nghiệm &amp; Lý thuyết (15 câu)</h3>
+<p><strong>I. Trắc nghiệm (Chọn đáp án đúng nhất)</strong></p>
+<ol type="1">
+<li><strong>Ý nghĩa của VaR:</strong> Một danh mục có <span class="math inline">\(VaR(1 \text{ ngày}, 99\%) = \$1 \text{ triệu}\)</span>. Điều này có nghĩa là:
+<ol type="a">
+<li>Chúng ta chắc chắn sẽ lỗ 1 triệu đô la vào ngày mai.</li>
+<li>Khoản lỗ tối đa vào ngày mai là 1 triệu đô la.</li>
+<li>Có 99% xác suất khoản lỗ ngày mai sẽ không vượt quá 1 triệu đô la.</li>
+<li>Có 1% xác suất khoản lỗ ngày mai sẽ nhỏ hơn 1 triệu đô la.</li>
+</ol></li>
+<li><strong>So sánh VaR và ES:</strong> Tại sao Ủy ban Basel (Basel III) lại chuyển từ VaR sang Expected Shortfall (ES)?
+<ol type="a">
+<li>Vì ES dễ tính toán hơn.</li>
+<li>Vì ES phản ánh được mức độ nghiêm trọng của rủi ro đuôi (Tail Risk) và có tính chất cộng dưới (Sub-additivity).</li>
+<li>Vì VaR luôn đánh giá quá cao rủi ro.</li>
+<li>Vì ES không phụ thuộc vào giả định phân phối.</li>
+</ol></li>
+<li><strong>Phương pháp Tham số:</strong> Điểm yếu lớn nhất của việc tính VaR bằng phương pháp Tham số với giả định Phân phối Chuẩn (Normal Distribution) là gì?
+<ol type="a">
+<li>Tốn nhiều thời gian tính toán.</li>
+<li>Không thể áp dụng cho danh mục nhiều tài sản.</li>
+<li>Đánh giá thấp rủi ro khi thị trường có phân phối đuôi dày (Fat-tail).</li>
+<li>Luôn cho kết quả cao hơn phương pháp Lịch sử.</li>
+</ol></li>
+<li><strong>Mô phỏng Lịch sử:</strong> Để tính VaR 95% bằng phương pháp Mô phỏng Lịch sử với 500 ngày dữ liệu, bạn cần lấy giá trị lỗ lớn thứ bao nhiêu trong chuỗi dữ liệu đã sắp xếp?
+<ol type="a">
+<li>Thứ 5.</li>
+<li>Thứ 25.</li>
+<li>Thứ 50.</li>
+<li>Thứ 95.</li>
+</ol></li>
+<li><strong>GARCH:</strong> Trong mô hình GARCH(1,1): <span class="math inline">\(\sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2\)</span>, tham số <span class="math inline">\(\beta\)</span> đại diện cho điều gì?
+<ol type="a">
+<li>Mức biến động dài hạn.</li>
+<li>Phản ứng tức thời với tin tức mới (cú sốc).</li>
+<li>Tính bền vững (Persistence) của biến động (trí nhớ của thị trường).</li>
+<li>Lợi suất kỳ vọng.</li>
+</ol></li>
+</ol>
+<p><strong>II. Tự luận ngắn</strong></p>
+<ol start="6" type="1">
+<li>Hãy giải thích sự khác biệt giữa <strong>VaR Tương đối</strong> và <strong>VaR Tuyệt đối</strong>. Khi nào thì nhà quản trị nên quan tâm đến số tuyệt đối hơn?</li>
+<li>Tại sao việc cộng tổng VaR của từng cổ phiếu lại (<span class="math inline">\(VaR_A + VaR_B\)</span>) thường không bằng VaR của cả danh mục (<span class="math inline">\(VaR_{A+B}\)</span>)? Điều kiện nào để dấu bằng xảy ra?</li>
+<li><strong>Hiệu ứng Đòn bẩy (Leverage Effect)</strong> trong biến động là gì? Mô hình GARCH tiêu chuẩn có bắt được hiệu ứng này không? Nếu không, cần dùng mô hình nào?</li>
+<li>Nếu bạn sử dụng Phân phối Student’s t để tính VaR tham số, tại sao bạn cần nhân với một “Hệ số điều chỉnh” (Scaling Factor)?</li>
+<li>Trong bối cảnh đại dịch Covid-19 vừa qua, phương pháp tính VaR nào (Tham số, Lịch sử, Monte Carlo) bộc lộ điểm yếu lớn nhất? Tại sao?</li>
+</ol>
+<hr>
+</section>
+<section id="phần-b-bài-tập-tính-toán-thủ-công-5-bài" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="phần-b-bài-tập-tính-toán-thủ-công-5-bài"><span class="header-section-number">3.6.2</span> Phần B: Bài tập Tính toán Thủ công (5 bài)</h3>
+<p><em>Yêu cầu: Trình bày các bước tính toán chi tiết.</em></p>
+<p><strong>Bài 1: VaR Cổ phiếu đơn lẻ</strong> Bạn nắm giữ 10,000 cổ phiếu XYZ với giá thị trường hiện tại là 50,000 VNĐ/cổ phiếu. - Độ biến động ngày (<span class="math inline">\(\sigma\)</span>) của XYZ là 1.5%. - Giả định phân phối chuẩn và lợi suất trung bình bằng 0. - <strong>Tính:</strong> VaR Tuyệt đối (số tiền) cho ngày mai với độ tin cậy 95% (<span class="math inline">\(z_{0.95} \approx -1.645\)</span>) và 99% (<span class="math inline">\(z_{0.99} \approx -2.326\)</span>).</p>
+<p><strong>Bài 2: Expected Shortfall (ES)</strong> Tiếp tục với cổ phiếu XYZ ở Bài 1. - <strong>Tính:</strong> Mức lỗ kỳ vọng (ES) Tuyệt đối 1 ngày với độ tin cậy 95%. - <em>Biết rằng:</em> Giá trị hàm mật độ chuẩn <span class="math inline">\(\phi(-1.645) \approx 0.103\)</span>.</p>
+<p><strong>Bài 3: VaR Danh mục 2 Tài sản</strong> Một danh mục gồm 50% vốn vào Cổ phiếu A (<span class="math inline">\(\sigma_A = 2\%\)</span>) và 50% vốn vào Cổ phiếu B (<span class="math inline">\(\sigma_B = 3\%\)</span>). - <strong>Trường hợp 1:</strong> Tương quan <span class="math inline">\(\rho_{AB} = 1\)</span>. Tính độ lệch chuẩn danh mục. - <strong>Trường hợp 2:</strong> Tương quan <span class="math inline">\(\rho_{AB} = 0.2\)</span>. Tính độ lệch chuẩn danh mục. - <strong>Câu hỏi:</strong> Tính VaR Tương đối (95%) cho cả 2 trường hợp và so sánh lợi ích đa dạng hóa.</p>
+<p><strong>Bài 4: Mô phỏng Lịch sử (Mini version)</strong> Cho chuỗi 10 lợi suất ngày gần nhất của một tài sản (đã sắp xếp từ thấp đến cao): <code>-4.5%, -3.2%, -2.1%, -1.0%, -0.5%, 0.2%, 0.8%, 1.1%, 1.5%, 2.0%</code> - <strong>Tính:</strong> VaR Tương đối với độ tin cậy <strong>80%</strong> và <strong>90%</strong>.</p>
+<p><strong>Bài 5: Quy đổi thời gian (Scaling Time)</strong> Bạn đã tính được VaR 1 ngày của danh mục là 1 tỷ VNĐ. - Giả định biến động theo quy luật căn bậc hai của thời gian (Square-root-of-time rule). - <strong>Tính:</strong> VaR 10 ngày (VaR dùng cho tính vốn theo Basel).</p>
+<hr>
+</section>
+<section id="phần-c-bài-tập-thực-hành-với-r-10-bài" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="phần-c-bài-tập-thực-hành-với-r-10-bài"><span class="header-section-number">3.6.3</span> Phần C: Bài tập Thực hành với R (10 bài)</h3>
+<p><strong>Dữ liệu:</strong> Sử dụng dữ liệu mã <strong><code>FPT.VN</code></strong> (Công ty FPT) từ Yahoo Finance, giai đoạn từ <strong>01/01/2018 đến nay</strong>.</p>
+<p><strong>Yêu cầu chung:</strong> Viết script R, sử dụng các thư viện <code>quantmod</code>, <code>PerformanceAnalytics</code>, <code>rugarch</code>, <code>ggplot2</code>.</p>
+<p><strong>Nhóm 1: Tính toán VaR/ES Tĩnh</strong></p>
+<ol type="1">
+<li><strong>Tải và Xử lý:</strong> Tải dữ liệu giá điều chỉnh của <code>FPT.VN</code>. Tính chuỗi lợi suất logarit ngày.</li>
+<li><strong>Thống kê mô tả:</strong> Vẽ Histogram lợi suất FPT và đường cong phân phối chuẩn tương ứng. Nhận xét về độ nhọn (Kurtosis) và đuôi của phân phối.</li>
+<li><strong>So sánh 3 phương pháp:</strong>
+<ul>
+<li>Tính VaR 99% theo phương pháp Tham số (Normal).</li>
+<li>Tính VaR 99% theo phương pháp Lịch sử.</li>
+<li>Tính VaR 99% theo phương pháp Monte Carlo (10,000 lần mô phỏng).</li>
+<li><em>So sánh:</em> Phương pháp nào cho kết quả rủi ro cao nhất?</li>
+</ul></li>
+<li><strong>Tính ES:</strong> Sử dụng hàm <code>ETL()</code> trong <code>PerformanceAnalytics</code> để tính ES 99% (Historical ES). So sánh nó với con số VaR 99% Lịch sử vừa tính. Chênh lệch là bao nhiêu?</li>
+</ol>
+<p><strong>Nhóm 2: Mô hình hóa Biến động (GARCH)</strong></p>
+<ol start="5" type="1">
+<li><strong>Kiểm tra hiệu ứng ARCH:</strong> Bình phương chuỗi lợi suất của FPT (<span class="math inline">\(R^2\)</span>). Vẽ biểu đồ ACF của chuỗi bình phương này. Bạn có thấy sự tự tương quan không? (Đây là dấu hiệu của cụm biến động).</li>
+<li><strong>GARCH Cơ bản:</strong> Dùng <code>rugarch</code> để ước lượng mô hình <strong>GARCH(1,1)</strong> với phân phối chuẩn (<code>norm</code>). In ra các tham số <span class="math inline">\(\alpha\)</span> và <span class="math inline">\(\beta\)</span>. Tổng <span class="math inline">\(\alpha + \beta\)</span> bằng bao nhiêu? Nó nói lên điều gì về tính bền vững của biến động FPT?</li>
+<li><strong>GARCH Nâng cao:</strong> Ước lượng lại mô hình GARCH(1,1) nhưng đổi phân phối sai số sang <strong>Student-t có độ lệch (<code>sstd</code>)</strong>. So sánh chỉ số AIC/BIC với mô hình ở câu 6. Mô hình nào tốt hơn?</li>
+<li><strong>Dynamic VaR Plot:</strong> Trích xuất chuỗi <span class="math inline">\(\sigma_t\)</span> từ mô hình tốt nhất (ở câu 7). Tính chuỗi VaR 99% động. Vẽ đồ thị so sánh Lợi suất thực tế và đường VaR động theo thời gian.</li>
+<li><strong>Hiệu ứng Đòn bẩy:</strong> Chạy mô hình <strong>EGARCH(1,1)</strong> hoặc <strong>GJR-GARCH(1,1)</strong> cho FPT. Kiểm tra xem các hệ số đòn bẩy có ý nghĩa thống kê không? Tin xấu ảnh hưởng đến biến động FPT như thế nào so với tin tốt?</li>
+</ol>
+<p><strong>Nhóm 3: Backtesting (Kiểm định sau)</strong></p>
+<ol start="10" type="1">
+<li><strong>Kupiec Test:</strong> Sử dụng mô hình VaR Động (GARCH) ở câu 8.
+<ul>
+<li>Đếm số lần thực tế giá FPT giảm sâu hơn mức VaR dự báo (Exceptions).</li>
+<li>Tính tỷ lệ vi phạm (Failure Rate).</li>
+<li>Dùng hàm <code>VaRTest</code> trong <code>rugarch</code> để kiểm định xem mô hình có đạt yêu cầu với độ tin cậy 99% không?</li>
+</ul></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chuong01.html" class="pagination-link" aria-label="Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài chính</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

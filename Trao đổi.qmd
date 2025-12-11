@@ -1,0 +1,153 @@
+---
+title: "trao đổi"
+editor: visual
+---
+
+### **GIÁO TRÌNH: MÔ HÌNH ĐỊNH LƯỢNG RỦI RO TÀI CHÍNH (ĐỀ CƯƠNG CHI TIẾT)**
+
+#### **Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro**
+
+*   **1.1. Khái niệm và Bối cảnh Quản trị Rủi ro**
+    *   1.1.1. Định nghĩa và Phân loại Rủi ro (Thị trường, Tín dụng, Hoạt động, Thanh khoản, Pháp lý, Mô hình)
+    *   1.1.2. Quy trình Quản trị Rủi ro 5 bước và Khẩu vị Rủi ro (Risk Appetite)
+    *   1.1.3. Khung pháp lý Quốc tế: Sự phát triển từ Basel I đến Basel III
+*   **1.2. Các Công cụ Thống kê cho Phân tích Rủi ro**
+    *   1.2.1. Các thước đo rủi ro cơ bản (Độ lệch chuẩn, Độ lệch - Skewness, Độ nhọn - Kurtosis)
+    *   1.2.2. Các phân phối xác suất trong tài chính (Normal, Student's t, Generalized Error Distribution - GED)
+    *   1.2.3. Nguyên lý Ước lượng Hợp lý Tối đa (Maximum Likelihood Estimation - MLE)
+*   **1.3. Phân tích Dữ liệu và Chuỗi thời gian Tài chính**
+    *   1.3.1. Các "Sự thật cách điệu" (Stylized Facts) của chuỗi lợi suất (Đuôi dày, Cụm biến động)
+    *   1.3.2. Tính dừng (Stationarity) và Kiểm định Nghiệm đơn vị (ADF Test)
+    *   1.3.3. Tự tương quan (Hàm ACF và PACF)
+    *   1.3.4. Giới thiệu mô hình chuỗi thời gian tuyến tính (ARMA/ARIMA)
+*   **1.4. Tổng quan về Công cụ Phái sinh và vai trò trong Quản trị Rủi ro**
+*   **1.5. Tóm tắt nội dung chương**
+*   **1.6. Case Studies (6 trường hợp)**
+    1.  *Phân tích sự sụp đổ của Lehman Brothers qua lăng kính phân loại rủi ro.*
+    2.  *Lộ trình áp dụng Basel II tại một ngân hàng thương mại Việt Nam.*
+    3.  *Kiểm tra đặc tính "đuôi dày" và "cụm biến động" của chỉ số VN-Index.*
+    4.  *So sánh mức độ phù hợp của phân phối Normal và Student's t cho lợi suất cổ phiếu FPT.*
+    5.  *Phân tích tính dừng của chuỗi giá vàng SJC và chuỗi lợi suất của nó.*
+    6.  *Minh họa ước lượng tham số của phân phối Normal bằng MLE trong R.*
+*   **1.7. Bài tập (20 bài)**
+    *   *Bài tập lý thuyết:* Câu hỏi về định nghĩa, so sánh các loại rủi ro, 3 trụ cột Basel, ý nghĩa của các tham số thống kê.
+    *   *Bài tập thực hành R:* Tải dữ liệu, tính toán lợi suất, tính các thước đo thống kê, vẽ biểu đồ, thực hiện kiểm định ADF.
+
+---
+
+#### **Chương 2: Mô hình hóa Rủi ro Thị trường**
+
+*   **2.1. Các Thước đo Rủi ro Cốt lõi**
+    *   2.1.1. Lý thuyết Danh mục Markowitz: Phương pháp Trung bình - Phương sai
+    *   2.1.2. Mô hình Giá trị Rủi ro (VaR): Định nghĩa, các tham số (độ tin cậy, chu kỳ nắm giữ), và diễn giải.
+    *   2.1.3. Mô hình Tổn thất Kỳ vọng (ES): Định nghĩa, ưu điểm so với VaR, và khái niệm Thước đo Rủi ro Nhất quán.
+*   **2.2. Các Phương pháp Tính toán VaR và ES**
+    *   2.2.1. Phương pháp Tham số (Variance-Covariance): VaR cho một tài sản và danh mục đa tài sản.
+    *   2.2.2. Phương pháp Mô phỏng Lịch sử: Cách tiếp cận cơ bản, các biến thể (Weighted, Filtered).
+    *   2.2.3. Phương pháp Mô phỏng Monte Carlo: Quy trình, ưu và nhược điểm.
+*   **2.3. Mô hình hóa Sự biến động (Volatility Modeling)**
+    *   2.3.1. Mô hình ARCH: Đặc tả và hạn chế.
+    *   2.3.2. Mô hình GARCH và các biến thể (EGARCH, GJR-GARCH để mô hình hóa hiệu ứng đòn bẩy).
+    *   2.3.3. Ứng dụng GARCH trong tính toán VaR động (1-day ahead VaR forecast).
+*   **2.4. Tóm tắt nội dung chương**
+*   **2.5. Case Studies (6 trường hợp)**
+    1.  *Xây dựng đường biên hiệu quả cho danh mục gồm 3 cổ phiếu VN30.*
+    2.  *So sánh kết quả VaR 99% tính bằng 3 phương pháp cho cổ phiếu VCB.*
+    3.  *Ứng dụng mô phỏng lịch sử có trọng số (weighted historical simulation) để cải thiện VaR.*
+    4.  *Sử dụng mô phỏng Monte Carlo để tính VaR cho một quyền chọn mua cổ phiếu.*
+    5.  *Khớp mô hình GARCH(1,1) cho chuỗi lợi suất VN-Index và diễn giải các hệ số.*
+    6.  *So sánh VaR động từ GARCH với VaR tĩnh trong giai đoạn thị trường biến động.*
+*   **2.6. Bài tập (20 bài)**
+    *   *Bài tập lý thuyết:* So sánh 3 phương pháp tính VaR, giải thích hạn chế của VaR, diễn giải ý nghĩa hệ số GARCH.
+    *   *Bài tập thực hành R:* Tính VaR và ES bằng 3 phương pháp, xây dựng danh mục tối ưu, khớp và dự báo từ mô hình GARCH.
+
+---
+
+#### **Chương 3: Mô hình hóa Rủi ro Tín dụng**
+
+*   **3.1. Các Thành phần và Thước đo Nền tảng**
+    *   3.1.1. Xác suất Vỡ nợ (PD), Tỷ lệ Tổn thất khi Vỡ nợ (LGD), Dư nợ tại thời điểm Vỡ nợ (EAD).
+    *   3.1.2. Tổn thất Kỳ vọng (EL) và Tổn thất Bất thường (UL).
+*   **3.2. Các Mô hình Chấm điểm Tín dụng (Credit Scoring)**
+    *   3.2.1. Hệ thống Xếp hạng Tín nhiệm (Credit Rating) của các tổ chức quốc tế.
+    *   3.2.2. Mô hình Phân tích Phân biệt: Mô hình Điểm số Z-Altman.
+    *   3.2.3. Mô hình Hồi quy xác suất: Mô hình Logistic và Probit.
+    *   3.2.4. Đánh giá hiệu quả mô hình phân loại: Đường cong ROC, chỉ số AUC, hệ số Gini.
+*   **3.3. Các Trường phái Mô hình Định giá Rủi ro Vỡ nợ**
+    *   3.3.1. Mô hình Cấu trúc (Structural Model): Mô hình Merton và Khoảng cách đến Vỡ nợ.
+    *   3.3.2. Giới thiệu Mô hình Rút gọn (Reduced-form Model).
+*   **3.4. Rủi ro Tín dụng Danh mục**
+    *   3.4.1. Tương quan Vỡ nợ (Default Correlation) và thách thức trong mô hình hóa.
+    *   3.4.2. Giới thiệu khái niệm Credit VaR.
+*   **3.5. Tóm tắt nội dung chương**
+*   **3.6. Case Studies (5 trường hợp)**
+    1.  *Tính điểm Z-Score cho một công ty niêm yết đang gặp khó khăn (ví dụ: HAGL) và diễn giải.*
+    2.  *Xây dựng một mô hình Logistic đơn giản để dự báo vỡ nợ thẻ tín dụng trên bộ dữ liệu mẫu.*
+    3.  *Vẽ và so sánh đường cong ROC của hai mô hình chấm điểm khác nhau.*
+    4.  *Ứng dụng mô hình Merton để ước tính xác suất vỡ nợ cho một ngân hàng lớn.*
+    5.  *Phân tích cách tính tổn thất kỳ vọng (EL) cho một danh mục cho vay doanh nghiệp nhỏ.*
+*   **3.7. Bài tập (15 bài)**
+    *   *Bài tập lý thuyết:* Phân biệt EL và UL, so sánh mô hình cấu trúc và mô hình rút gọn, giải thích chỉ số AUC.
+    *   *Bài tập thực hành R:* Áp dụng Z-score, xây dựng và đánh giá mô hình Logistic, tính toán khoảng cách đến vỡ nợ.
+
+---
+
+#### **Chương 4: Rủi ro Hoạt động, Thanh khoản và Xác thực Mô hình**
+
+*   **4.1. Đo lường Rủi ro Hoạt động**
+    *   4.1.1. Các phương pháp tiếp cận theo Basel (BIA, SA, AMA).
+    *   4.1.2. Phương pháp Phân phối Tổn thất (LDA): Mô hình hóa Tần suất và Mức độ nghiêm trọng.
+*   **4.2. Mô hình hóa Rủi ro Thanh khoản**
+    *   4.2.1. Các thước đo và chỉ số thanh khoản.
+    *   4.2.2. VaR điều chỉnh theo thanh khoản (Liquidity-Adjusted VaR - L-VaR).
+*   **4.3. Hậu kiểm (Backtesting) Mô hình VaR**
+    *   4.3.1. Khung phân loại Basel (Vùng xanh, vàng, đỏ).
+    *   4.3.2. Kiểm định Tỷ lệ Thất bại không điều kiện (Kupiec's POF Test).
+    *   4.3.3. Kiểm định tính độc lập có điều kiện (Christoffersen's Test).
+*   **4.4. Kiểm định Sức chịu đựng (Stress Testing)**
+    *   4.4.1. Phân tích Kịch bản và các loại hình Stress Testing.
+    *   4.4.2. Kiểm định Sức chịu đựng Ngược (Reverse Stress Testing).
+*   **4.5. Tóm tắt nội dung chương**
+*   **4.6. Case Studies (5 trường hợp)**
+    1.  *Phân tích sự kiện gian lận của Nick Leeson tại Barings Bank dưới góc độ rủi ro hoạt động.*
+    2.  *Tính toán L-VaR cho một cổ phiếu kém thanh khoản và so sánh với VaR thông thường.*
+    3.  *Thực hiện hậu kiểm Kupiec's Test cho mô hình VaR 95% của VN-Index.*
+    4.  *Phân tích một trường hợp mà kiểm định Kupiec đạt nhưng kiểm định Christoffersen thất bại.*
+    5.  *Thiết kế một kịch bản stress test dựa trên sự kiện Covid-19 và áp dụng lên một danh mục.*
+*   **4.7. Bài tập (15 bài)**
+    *   *Bài tập lý thuyết:* Phân biệt các phương pháp đo lường rủi ro hoạt động, giải thích giả thuyết H0 của các kiểm định hậu kiểm.
+    *   *Bài tập thực hành R:* Lập trình và thực hiện Kupiec's test, Christoffersen's test, tính L-VaR.
+
+---
+
+#### **Chương 5: Thực hành và các Chủ đề Nâng cao**
+
+*   **5.1. Case Study Tổng hợp: Phân tích Rủi ro Toàn diện cho Danh mục Đầu tư tại Việt Nam**
+    *   5.1.1. Bối cảnh, lựa chọn tài sản và xây dựng danh mục.
+    *   5.1.2. Phân tích các đặc tính dữ liệu thực nghiệm.
+    *   5.1.3. Áp dụng các mô hình VaR/ES, GARCH để lượng hóa rủi ro thị trường.
+    *   5.1.4. Thực hiện Hậu kiểm và Stress Testing cho danh mục.
+    *   5.1.5. Trực quan hóa và báo cáo kết quả rủi ro.
+*   **5.2. (Nâng cao) Giới thiệu Machine Learning trong Quản trị Rủi ro**
+    *   5.2.1. Ứng dụng trong Chấm điểm Tín dụng (So sánh Logistic Regression với Cây quyết định, Random Forest).
+    *   5.2.2. Các ứng dụng khác (Phát hiện gian lận, dự báo biến động).
+*   **5.3. (Nâng cao) Rủi ro Mô hình và Quản trị Rủi ro Doanh nghiệp (ERM)**
+    *   5.3.1. Khung quản trị và quy trình xác thực mô hình (Model Validation).
+    *   5.3.2. Tổng quan về ERM, Văn hóa Rủi ro và Rủi ro Hệ thống.
+*   **5.4. Tóm tắt nội dung chương**
+*   **5.5. Case Studies (5 trường hợp)**
+    *   *(Case study 5.1 là trọng tâm chính của chương này)*
+    1.  *So sánh hiệu quả của Random Forest và Logistic Regression trong một bài toán chấm điểm tín dụng.*
+    2.  *Phân tích rủi ro mô hình trong việc định giá quyền chọn (Mô hình Black-Scholes).*
+    3.  *Nghiên cứu khung ERM tại một tập đoàn lớn của Việt Nam (ví dụ: FPT).*
+    4.  *Thảo luận về Rủi ro Hệ thống trong cuộc khủng hoảng tài chính 2008.*
+*   **5.6. Bài tập (15 bài)**
+    *   *Bài tập lý thuyết:* Các câu hỏi mở về ứng dụng ML, vai trò của ERM, rủi ro mô hình.
+    *   *Bài tập thực hành R:* Sửa đổi và mở rộng Case Study tổng hợp, thử nghiệm một mô hình Cây quyết định đơn giản.
+
+---
+
+#### **Phụ lục**
+*   **A:** Hướng dẫn Cài đặt và Sử dụng R/RStudio cho Phân tích Tài chính.
+*   **B:** Ôn tập các khái niệm Toán và Xác suất Thống kê.
+*   **C:** Hướng dẫn giải một số bài tập R tiêu biểu.
