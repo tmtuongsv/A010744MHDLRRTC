@@ -4,7 +4,7 @@ title: "Chương 1: Nền tảng Định lượng và Tổng quan Rủi ro Tài 
 
 **Mục tiêu chương**
 
-Sau khi hoàn thành chương này, người học có thể:
+Sau khi hoàn thành chương này, người học có thể:ccc
 
 -   **Định nghĩa và phân biệt** được các loại rủi ro tài chính và phi tài chính phổ biến.
 -   **Trình bày** được quy trình 5 bước cơ bản trong quy trình quản trị rủi ro.
