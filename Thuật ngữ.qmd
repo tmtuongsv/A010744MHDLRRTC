@@ -1,0 +1,87 @@
+---
+title: "Thuật ngữ"
+---
+
+## Chương 1
+
+| Thuật ngữ Tiếng Anh | Thuật ngữ Tiếng Việt |
+| :--- | :--- |
+| **Financial Risk** | Rủi ro tài chính |
+| **Systematic Risk** | Rủi ro hệ thống (Rủi ro thị trường chung) |
+| **Unsystematic / Idiosyncratic Risk** | Rủi ro phi hệ thống (Rủi ro đặc thù) |
+| **Risk Appetite** | Khẩu vị rủi ro |
+| **Risk Tolerance** | Mức độ chấp nhận rủi ro (Ngưỡng rủi ro) |
+| **Basel Accords (I, II, III)** | Hiệp ước vốn Basel |
+| **Three Pillars** | Ba trụ cột (của Basel II) |
+| **Mean / Expected Value** | Giá trị trung bình / Kỳ vọng |
+| **Variance** | Phương sai |
+| **Standard Deviation (Volatility)** | Độ lệch chuẩn (Độ biến động) |
+| **Skewness** | Độ lệch (của phân phối) |
+| **Kurtosis** | Độ nhọn (của phân phối) |
+| **Heavy-tail / Fat-tail** | Phân phối đuôi dày |
+| **Leptokurtic** | Phân phối nhọn (và đuôi dày) |
+| **Normal Distribution** | Phân phối Chuẩn (Phân phối Gauss) |
+| **Student’s t-distribution** | Phân phối Student (t) |
+| **Time Series** | Chuỗi thời gian |
+| **Stationarity** | Tính dừng |
+| **Stylized Facts** | Các đặc tính phổ biến (của dữ liệu tài chính) |
+| **Volatility Clustering** | Hiệu ứng cụm biến động |
+| **Leverage Effect** | Hiệu ứng đòn bẩy (trong biến động) |
+| **Autocorrelation (ACF)** | Tự tương quan |
+| **Hedging** | Phòng vệ rủi ro |
+| **Derivatives** | Công cụ phái sinh |
+
+
+## Chương 2
+
+| Thuật ngữ Tiếng Anh | Thuật ngữ Tiếng Việt |
+| :--- | :--- |
+| **Market Risk** | Rủi ro thị trường |
+| **Value-at-Risk (VaR)** | Giá trị chịu rủi ro |
+| **Expected Shortfall (ES)** | Mức lỗ kỳ vọng (hoặc Thiếu hụt kỳ vọng) |
+| **Conditional VaR (CVaR)** | VaR có điều kiện (tên gọi khác của ES) |
+| **Confidence Level** | Độ tin cậy (ví dụ: 95%, 99%) |
+| **Parametric Method** | Phương pháp Tham số |
+| **Variance-Covariance Method** | Phương pháp Phương sai - Hiệp phương sai |
+| **Historical Simulation** | Mô phỏng lịch sử |
+| **Monte Carlo Simulation** | Mô phỏng Monte Carlo |
+| **Scaling Factor** | Hệ số điều chỉnh (khi dùng phân phối t) |
+| **Relative VaR** | VaR tương đối (tính theo %) |
+| **Absolute VaR** | VaR tuyệt đối (tính theo số tiền) |
+| **Sub-additivity** | Tính cộng dưới (Tính chất của thước đo rủi ro nhất quán) |
+| **Volatility Modeling** | Mô hình hóa biến động |
+| **ARCH (AutoRegressive Conditional Heteroskedasticity)** | Mô hình tự hồi quy phương sai sai số thay đổi có điều kiện |
+| **GARCH (Generalized ARCH)** | Mô hình ARCH tổng quát |
+| **Asymmetric GARCH** | Mô hình GARCH phi đối xứng (xử lý hiệu ứng đòn bẩy) |
+| **Dynamic VaR** | VaR động (thay đổi theo thời gian) |
+| **Backtesting** | Kiểm định sau (Hậu kiểm) |
+
+
+## Chương 3
+
+| Thuật ngữ Tiếng Anh | Thuật ngữ Tiếng Việt |
+| :--- | :--- |
+| **Credit Risk** | Rủi ro tín dụng |
+| **Probability of Default (PD)** | Xác suất vỡ nợ |
+| **Exposure at Default (EAD)** | Giá trị chịu rủi ro khi vỡ nợ (Dư nợ tại thời điểm vỡ nợ) |
+| **Loss Given Default (LGD)** | Tỷ lệ tổn thất khi vỡ nợ |
+| **Recovery Rate (RR)** | Tỷ lệ thu hồi ($1 - LGD$) |
+| **Expected Loss (EL)** | Tổn thất dự kiến (Chi phí kinh doanh) |
+| **Unexpected Loss (UL)** | Tổn thất ngoài dự kiến (Rủi ro cần vốn) |
+| **Credit Scoring** | Chấm điểm tín dụng |
+| **Scorecard** | Thẻ điểm |
+| **Logistic Regression** | Hồi quy Logistic |
+| **Z-Score (Altman)** | Mô hình Z-Score (Dự báo phá sản) |
+| **Structural Model** | Mô hình cấu trúc (Trường phái Merton) |
+| **Reduced-form Model** | Mô hình dạng rút gọn |
+| **Distance to Default (DD)** | Khoảng cách đến điểm vỡ nợ |
+| **Call Option** | Quyền chọn mua (Vốn chủ sở hữu trong mô hình Merton) |
+| **Default Correlation** | Tương quan vỡ nợ |
+| **Credit VaR** | VaR tín dụng |
+| **ROC Curve (Receiver Operating Characteristic)** | Đường cong ROC (đánh giá mô hình) |
+| **AUC (Area Under Curve)** | Diện tích dưới đường cong ROC |
+| **Gini Coefficient** | Hệ số Gini |
+| **Confusion Matrix** | Ma trận nhầm lẫn |
+| **Type I / Type II Error** | Sai lầm loại I / Sai lầm loại II |
+| **Point-in-Time (PIT)** | PD tại thời điểm (biến động theo chu kỳ) |
+| **Through-the-Cycle (TTC)** | PD qua chu kỳ (trung bình dài hạn) |

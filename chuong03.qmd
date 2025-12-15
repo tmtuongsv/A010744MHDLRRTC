@@ -1,0 +1,932 @@
+---
+title: "Chương 3: Đo lường và mô hình hóa rủi ro tín dụng"
+---
+
+**Mục tiêu chương:**
+
+*Sau khi hoàn thành chương này, người học có thể*:
+
+-   **Định nghĩa được và tính toán** thành thạo ba thành phần cơ bản của rủi ro tín dụng bao gồm: Xác suất vỡ nợ, tỷ lệ tổn thất và giá trị chịu rủi ro khi vỡ nợ.
+-   **Phân biệt được** vai trò của tổn thất dự kiến và Tổn thất ngoài dự kiến.
+-   **Xây dựng và đánh giá** được mô hình chấm điểm tín dụng bằng hồi quy Logistic.
+-   **Hiểu và sử dụng được** mô hình cấu trúc Merton để liên kết thông tin từ thị trường chứng khoán vào việc dự báo xác suất vỡ nợ của doanh nghiệp.
+
+## Giới thiệu
+
+Nếu xem rủi ro thị trường như những con sóng dữ dội nhưng ngắn hạn trên mặt biển, thì **rủi ro tín dụng** (credit risk) là những dòng hải lưu chậm chạp hơn, ít biến động hơn, nhưng khi xảy ra sự cố thì hậu quả vô cùng nặng nề và lâu dài.
+
+Trong lịch sử ngành ngân hàng, rủi ro tín dụng luôn là loại rủi ro lớn nhất, và nó chiếm khoảng 70–80% trong tổng lượng vốn tối thiểu mà ngân hàng buộc phải giữ để phòng ngừa rủi ro theo quy định của Basel. Trước đây, việc phê duyệt tín dụng chủ yếu dựa vào kinh nghiệm và trực giác của cán bộ tín dụng (Expert Judgment). Tuy nhiên, khi dữ liệu ngày càng phong phú và Basel đặt ra các yêu cầu định lượng chặt chẽ hơn, ngành tài chính đã chuyển mạnh sang sử dụng **các mô hình định lượng** để đo lường và quản lý rủi ro.
+
+Chương này chúng ta sẽ bắt đầu từ những khái niệm cơ bản nhất như "vỡ nợ là gì?" cho đến những mô hình thống kê hiện đại giúp ngân hàng tự động hóa việc chấm điểm (tín dụng) khách hàng của mình nhanh chóng và chính xác.
+
+---
+
+## 3.1. Các thang đo cho rủi ro tín dụng
+Để lượng hóa rủi ro tín dụng, ủy ban Basel đã chuẩn hóa một bộ gồm ba tham số (thang đo), được gọi là các thành phần rủi ro (risk components).
+
+### 3.1.1. Ba Thành phần Cốt lõi (PD, LGD, EAD)
+
+**1. Xác suất vỡ nợ (Probability of Default - PD)**
+Là khả năng khách hàng không thực hiện được nghĩa vụ trả nợ trong một khoảng thời gian xác định (thường là 1 năm).
+*   **Định nghĩa Vỡ nợ (Basel):** Một khoản nợ được coi là vỡ nợ khi quá hạn **90 ngày** trở lên, hoặc ngân hàng nhận định rằng khách hàng không còn khả năng trả nợ đầy đủ.
+*   **Phân loại:**
+    *   *Point-in-Time (PIT):* PD biến động theo chu kỳ kinh tế (cao khi suy thoái, thấp khi tăng trưởng).
+    *   *Through-the-Cycle (TTC):* PD trung bình dài hạn, đã loại bỏ yếu tố chu kỳ (thường dùng để xếp hạng tín nhiệm).
+
+**2. Giá trị chịu rủi ro khi vỡ nợ (Exposure at Default - EAD)**
+Là tổng dư nợ dự kiến tại thời điểm khách hàng vỡ nợ.
+*   Với khoản vay kỳ hạn (Term loan): $EAD \approx$ Dư nợ hiện tại.
+*   Với hạn mức tín dụng (thẻ tín dụng, thấu chi): Khách hàng thường có xu hướng rút thêm tiền khi gặp khó khăn tài chính. Do đó:
+    $$EAD = \text{Dư nợ hiện tại} + CCF \times (\text{Hạn mức} - \text{Dư nợ hiện tại})$$
+    *(Trong đó CCF là Hệ số chuyển đổi tín dụng - Credit Conversion Factor).*
+
+**3. Tỷ lệ tổn thất khi vỡ nợ (Loss Given Default - LGD)**
+Khi khách hàng vỡ nợ, ngân hàng không mất trắng toàn bộ EAD. Họ có thể thu hồi được một phần nhờ thanh lý tài sản đảm bảo (Collateral).
+$$LGD = 1 - \text{Tỷ lệ thu hồi (Recovery Rate)}$$
+*   *Ví dụ:* Cho vay mua nhà 10 tỷ, khách hàng vỡ nợ. Ngân hàng bán đấu giá nhà được 7 tỷ. Vậy Tỷ lệ thu hồi là 70%, và $LGD = 30\%$.
+
+### 3.1.2. Tổn thất Dự kiến (EL) và Ngoài dự kiến (UL)
+
+Sự kết hợp của 3 thành phần trên tạo ra hai khái niệm quan trọng nhất trong quản trị vốn.
+
+#### A. Tổn thất Dự kiến (Expected Loss - EL)
+Đây là mức tổn thất trung bình mà ngân hàng "xác định trước" sẽ xảy ra trong quá trình kinh doanh bình thường.
+
+$$EL = PD \times LGD \times EAD$$
+
+> **Góc nhìn Nhà quản trị:**
+> "EL không phải là rủi ro, EL là **Chi phí kinh doanh**. Giống như một siêu thị biết chắc chắn sẽ có 1% hàng hóa bị hư hỏng hoặc mất cắp, ngân hàng biết chắc chắn một tỷ lệ khách hàng sẽ không trả được nợ.
+> Chúng ta xử lý EL bằng cách **Trích lập dự phòng (Provisioning)** và tính nó vào lãi suất cho vay để khách hàng tốt bù cho khách hàng xấu."
+
+#### B. Tổn thất Ngoài dự kiến (Unexpected Loss - UL)
+Rủi ro thực sự nằm ở sự biến động xung quanh EL. UL là phần tổn thất vượt quá mức trung bình dự kiến, xảy ra trong những năm kinh tế khó khăn.
+
+$$UL = \text{Độ lệch chuẩn của Tổn thất}$$
+
+> **Góc nhìn Nhà quản trị:**
+> "UL mới là thứ khiến tôi mất ngủ. Nếu EL là chi phí hàng ngày, thì UL là 'bão tố'. Chúng ta không thể trích lập dự phòng cho bão tố (vì quá đắt đỏ), mà chúng ta phải dùng **Vốn tự có (Capital)** để hấp thụ nó. Đây là lý do tại sao Basel yêu cầu các ngân hàng phải duy trì tỷ lệ an toàn vốn (CAR)."
+
+---
+
+### Minh họa R: Phân phối Tổn thất Tín dụng (Credit Loss Distribution)
+
+Khác với rủi ro thị trường (thường đối xứng), phân phối rủi ro tín dụng bị **lệch phải (Skewed to the right)** rất nặng. Phần lớn các khoản vay đều tốt (lỗ = 0), nhưng có một xác suất nhỏ gây ra tổn thất rất lớn.
+
+```{r}
+#| label: credit-loss-dist
+#| warning: false
+#| message: false
+#| fig-cap: "Phân phối Tổn thất Tín dụng: EL vs. UL"
+
+library(ggplot2)
+
+# 1. Tạo dữ liệu mô phỏng phân phối tổn thất tín dụng
+# Phân phối tín dụng thường được mô hình hóa bằng Beta Distribution hoặc Gamma
+set.seed(123)
+losses <- rbeta(100000, shape1 = 2, shape2 = 40) * 100 # Scale lên 100 tỷ
+
+# 2. Tính toán các chỉ số
+EL <- mean(losses)            # Tổn thất dự kiến (Trung bình)
+VaR_999 <- quantile(losses, 0.999) # VaR Tín dụng (99.9% - Chuẩn Basel)
+UL <- VaR_999 - EL            # Tổn thất ngoài dự kiến (Phần vốn yêu cầu)
+
+# 3. Vẽ đồ thị
+df_loss <- data.frame(Loss = losses)
+
+ggplot(df_loss, aes(x = Loss)) +
+  # Vẽ đường phân phối (Density)
+  geom_density(fill = "lightblue", alpha = 0.5, color = "navy", size = 1) +
+  
+  # Đường EL (Chi phí dự phòng)
+  geom_vline(aes(xintercept = EL, color = "Expected Loss (EL)"), 
+             linetype = "dashed", size = 1.2) +
+  
+  # Đường VaR (Mức vốn tối đa)
+  geom_vline(aes(xintercept = VaR_999, color = "Credit VaR (99.9%)"), 
+             linetype = "solid", size = 1.2) +
+  
+  # Chú thích vùng Vốn yêu cầu (UL)
+  annotate("segment", x = EL, xend = VaR_999, y = 0.05, yend = 0.05, 
+           arrow = arrow(ends = "both", length = unit(0.2, "cm")), color = "darkred", size=1) +
+  annotate("text", x = (EL + VaR_999)/2, y = 0.06, 
+           label = "Unexpected Loss (UL)\n(Cần Vốn tự có)", color = "darkred", fontface = "bold") +
+  
+  # Chú thích vùng Dự phòng
+  annotate("text", x = EL - 0.5, y = 0.15, label = "Trích lập\nDự phòng", color = "blue", angle = 90) +
+
+  # Trang trí
+  scale_color_manual(name = "Thước đo", 
+                     values = c("Expected Loss (EL)" = "blue", "Credit VaR (99.9%)" = "red")) +
+  labs(
+    title = "Cấu trúc Vốn cho Rủi ro Tín dụng",
+    subtitle = "Phân phối lệch phải: Dự phòng (EL) chỉ che chắn phần rủi ro trung bình.\nVốn tự có (UL) dùng để gánh chịu các sự kiện đuôi.",
+    x = "Giá trị Tổn thất (Tỷ đồng)", y = "Mật độ xác suất"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom")
+```
+
+### **Diễn giải biểu đồ:**
+1.  **Đỉnh của phân phối (Mode):** Nằm lệch hẳn về bên trái (gần 0). Điều này phản ánh thực tế là trong điều kiện bình thường, tổn thất tín dụng rất thấp.
+2.  **Đường EL (Xanh):** Là mức trung bình. Ngân hàng sẽ tính phần này vào lãi suất cho vay.
+3.  **Khoảng cách UL (Mũi tên đỏ):** Là khoảng cách từ EL đến VaR (thường là 99.9% theo Basel). Đây là số tiền vốn chủ sở hữu mà ngân hàng bắt buộc phải giữ lại để đảm bảo không bị phá sản trong những năm khủng hoảng.
+
+## 3.2. Các Mô hình Chấm điểm Tín dụng
+
+Làm thế nào để một ngân hàng quyết định phê duyệt khoản vay cho hàng triệu khách hàng trong vài giây? Họ không dùng con người để soi từng hồ sơ. Họ dùng **Mô hình Chấm điểm Tín dụng (Credit Scoring)**.
+
+Mục tiêu của chấm điểm tín dụng là phân loại khách hàng thành hai nhóm: **Tốt (Good)** và **Xấu (Bad/Default)** dựa trên các đặc điểm thông tin của họ (Thu nhập, tuổi tác, lịch sử nợ...).
+
+### 3.2.1. Hệ thống Xếp hạng Tín nhiệm (Credit Rating)
+
+Trước khi đi vào mô hình toán học, chúng ta cần hiểu về "ngôn ngữ" xếp hạng.
+*   **Xếp hạng Ngoại lai (External Rating):** Do các tổ chức độc lập như Moody's, S&P, Fitch thực hiện. Họ dùng các ký hiệu chữ cái (AAA, AA, ..., C, D) để đánh giá các quốc gia và tập đoàn lớn.
+*   **Xếp hạng Nội bộ (Internal Rating):** Do chính ngân hàng xây dựng để đánh giá khách hàng vay vốn. Theo Basel IRB (Internal Ratings-Based approach), ngân hàng phải tự xây dựng hệ thống này để tính vốn.
+
+**Ma trận Chuyển đổi (Transition Matrix):**
+Xếp hạng không cố định mãi mãi. Một công ty hạng A có thể tụt xuống hạng B vào năm sau. Ma trận chuyển đổi cho biết xác suất thay đổi hạng tín nhiệm của một khách hàng trong một khoảng thời gian.
+
+### 3.2.2. Mô hình Z-Score của Altman (1968)
+
+Đây là "ông tổ" của các mô hình dự báo phá sản, được Edward Altman phát triển dựa trên Phân tích biệt số (Discriminant Analysis).
+
+**Công thức (Dành cho doanh nghiệp sản xuất niêm yết):**
+$$
+Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5
+$$
+
+Trong đó:
+*   $X_1$: Vốn lưu động / Tổng tài sản (Thanh khoản).
+*   $X_2$: Lợi nhuận giữ lại / Tổng tài sản (Tích lũy).
+*   $X_3$: EBIT / Tổng tài sản (Hiệu quả hoạt động).
+*   $X_4$: Giá trị thị trường vốn chủ sở hữu / Giá trị sổ sách nợ phải trả (Đòn bẩy thị trường).
+*   $X_5$: Doanh thu / Tổng tài sản (Vòng quay tài sản).
+
+**Quy tắc phân loại:**
+*   $Z > 2.99$: Vùng An toàn (Safe Zone).
+*   $1.81 < Z < 2.99$: Vùng Xám (Grey Zone - Cần theo dõi).
+*   $Z < 1.81$: Vùng Nguy hiểm (Distress Zone - Nguy cơ phá sản cao).
+
+> **Góc nhìn Nhà quản trị:**
+> "Z-Score giống như một bộ xét nghiệm máu tổng quát cho doanh nghiệp. Tuy nó ra đời từ năm 1968 và dựa trên số liệu kế toán quá khứ, nhưng sức mạnh của nó nằm ở sự đơn giản. Nó là chốt chặn đầu tiên để loại bỏ các hồ sơ doanh nghiệp yếu kém trước khi thẩm định sâu hơn."
+
+---
+
+### 3.2.3. Mô hình Hồi quy Logistic (Logistic Regression)
+
+Nếu Z-Score dành cho doanh nghiệp, thì Hồi quy Logistic là "vũ khí chủ lực" cho tín dụng bán lẻ (Consumer Finance).
+
+**Vấn đề của mô hình hồi quy tuyến tính thường:**
+Chúng ta muốn dự báo xác suất vỡ nợ ($PD$), giá trị nằm trong khoảng $[0, 1]$. Nhưng hồi quy tuyến tính ($Y = AX + B$) có thể cho ra kết quả âm hoặc lớn hơn 1.
+
+**Giải pháp Logistic:**
+Sử dụng hàm Sigmoid để "ép" kết quả về khoảng $(0, 1)$. Mô hình dự báo **Log-odds** (logarit của tỷ lệ cược):
+
+$$
+\ln\left(\frac{PD}{1-PD}\right) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_n X_n
+$$
+
+Từ đó suy ra xác suất vỡ nợ ($PD$):
+$$
+PD = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \dots)}}
+$$
+
+**Scorecard (Thẻ điểm):**
+Trong thực tế ngân hàng, các hệ số $\beta$ này được chuyển đổi thành điểm số (Points) để dễ sử dụng. Ví dụ:
+*   Tuổi > 30: +50 điểm.
+*   Sở hữu nhà: +100 điểm.
+*   Tổng điểm > 600 $\rightarrow$ Phê duyệt.
+
+---
+
+### 3.2.4. Đánh giá Hiệu quả Mô hình
+
+Làm sao biết mô hình chấm điểm có tốt hay không? Chúng ta dùng các thước đo sau:
+
+1.  **Ma trận Nhầm lẫn (Confusion Matrix):** So sánh kết quả dự báo với thực tế.
+    *   *Type I Error:* Khách hàng tốt bị đánh giá là xấu (Mất cơ hội kinh doanh).
+    *   *Type II Error:* Khách hàng xấu bị đánh giá là tốt (Gây nợ xấu - Nguy hiểm hơn).
+2.  **Đường cong ROC và chỉ số AUC:**
+    *   **ROC (Receiver Operating Characteristic):** Đường cong biểu diễn sự đánh đổi giữa độ nhạy (bắt được nợ xấu) và tỷ lệ báo động giả.
+    *   **AUC (Area Under Curve):** Diện tích dưới đường cong ROC.
+        *   AUC = 0.5: Mô hình ngẫu nhiên (Vô dụng).
+        *   AUC > 0.7: Chấp nhận được.
+        *   AUC > 0.8: Tốt.
+3.  **Hệ số Gini:** Thường dùng trong ngân hàng. $Gini = 2 \times AUC - 1$. Gini càng cao, khả năng phân loại khách hàng càng tốt.
+
+---
+
+### Thực hành R: Xây dựng Mô hình Credit Scoring
+
+Chúng ta sẽ mô phỏng một quy trình xây dựng mô hình Logistic từ A-Z: Tạo dữ liệu giả lập $\rightarrow$ Chạy mô hình $\rightarrow$ Đánh giá bằng ROC/AUC.
+
+*(Chúng ta sử dụng dữ liệu giả lập để đảm bảo code chạy được ngay mà không phụ thuộc file bên ngoài).*
+
+```{r}
+#| label: credit-scoring-logistic
+#| warning: false
+#| message: false
+#| fig-cap: "Đánh giá mô hình Credit Scoring bằng đường cong ROC"
+
+# Tải thư viện
+# pROC: Thư viện chuyên dụng để vẽ ROC và tính AUC
+# Nếu chưa có: install.packages("pROC")
+library(pROC)
+library(ggplot2)
+
+# ==============================================================================
+# BƯỚC 1: GIẢ LẬP DỮ LIỆU TÍN DỤNG (DATA GENERATION)
+# ==============================================================================
+set.seed(42)
+n <- 1000
+
+# Tạo các đặc điểm khách hàng (Features)
+# 1. Thu nhập (triệu/tháng)
+income <- rnorm(n, mean = 15, sd = 5) 
+# 2. Dư nợ hiện tại (triệu)
+debt <- rnorm(n, mean = 50, sd = 20)
+# 3. Tuổi
+age <- round(runif(n, 20, 60))
+
+# Tạo biến mục tiêu (Default: 0 = Tốt, 1 = Xấu) dựa trên quy luật logic
+# Quy luật ngầm: Thu nhập thấp + Nợ cao + Tuổi trẻ => Dễ vỡ nợ
+logit <- -2 - 0.2 * income + 0.05 * debt - 0.03 * age
+prob_true <- 1 / (1 + exp(-logit))
+default_status <- rbinom(n, size = 1, prob = prob_true)
+
+# Đóng gói vào Dataframe
+credit_data <- data.frame(income, debt, age, default = default_status)
+
+# Chia tập Train (70%) và Test (30%)
+sample_index <- sample(1:n, 0.7 * n)
+train_data <- credit_data[sample_index, ]
+test_data  <- credit_data[-sample_index, ]
+
+# ==============================================================================
+# BƯỚC 2: XÂY DỰNG MÔ HÌNH LOGISTIC REGRESSION
+# ==============================================================================
+# Dùng hàm glm (Generalized Linear Model) với family = "binomial"
+model_logit <- glm(default ~ income + debt + age, 
+                   family = binomial(link = "logit"), 
+                   data = train_data)
+
+# Xem kết quả mô hình
+summary(model_logit)
+
+# ==============================================================================
+# BƯỚC 3: DỰ BÁO TRÊN TẬP TEST
+# ==============================================================================
+# Dự báo xác suất vỡ nợ (PD)
+predicted_pd <- predict(model_logit, test_data, type = "response")
+
+# ==============================================================================
+# BƯỚC 4: ĐÁNH GIÁ MÔ HÌNH (ROC & AUC)
+# ==============================================================================
+# Tạo đối tượng ROC
+roc_obj <- roc(test_data$default, predicted_pd)
+auc_value <- auc(roc_obj)
+gini_value <- 2 * auc_value - 1
+
+# In kết quả đánh giá
+cat("--- KẾT QUẢ ĐÁNH GIÁ MÔ HÌNH ---\n")
+cat("AUC (Area Under Curve):", round(auc_value, 4), "\n")
+cat("Gini Coefficient:", round(gini_value, 4), "\n")
+
+# Vẽ đường cong ROC
+ggroc(roc_obj, colour = "blue", size = 1.2) +
+  geom_segment(aes(x = 1, xend = 0, y = 0, yend = 1), color = "red", linetype = "dashed") +
+  labs(
+    title = paste0("Đường cong ROC (AUC = ", round(auc_value, 2), ")"),
+    subtitle = "Đường màu xanh càng lồi về phía góc trên bên trái thì mô hình càng tốt.\nĐường đỏ nét đứt là mô hình ngẫu nhiên (vô dụng).",
+    x = "Độ đặc hiệu (Specificity)",
+    y = "Độ nhạy (Sensitivity)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(plot.title = element_text(face = "bold"))
+
+```
+
+#### **Diễn giải kết quả:**
+
+1.  **Hệ số hồi quy (Coefficients):**
+    *   Bạn sẽ thấy biến `income` có hệ số **âm** (Thu nhập cao $\rightarrow$ PD giảm).
+    *   Biến `debt` có hệ số **dương** (Nợ nhiều $\rightarrow$ PD tăng).
+    *   Điều này phù hợp với logic kinh tế.
+2.  **Đường cong ROC:**
+    *   Đường màu xanh (Mô hình của ta) nằm trên đường màu đỏ (Ngẫu nhiên).
+    *   **AUC:** Giá trị này thường rơi vào khoảng 0.7 - 0.9 trong ví dụ này. Nếu AUC = 0.85, nghĩa là xác suất mô hình xếp hạng đúng một khách hàng xấu cao hơn khách hàng tốt là 85%. Đây là một mô hình tốt.
+3.  **Ứng dụng:** Ngân hàng sẽ dùng phương trình hồi quy tìm được (`model_logit`) để tính PD cho bất kỳ khách hàng mới nào bước vào quầy giao dịch. Nếu PD < 5% (ví dụ), khoản vay được duyệt tự động.
+
+## 3.3. Các Trường phái Mô hình Rủi ro Vỡ nợ
+
+Các mô hình chấm điểm (Scorecard) ở mục 3.2 có một nhược điểm lớn: chúng dựa vào dữ liệu kế toán (Accounting Data). Dữ liệu kế toán là "quá khứ", thường có độ trễ và có thể bị "xào nấu".
+
+Để khắc phục, các nhà định lượng đã phát triển các mô hình dựa trên dữ liệu thị trường (Market-based), phản ánh kỳ vọng tương lai. Có hai trường phái chính: **Mô hình Cấu trúc (Structural)** và **Mô hình Dạng rút gọn (Reduced-form)**.
+
+### 3.3.1. Mô hình Cấu trúc (Merton Model - 1974)
+
+Robert Merton đã đưa ra một ý tưởng đột phá: **Vốn chủ sở hữu của công ty thực chất là một Quyền chọn Mua (Call Option) trên tài sản của công ty đó.**
+
+**Cơ chế:**
+Hãy tưởng tượng bảng cân đối kế toán của một công ty:
+$$
+\text{Tài sản (Asset, } A) = \text{Vốn chủ sở hữu (Equity, } E) + \text{Nợ (Debt, } D)
+$$
+
+Giả sử công ty có một khoản nợ $D$ đáo hạn tại thời điểm $T$. Tại thời điểm $T$:
+1.  **Nếu giá trị Tài sản > Nợ ($A_T > D$):** Cổ đông sẽ trả nợ $D$ cho chủ nợ và giữ lại phần còn dư ($A_T - D$). Công ty hoạt động bình thường.
+2.  **Nếu giá trị Tài sản < Nợ ($A_T < D$):** Cổ đông thực hiện quyền "trách nhiệm hữu hạn", tuyên bố vỡ nợ, giao toàn bộ tài sản cho chủ nợ và ra đi tay trắng (Giá trị Equity = 0).
+
+Như vậy, giá trị của Vốn chủ sở hữu ($E_T$) chính là cấu trúc dòng tiền của một quyền chọn mua:
+$$
+E_T = \max(A_T - D, 0)
+$$
+Trong đó:
+-   **Tài sản cơ sở:** Tổng tài sản công ty ($A$).
+-   **Giá thực hiện (Strike Price):** Giá trị khoản nợ ($D$).
+
+**Khoảng cách đến điểm vỡ nợ (Distance to Default - DD):**
+Mô hình Merton không chỉ định giá, mà quan trọng hơn, nó tính toán xem công ty đang ở "bao xa" so với vực thẳm phá sản.
+-   Điểm vỡ nợ (Default Point): Là mức Tài sản = Nợ.
+-   DD đo lường khoảng cách từ Giá trị tài sản hiện tại đến Điểm vỡ nợ, tính bằng đơn vị độ lệch chuẩn.
+
+$$
+DD = \frac{\ln(A/D) + (\mu_A - 0.5\sigma_A^2)T}{\sigma_A \sqrt{T}}
+$$
+
+Xác suất vỡ nợ (PD) sau đó được tính bằng hàm phân phối chuẩn tích lũy:
+$$
+PD = N(-DD)
+$$
+
+> **Góc nhìn Nhà quản trị:**
+> "Mô hình Merton cho chúng ta cái nhìn từ thị trường chứng khoán. Khi giá cổ phiếu sụt giảm mạnh hoặc biến động giá cổ phiếu tăng vọt, mô hình này sẽ báo động đỏ về rủi ro tín dụng ngay lập tức, trong khi báo cáo tài chính có thể vẫn đẹp như mơ. Nó biến 'tin đồn thị trường' thành con số xác suất cụ thể."
+
+### 3.3.2. Mô hình Dạng rút gọn (Reduced-form Models)
+
+Khác với mô hình cấu trúc cố gắng giải thích *tại sao* công ty vỡ nợ (do hết tiền), mô hình dạng rút gọn coi vỡ nợ là một sự kiện ngẫu nhiên, giống như một bóng đèn bất ngờ bị cháy.
+
+-   Nó sử dụng các công cụ toán học (Poisson Process) để mô hình hóa **Cường độ vỡ nợ (Hazard Rate)**.
+-   Đầu vào chính thường là giá trái phiếu hoặc giá hợp đồng hoán đổi rủi ro tín dụng (CDS Spread).
+-   Mô hình nổi tiếng: Jarrow-Turnbull, Duffie-Singleton.
+
+---
+
+### Thực hành R: Tính PD bằng Mô hình Merton
+
+Đây là một bài toán ngược thú vị. Trên thị trường, chúng ta quan sát được giá trị Vốn chủ sở hữu ($E$) và biến động giá cổ phiếu ($\sigma_E$), nhưng chúng ta **không thấy** được giá trị thị trường của Tài sản ($A$) và biến động tài sản ($\sigma_A$).
+
+Chúng ta phải dùng thuật toán để tìm $A$ và $\sigma_A$ từ $E$ và $\sigma_E$ thông qua hệ phương trình Black-Scholes.
+
+```{r}
+#| label: merton-model
+#| warning: false
+#| message: false
+#| fig-cap: "Mô hình Merton: Khoảng cách đến điểm vỡ nợ"
+
+library(ggplot2)
+
+# ==============================================================================
+# HÀM GIẢI MÔ HÌNH MERTON
+# ==============================================================================
+solve_merton <- function(E, sigma_E, D, r, T) {
+  # E: Giá trị vốn hóa thị trường (Equity)
+  # sigma_E: Độ biến động giá cổ phiếu
+  # D: Giá trị nợ (Face value of Debt)
+  # r: Lãi suất phi rủi ro
+  # T: Thời gian đáo hạn (thường là 1 năm)
+  
+  # Chúng ta cần tìm A (Asset Value) và sigma_A (Asset Volatility)
+  # Đây là bài toán giải hệ phương trình phi tuyến.
+  # Để đơn giản hóa cho giáo trình, ta dùng phương pháp lặp (Iterative Procedure)
+  # hoặc giả định sigma_A = sigma_E * (E/A) để giải gần đúng.
+  
+  # Ở đây dùng hàm uniroot để giải tìm A
+  # Phương trình Black-Scholes cho Equity (Call Option):
+  # E = A * N(d1) - D * exp(-rT) * N(d2)
+  
+  bs_equity <- function(A, sigma_A) {
+    d1 <- (log(A/D) + (r + 0.5*sigma_A^2)*T) / (sigma_A*sqrt(T))
+    d2 <- d1 - sigma_A*sqrt(T)
+    val <- A * pnorm(d1) - D * exp(-r*T) * pnorm(d2)
+    return(val)
+  }
+  
+  # Hàm mục tiêu để tối ưu hóa
+  objective_func <- function(x) {
+    # x[1] là A, x[2] là sigma_A
+    # Quan hệ: sigma_E = sigma_A * (A/E) * N(d1)
+    A_guess <- x[1]
+    sigA_guess <- x[2]
+    
+    d1 <- (log(A_guess/D) + (r + 0.5*sigA_guess^2)*T) / (sigA_guess*sqrt(T))
+    
+    eq1 <- bs_equity(A_guess, sigA_guess) - E
+    eq2 <- sigA_guess * (A_guess/E) * pnorm(d1) - sigma_E
+    
+    return(eq1^2 + eq2^2) # Tổng bình phương lỗi
+  }
+  
+  # Dùng optim để giải
+  start_params <- c(E + D, sigma_E * E / (E+D)) # Giá trị khởi tạo thông minh
+  res <- optim(start_params, objective_func)
+  
+  A_solved <- res$par[1]
+  sigma_A_solved <- res$par[2]
+  
+  # Tính Distance to Default (DD)
+  # DD thực tế thường dùng mu_A thay vì r, nhưng để đơn giản ta dùng r (Risk-neutral DD)
+  numerator <- log(A_solved/D) + (r - 0.5*sigma_A_solved^2)*T
+  denominator <- sigma_A_solved * sqrt(T)
+  DD <- numerator / denominator
+  
+  PD <- pnorm(-DD)
+  
+  return(list(Asset=A_solved, Asset_Vol=sigma_A_solved, DD=DD, PD=PD))
+}
+
+# ==============================================================================
+# ÁP DỤNG VÀO SỐ LIỆU GIẢ ĐỊNH
+# ==============================================================================
+# Giả sử công ty ABC
+E_val <- 10000   # Vốn hóa: 10,000 tỷ
+sigma_E_val <- 0.40 # Biến động cổ phiếu: 40%/năm (Rất cao)
+D_val <- 15000   # Nợ vay: 15,000 tỷ
+r_val <- 0.05    # Lãi suất: 5%
+T_val <- 1       # 1 năm
+
+result <- solve_merton(E_val, sigma_E_val, D_val, r_val, T_val)
+
+# In kết quả
+cat("--- KẾT QUẢ MÔ HÌNH MERTON ---\n")
+cat("Giá trị Tài sản ước tính (A):", round(result$Asset, 0), "tỷ\n")
+cat("Biến động Tài sản (sigma_A):", round(result$Asset_Vol * 100, 2), "%\n")
+cat("Khoảng cách đến vỡ nợ (DD):", round(result$DD, 2), "sigma\n")
+cat("Xác suất vỡ nợ (PD):", round(result$PD * 100, 2), "%\n")
+
+# ==============================================================================
+# MINH HỌA TRỰC QUAN
+# ==============================================================================
+# Vẽ phân phối giá trị tài sản và điểm vỡ nợ
+x <- seq(5000, 40000, length.out=1000)
+# Phân phối log-normal của tài sản tại thời điểm T
+pdf_vals <- dlnorm(x, meanlog = log(result$Asset) + (r_val - 0.5*result$Asset_Vol^2)*T_val, 
+                   sdlog = result$Asset_Vol*sqrt(T_val))
+
+df_viz <- data.frame(Asset=x, Density=pdf_vals)
+
+ggplot(df_viz, aes(x=Asset, y=Density)) +
+  geom_line(color="navy", size=1) +
+  
+  # Vùng vỡ nợ (Asset < Debt)
+  geom_area(data=subset(df_viz, Asset < D_val), aes(y=Density), fill="red", alpha=0.5) +
+  
+  # Điểm nợ
+  geom_vline(xintercept = D_val, color="darkred", linetype="dashed", size=1.2) +
+  annotate("text", x = D_val, y = max(pdf_vals)*0.8, 
+           label = paste("Điểm vỡ nợ (Debt)\n", D_val), hjust=1.1, color="darkred") +
+  
+  # Giá trị tài sản hiện tại
+  geom_vline(xintercept = result$Asset, color="blue", linetype="dotted") +
+  annotate("text", x = result$Asset, y = max(pdf_vals)*0.9, 
+           label = paste("Tài sản hiện tại\n", round(result$Asset,0)), hjust=-0.1, color="blue") +
+  
+  labs(title = "Minh họa Mô hình Merton",
+       subtitle = paste0("Vùng màu đỏ là xác suất vỡ nợ (PD = ", round(result$PD*100, 2), "%)"),
+       x = "Giá trị Tài sản Doanh nghiệp (V_A)", y = "Mật độ xác suất") +
+  theme_minimal()
+```
+
+### **Diễn giải Code và Kết quả:**
+
+1.  **Hàm `solve_merton`:** Đây là "trái tim" của phần thực hành. Nó giải ngược phương trình Black-Scholes. Sinh viên sẽ thấy rằng biến động tài sản ($\sigma_A \approx 16\%$) luôn thấp hơn biến động cổ phiếu ($\sigma_E = 40\%$) do tác động của đòn bẩy nợ.
+2.  **Chỉ số DD:** Kết quả DD = 2.xx có nghĩa là giá trị tài sản hiện tại đang nằm cách điểm vỡ nợ hơn 2 lần độ lệch chuẩn. Đây là vùng tương đối an toàn.
+3.  **Đồ thị:** Vùng màu đỏ chính là hình ảnh trực quan của rủi ro vỡ nợ. Nếu nợ ($D$) tăng lên hoặc biến động ($\sigma_A$) tăng lên, vùng đỏ này sẽ phình to ra $\rightarrow$ PD tăng.
+
+## 3.4. Rủi ro Tín dụng Danh mục (Portfolio Credit Risk)
+
+Trong quản trị rủi ro thị trường, chúng ta đã thấy "phép màu" của đa dạng hóa: khi kết hợp nhiều cổ phiếu, rủi ro tổng thể giảm xuống. Trong rủi ro tín dụng, nguyên lý này vẫn đúng, nhưng nó phức tạp và nguy hiểm hơn nhiều do tính chất của phân phối tổn thất.
+
+### 3.4.1. Tương quan Vỡ nợ (Default Correlation)
+
+Nếu bạn cho 1.000 người vay tiền, điều đáng sợ nhất không phải là một người không trả được nợ, mà là **tất cả họ cùng không trả được nợ vào một lúc**.
+
+**Định nghĩa:**
+Tương quan vỡ nợ đo lường mức độ phụ thuộc giữa sự kiện vỡ nợ của người vay A và người vay B.
+*   $\rho = 0$: Vỡ nợ là độc lập. Việc anh A vỡ nợ không liên quan gì đến anh B (Ví dụ: Một người nuôi tôm ở Cà Mau và một thợ mỏ ở Quảng Ninh).
+*   $\rho > 0$: Vỡ nợ có tính hệ thống. (Ví dụ: Hai doanh nghiệp bất động sản cùng chịu ảnh hưởng khi lãi suất tăng hoặc thị trường đóng băng).
+
+**Tác động của Tương quan:**
+Tương quan là kẻ thù của đa dạng hóa.
+*   Khi $\rho$ thấp: Luật số lớn (Law of Large Numbers) hoạt động tốt. Tỷ lệ vỡ nợ thực tế sẽ bám sát PD trung bình. Rủi ro rất thấp.
+*   Khi $\rho$ cao: Luật số lớn bị phá vỡ. Rủi ro dồn toa. Có những năm không ai vỡ nợ, nhưng có năm hàng loạt vỡ nợ (Khủng hoảng).
+
+> **Góc nhìn Nhà quản trị:**
+> "Tại sao Basel yêu cầu vốn cao hơn cho các khoản vay doanh nghiệp lớn so với các khoản vay bán lẻ nhỏ lẻ?
+> Vì các khoản vay bán lẻ (như thẻ tín dụng) có tương quan thấp. Anh A thất nghiệp không có nghĩa là chị B cũng thất nghiệp. Nhưng các doanh nghiệp lớn chịu ảnh hưởng mạnh bởi chu kỳ kinh tế chung (Systemic Risk), nên tương quan của chúng cao hơn. Tương quan càng cao, cái đuôi của phân phối tổn thất càng dài, và ngân hàng càng cần nhiều vốn để đỡ cú sốc đó."
+
+### 3.4.2. Credit VaR (VaR Tín dụng)
+
+Khác với VaR Thị trường (thường giả định phân phối chuẩn đối xứng), **Credit VaR** phải đối mặt với một phân phối cực kỳ lệch (Highly Skewed).
+
+**Đặc điểm phân phối tổn thất danh mục:**
+1.  **Lệch phải (Right Skewed):** Khả năng cao là tổn thất thấp (gần EL), nhưng đuôi bên phải kéo rất dài (tổn thất thảm họa).
+2.  **Đuôi dày (Fat Tail):** Độ dày của đuôi phụ thuộc trực tiếp vào **Tương quan vỡ nợ**.
+
+**Mô hình ASRF (Asymptotic Single Risk Factor):**
+Đây là mô hình nền tảng của Basel II/III để tính vốn. Nó giả định rằng rủi ro của mỗi người vay được chi phối bởi 2 yếu tố:
+1.  **Yếu tố đặc thù (Idiosyncratic Factor):** Rủi ro riêng, có thể đa dạng hóa hết.
+2.  **Yếu tố hệ thống (Systemic Factor - $Z$):** Rủi ro chung của nền kinh tế, không thể đa dạng hóa. Tương quan ($\rho$) đại diện cho mức độ nhạy cảm với yếu tố $Z$ này.
+
+---
+
+### Thực hành R: Mô phỏng Tác động của Tương quan lên Credit VaR
+
+Chúng ta sẽ sử dụng phương pháp **Mô phỏng Monte Carlo với mô hình Gaussian Copula** (tương tự tư duy của Basel) để so sánh hai danh mục:
+1.  **Danh mục A:** Các khoản vay độc lập ($\rho = 0$).
+2.  **Danh mục B:** Các khoản vay có tương quan ($\rho = 0.2$).
+
+Chúng ta sẽ thấy Tương quan làm thay đổi hình dáng phân phối tổn thất và đẩy Credit VaR lên cao như thế nào.
+
+```{r}
+#| label: credit-correlation-simulation
+#| warning: false
+#| message: false
+#| fig-cap: "Tác động của Tương quan vỡ nợ lên Phân phối Tổn thất và Credit VaR"
+
+library(ggplot2)
+library(scales)
+
+# ==============================================================================
+# 1. THIẾT LẬP THÔNG SỐ DANH MỤC
+# ==============================================================================
+n_loans <- 1000       # Số lượng khoản vay trong danh mục
+PD <- 0.05            # Xác suất vỡ nợ trung bình (5%)
+EAD <- 1              # Dư nợ mỗi khoản (Giả sử bằng nhau = 1 tỷ)
+LGD <- 0.45           # Tỷ lệ tổn thất (45%)
+n_sims <- 5000        # Số lần chạy mô phỏng Monte Carlo
+
+# Ngưỡng vỡ nợ (Default Threshold) dựa trên phân phối chuẩn
+# Nếu giá trị tài sản < thresh, khách hàng vỡ nợ
+default_thresh <- qnorm(PD)
+
+# ==============================================================================
+# 2. HÀM MÔ PHỎNG (GAUSSIAN COPULA MODEL)
+# ==============================================================================
+run_credit_sim <- function(rho, n_loans, n_sims, thresh) {
+  # rho: Hệ số tương quan (0 đến 1)
+  
+  # Tạo ma trận chứa kết quả mô phỏng (Mỗi dòng là 1 kịch bản kinh tế)
+  # Chúng ta cần mô phỏng n_sims kịch bản
+  
+  # Yếu tố hệ thống Z (Systemic Factor) - Chung cho mọi khoản vay trong 1 kịch bản
+  # Z ~ N(0,1). Kích thước: n_sims
+  Z <- rnorm(n_sims)
+  
+  # Yếu tố đặc thù Epsilon (Idiosyncratic) - Riêng cho từng khoản vay
+  # Kích thước: n_sims x n_loans
+  # Để tiết kiệm bộ nhớ và tăng tốc, ta tính tổng số vụ vỡ nợ trực tiếp
+  
+  portfolio_losses <- numeric(n_sims)
+  
+  for(i in 1:n_sims) {
+    # Trong kịch bản i, yếu tố hệ thống là Z[i]
+    
+    # Giá trị tài sản tổng hợp của n_loans người vay:
+    # X_j = sqrt(rho)*Z[i] + sqrt(1-rho)*Epsilon_j
+    # Vỡ nợ nếu X_j < default_thresh
+    # <=> sqrt(1-rho)*Epsilon_j < default_thresh - sqrt(rho)*Z[i]
+    # <=> Epsilon_j < (default_thresh - sqrt(rho)*Z[i]) / sqrt(1-rho)
+    
+    # Xác suất vỡ nợ có điều kiện (Conditional PD) trong kịch bản Z[i]
+    cond_PD <- pnorm((thresh - sqrt(rho)*Z[i]) / sqrt(1 - rho))
+    
+    # Số lượng vỡ nợ trong kịch bản này (Tuân theo phân phối nhị thức)
+    defaults <- rbinom(1, n_loans, cond_PD)
+    
+    # Tổng tổn thất = Số ca vỡ nợ * EAD * LGD
+    portfolio_losses[i] <- defaults * EAD * LGD
+  }
+  
+  return(portfolio_losses)
+}
+
+# ==============================================================================
+# 3. CHẠY MÔ PHỎNG CHO 2 KỊCH BẢN
+# ==============================================================================
+
+# Kịch bản 1: Tương quan = 0 (Độc lập tuyệt đối)
+# (Lưu ý: Công thức Copula không chạy với rho=0 chuẩn, nên ta dùng rho cực nhỏ hoặc simulation binomial thuần túy)
+# Ở đây ta dùng hàm rbinom thuần túy cho nhanh và chính xác với rho=0
+set.seed(123)
+defaults_indep <- rbinom(n_sims, n_loans, PD)
+loss_indep <- defaults_indep * EAD * LGD
+
+# Kịch bản 2: Tương quan = 0.2 (Mức trung bình doanh nghiệp)
+set.seed(123)
+loss_corr <- run_credit_sim(rho = 0.2, n_loans, n_sims, default_thresh)
+
+# ==============================================================================
+# 4. TÍNH Credit VaR (99.9%)
+# ==============================================================================
+alpha <- 0.999 # Chuẩn Basel II/III
+
+VaR_Indep <- quantile(loss_indep, alpha)
+VaR_Corr  <- quantile(loss_corr, alpha)
+
+# In kết quả so sánh
+cat("--- SO SÁNH CREDIT VaR (99.9%) ---\n")
+cat("Danh mục Độc lập (rho=0):  ", round(VaR_Indep, 2), "tỷ\n")
+cat("Danh mục Tương quan (rho=0.2):", round(VaR_Corr, 2), "tỷ\n")
+cat("=> Tương quan làm tăng vốn yêu cầu gấp:", round(VaR_Corr/VaR_Indep, 1), "lần!\n")
+
+# ==============================================================================
+# 5. TRỰC QUAN HÓA
+# ==============================================================================
+df_viz <- data.frame(
+  Loss = c(loss_indep, loss_corr),
+  Scenario = rep(c("A. Độc lập (Rho=0)", "B. Tương quan (Rho=0.2)"), each = n_sims)
+)
+
+ggplot(df_viz, aes(x = Loss, fill = Scenario)) +
+  geom_density(alpha = 0.6, color = NA) +
+  
+  # Vẽ đường VaR
+  geom_vline(xintercept = VaR_Indep, color = "darkgreen", linetype = "dashed", size=1) +
+  geom_vline(xintercept = VaR_Corr, color = "darkred", linetype = "dashed", size=1) +
+  
+  # Chú thích
+  annotate("text", x = VaR_Indep, y = 0.05, label = "VaR A", color = "darkgreen", angle=90, vjust=-0.5) +
+  annotate("text", x = VaR_Corr, y = 0.05, label = "VaR B", color = "darkred", angle=90, vjust=-0.5) +
+  
+  scale_fill_manual(values = c("darkgreen", "red")) +
+  labs(
+    title = "Tác động của Tương quan lên Phân phối Tổn thất Tín dụng",
+    subtitle = "Khi có tương quan (Đỏ), phân phối dẹt xuống và đuôi kéo dài ra rất xa.\nCredit VaR tăng vọt dù PD trung bình không đổi.",
+    x = "Tổng Thất thoát Danh mục (Tỷ đồng)",
+    y = "Mật độ"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom")
+
+```
+
+#### **Phân tích Kết quả Mô phỏng:**
+
+1.  **Danh mục A (Màu xanh - Độc lập):**
+    *   Phân phối có hình chuông hẹp và cao.
+    *   Tổng tổn thất dao động rất ít xung quanh mức trung bình ($1000 \times 5\% \times 45\% = 22.5$ tỷ).
+    *   Credit VaR thấp. Đây là trạng thái lý tưởng của đa dạng hóa hoàn hảo.
+
+2.  **Danh mục B (Màu đỏ - Tương quan 20%):**
+    *   Phân phối bị "đè bẹp" xuống và trải rộng ra.
+    *   **Đuôi phải (Tail)** kéo rất dài. Có những kịch bản tổn thất lên tới hàng trăm tỷ.
+    *   **Credit VaR** tăng gấp nhiều lần (thường từ 3-5 lần) so với danh mục độc lập.
+
+> **Bài học:** Trong rủi ro tín dụng, việc bỏ qua tương quan (giả định các khoản vay độc lập) là sai lầm chết người. Đây chính là nguyên nhân khiến các mô hình CDO sụp đổ năm 2008: họ nghĩ rằng các khoản vay mua nhà ở Florida và California là độc lập, nhưng thực tế chúng tương quan chặt chẽ qua lãi suất và nền kinh tế vĩ mô.
+
+## 3.5. Tóm tắt nội dung chương
+
+Chương 3 đã đưa chúng ta đi sâu vào loại rủi ro trọng yếu nhất của hệ thống ngân hàng. Dưới đây là những điểm cốt lõi cần ghi nhớ:
+
+1.  **Ba trụ cột của Rủi ro Tín dụng:**
+    *   **PD (Xác suất vỡ nợ):** Khả năng khách hàng không trả được nợ.
+    *   **LGD (Tỷ lệ tổn thất):** Phần tiền mất đi sau khi đã xử lý tài sản đảm bảo ($1 - \text{Recovery Rate}$).
+    *   **EAD (Dư nợ tại thời điểm vỡ nợ):** Số tiền ngân hàng đang cho vay khi sự cố xảy ra.
+
+2.  **Triết lý Quản trị Vốn (EL vs. UL):**
+    *   **EL (Tổn thất dự kiến):** Là chi phí kinh doanh trung bình ($PD \times LGD \times EAD$). Ngân hàng xử lý bằng cách **trích lập dự phòng** và tính vào lãi suất vay.
+    *   **UL (Tổn thất ngoài dự kiến):** Là rủi ro thực sự (phần biến động của tổn thất). Ngân hàng phải dùng **Vốn tự có (Capital)** để gánh chịu.
+
+3.  **Hai trường phái Mô hình hóa:**
+    *   **Thống kê (Logistic Regression/Scorecard):** Dựa trên dữ liệu lịch sử và đặc điểm khách hàng (tuổi, thu nhập, lịch sử nợ). Phù hợp cho tín dụng bán lẻ (Retail). Hiệu quả được đánh giá qua **ROC** và **Gini**.
+    *   **Cấu trúc (Merton Model):** Dựa trên lý thuyết quyền chọn và dữ liệu thị trường chứng khoán. Xem vốn chủ sở hữu là một quyền chọn mua trên tài sản công ty. Phù hợp cho doanh nghiệp niêm yết lớn.
+
+4.  **Bản chất của Phân phối Tín dụng:**
+    *   Khác với Rủi ro Thị trường (đối xứng), phân phối tổn thất tín dụng bị **lệch phải (Right-skewed)** rất nặng.
+    *   **Tương quan (Correlation):** Là yếu tố nguy hiểm nhất trong quản trị danh mục. Tương quan càng cao, phân phối càng dẹt và đuôi rủi ro (Credit VaR) càng kéo dài, đòi hỏi mức vốn đệm khổng lồ.
+    
+## 3.6. Case Studies (Nghiên cứu Tình huống)
+
+### Nhóm A: Thảo luận và Phân tích Định tính
+
+**Case Study 3.1: Khủng hoảng Nợ dưới chuẩn 2008 – Khi Mô hình "Mù" trước Tương quan**
+*   **Bối cảnh:** Trước 2008, thị trường bất động sản Mỹ bùng nổ. Các ngân hàng cho vay mua nhà đối với cả những người không có khả năng trả nợ (Nợ dưới chuẩn - Subprime). Các khoản vay này được đóng gói thành chứng khoán (CDO) và được các tổ chức xếp hạng (Moody's, S&P) đánh giá là AAA (An toàn tuyệt đối).
+*   **Lỗi mô hình:** Các mô hình định lượng rủi ro thời đó mắc 2 sai lầm chí mạng:
+    1.  **Giả định LGD thấp:** Tin rằng giá nhà "chỉ có tăng chứ không giảm". Nếu khách vỡ nợ, bán nhà đi vẫn đủ trả nợ ($LGD \approx 0$).
+    2.  **Giả định Tương quan thấp:** Tin rằng thị trường nhà đất ở Florida và California là độc lập. Xác suất tất cả cùng vỡ nợ là cực thấp.
+*   **Câu hỏi thảo luận:**
+    1.  Khi bong bóng vỡ, giá nhà giảm đồng loạt trên toàn nước Mỹ (Tương quan tiến về 1). Điều này ảnh hưởng thế nào đến phần đuôi của phân phối tổn thất (Credit VaR)?
+    2.  Bài học về việc sử dụng dữ liệu quá khứ (khi giá nhà đang tăng) để dự báo tương lai là gì?
+
+**Case Study 3.2: Xếp hạng Tín nhiệm Quốc gia (Sovereign Rating) của Việt Nam**
+*   **Bối cảnh:** Xếp hạng tín nhiệm của một quốc gia đóng vai trò là "trần xếp hạng" (Sovereign Ceiling) cho các doanh nghiệp trong nước. Hiếm khi một doanh nghiệp được xếp hạng cao hơn quốc gia sở tại.
+*   **Nhiệm vụ:**
+    1.  Tra cứu xếp hạng tín nhiệm mới nhất của Việt Nam từ Moody's, S&P và Fitch. (Ví dụ: Moody's Ba2, S&P BB+).
+    2.  So sánh với xếp hạng của một số ngân hàng lớn tại Việt Nam (Vietcombank, Techcombank).
+*   **Câu hỏi thảo luận:**
+    1.  Tại sao việc Việt Nam được nâng hạng tín nhiệm lại giúp giảm chi phí vốn vay quốc tế cho các doanh nghiệp Việt?
+    2.  Các yếu tố vĩ mô nào (Dự trữ ngoại hối, Thâm hụt ngân sách, Tăng trưởng GDP) ảnh hưởng lớn nhất đến điểm số này?
+
+---
+
+### Nhóm B: Thực hành Phân tích Định lượng với R
+
+**Case Study 3.3: "Bắt mạch" Sức khỏe Doanh nghiệp bằng Z-Score**
+*   **Mục tiêu:** Áp dụng mô hình Altman Z-Score (1968) để đánh giá nguy cơ phá sản của một công ty niêm yết.
+*   **Dữ liệu:** Giả định số liệu năm 2023 của Công ty Cổ phần Hoàng Anh Gia Lai (HAGL - Mã: HAG).
+    *   Vốn lưu động / Tổng tài sản ($X_1$) = -0.05
+    *   Lợi nhuận giữ lại / Tổng tài sản ($X_2$) = -0.15
+    *   EBIT / Tổng tài sản ($X_3$) = 0.02
+    *   Giá trị thị trường Vốn chủ / Giá trị sổ sách Nợ ($X_4$) = 0.4
+    *   Doanh thu / Tổng tài sản ($X_5$) = 0.3
+*   **Yêu cầu:**
+    1.  Tính Z-Score theo công thức: $Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5$.
+    2.  So sánh với các ngưỡng: An toàn (> 2.99), Vùng xám (1.81 - 2.99), Nguy hiểm (< 1.81).
+    3.  **Code R:** Viết hàm tính Z-Score và áp dụng cho dữ liệu trên.
+
+**Case Study 3.4 (Trọng tâm): Xây dựng Scorecard Tín dụng (Logistic Regression)**
+*   **Mục tiêu:** Xây dựng mô hình chấm điểm tín dụng từ dữ liệu thô.
+*   **Dữ liệu:** Tạo bộ dữ liệu giả lập gồm 1000 khách hàng với các thông tin: Tuổi, Thu nhập, Tỷ lệ Nợ/Thu nhập (DTI), và Trạng thái vỡ nợ (Default).
+*   **Yêu cầu Code R:**
+
+```{r}
+#| label: cs-3.4-scorecard
+#| warning: false
+#| message: false
+
+# 1. Tạo dữ liệu giả lập (Mock Data)
+set.seed(123)
+n <- 1000
+age <- round(runif(n, 20, 60))
+income <- round(rnorm(n, 15, 5), 1) # Triệu đồng/tháng
+dti <- runif(n, 0.1, 0.8) # Debt-to-Income ratio
+
+# Quy luật: DTI cao và Thu nhập thấp làm tăng khả năng vỡ nợ
+logit <- -3 + 4*dti - 0.1*income - 0.02*age
+prob <- 1 / (1 + exp(-logit))
+default <- rbinom(n, 1, prob)
+
+data_credit <- data.frame(age, income, dti, default)
+
+# 2. Chạy mô hình Logistic
+model <- glm(default ~ age + income + dti, family = "binomial", data = data_credit)
+
+# 3. Hiển thị kết quả
+summary(model)
+
+# 4. Dự báo PD cho một khách hàng mới
+# Khách hàng A: 25 tuổi, Thu nhập 10 triệu, DTI 60%
+new_customer <- data.frame(age=25, income=10, dti=0.6)
+pd_new <- predict(model, new_customer, type="response")
+
+cat("PD dự báo cho khách hàng mới:", round(pd_new*100, 2), "%\n")
+```
+
+**Case Study 3.5: Thẩm định Mô hình - ROC và Gini**
+*   **Mục tiêu:** Đánh giá xem mô hình ở CS 3.4 có phân loại tốt hay không.
+*   **Yêu cầu:**
+    1.  Vẽ đường cong ROC.
+    2.  Tính diện tích dưới đường cong (AUC).
+    3.  Tính hệ số Gini ($Gini = 2*AUC - 1$).
+    4.  **Nhận xét:** Nếu Gini > 0.4 (hoặc 40%), mô hình được coi là khá tốt trong mảng tín dụng bán lẻ.
+
+**Case Study 3.6: Định giá Rủi ro Vỡ nợ Doanh nghiệp (Merton Model)**
+*   **Mục tiêu:** Tính xác suất vỡ nợ (PD) từ dữ liệu thị trường chứng khoán.
+*   **Dữ liệu:** Công ty X có:
+    *   Vốn hóa thị trường ($E$): 5,000 tỷ.
+    *   Biến động giá cổ phiếu ($\sigma_E$): 50%/năm.
+    *   Tổng nợ phải trả ($D$): 8,000 tỷ.
+    *   Lãi suất phi rủi ro ($r$): 5%.
+*   **Yêu cầu:** Sử dụng đoạn code R trong mục 3.3 để tính:
+    1.  Giá trị tài sản ước tính ($V_A$) và biến động tài sản ($\sigma_A$).
+    2.  Khoảng cách đến điểm vỡ nợ (Distance to Default - DD).
+    3.  PD lý thuyết trong vòng 1 năm.
+
+**Case Study 3.7: "Bão Tố" Danh mục - Tương quan và Vốn**
+*   **Mục tiêu:** Minh họa tác động của tương quan đến vốn yêu cầu (Unexpected Loss).
+*   **Yêu cầu:**
+    1.  Sử dụng lại hàm mô phỏng Gaussian Copula ở mục 3.4.
+    2.  Chạy mô phỏng cho 2 kịch bản:
+        *   Kịch bản 1: Kinh tế ổn định (Tương quan $\rho = 5\%$).
+        *   Kịch bản 2: Khủng hoảng kinh tế (Tương quan tăng lên $\rho = 30\%$).
+    3.  **So sánh:** Tính và so sánh Credit VaR (99.9%) của hai kịch bản. Sự gia tăng của tương quan đã "thổi bay" bao nhiêu vốn của ngân hàng?
+    
+## 3.7. Bài tập Chương 3
+
+### Phần A: Lý thuyết & Tính toán thủ công (15 câu)
+
+**I. Trắc nghiệm & Định nghĩa (10 câu)**
+
+1.  **Thành phần Rủi ro:** Trong công thức $EL = PD \times LGD \times EAD$, thành phần $LGD$ đại diện cho điều gì?
+    a. Khả năng khách hàng không trả được nợ.
+    b. Tổng số tiền ngân hàng cho vay.
+    c. Tỷ lệ phần trăm số tiền bị mất sau khi đã xử lý tài sản đảm bảo.
+    d. Chi phí vốn của ngân hàng.
+
+2.  **Quản trị Vốn:** Loại tổn thất nào sau đây được bù đắp bằng việc **trích lập dự phòng (Provisioning)** hàng năm?
+    a. Tổn thất Dự kiến (EL).
+    b. Tổn thất Ngoài dự kiến (UL).
+    c. Tổn thất Thảm họa (Catastrophic Loss).
+    d. Cả EL và UL.
+
+3.  **Mô hình Z-Score:** Trong mô hình Altman Z-Score cho doanh nghiệp sản xuất, hệ số của biến số nào là lớn nhất (trọng số cao nhất)?
+    a. Vốn lưu động / Tổng tài sản.
+    b. Lợi nhuận giữ lại / Tổng tài sản.
+    c. EBIT / Tổng tài sản.
+    d. Doanh thu / Tổng tài sản.
+
+4.  **Mô hình Merton:** Theo mô hình cấu trúc của Merton, **Vốn chủ sở hữu (Equity)** của công ty được xem là:
+    a. Một quyền chọn Bán (Put Option) trên tài sản công ty.
+    b. Một quyền chọn Mua (Call Option) trên tài sản công ty với giá thực hiện là giá trị nợ ($D$).
+    c. Một trái phiếu không rủi ro.
+    d. Hiệu số giữa Tài sản và Nợ phải trả.
+
+5.  **Credit Scoring:** Trong mô hình Hồi quy Logistic, hàm số nào được dùng để chuyển đổi biến phụ thuộc ($Y$) về khoảng giá trị $(0, 1)$?
+    a. Hàm Logarit.
+    b. Hàm Tuyến tính.
+    c. Hàm Sigmoid (Logistic function).
+    d. Hàm Phân phối chuẩn tích lũy.
+
+6.  **Đánh giá Mô hình:** Chỉ số **Gini** thường dùng để đánh giá mô hình chấm điểm tín dụng có mối quan hệ như thế nào với chỉ số **AUC**?
+    a. $Gini = AUC$.
+    b. $Gini = 2 \times AUC$.
+    c. $Gini = 2 \times AUC - 1$.
+    d. $Gini = 1 - AUC$.
+
+7.  **EAD:** Một khách hàng có hạn mức thẻ tín dụng là 100 triệu, dư nợ hiện tại là 40 triệu. Nếu hệ số chuyển đổi tín dụng (CCF) là 50%, EAD ước tính là bao nhiêu?
+    a. 40 triệu.
+    b. 70 triệu.
+    c. 90 triệu.
+    d. 100 triệu.
+
+8.  **Tương quan:** Điều gì xảy ra với phân phối tổn thất của danh mục tín dụng khi **tương quan vỡ nợ (Default Correlation)** giữa các khoản vay tăng lên?
+    a. Phân phối trở nên hẹp hơn, rủi ro giảm.
+    b. Phân phối không đổi.
+    c. Phân phối bị dẹt xuống, đuôi phải kéo dài ra, Credit VaR tăng mạnh.
+    d. EL tăng lên.
+
+9.  **Loại sai lầm:** Trong phê duyệt tín dụng, **Sai lầm loại II (Type II Error)** nghĩa là gì?
+    a. Từ chối một khách hàng tốt.
+    b. Phê duyệt cho một khách hàng xấu (sau này bị vỡ nợ).
+    c. Tính sai lãi suất.
+    d. Mất hồ sơ khách hàng.
+
+10. **Basel:** Khái niệm **PD Through-the-Cycle (TTC)** khác với **PD Point-in-Time (PIT)** ở điểm nào?
+    a. TTC biến động mạnh theo chu kỳ kinh tế, PIT thì ổn định.
+    b. TTC là PD trung bình dài hạn đã loại bỏ yếu tố chu kỳ, PIT phản ánh tình trạng hiện tại của nền kinh tế.
+    c. TTC dùng cho trích lập dự phòng, PIT dùng cho tính vốn.
+    d. Không có sự khác biệt.
+
+**II. Tự luận & Tính toán (5 câu)**
+
+11. **Tính toán EL & UL:** Một danh mục gồm 100 khoản vay giống hệt nhau. Mỗi khoản có $EAD = 10$ tỷ, $PD = 2\%$, $LGD = 50\%$. Giả sử độ lệch chuẩn của tổn thất danh mục này là 20 tỷ.
+    *   Tính Tổn thất Dự kiến (EL) của toàn danh mục.
+    *   Nếu Ngân hàng trích lập dự phòng đúng bằng EL, họ cần bao nhiêu vốn tự có để che chắn cho rủi ro (UL)?
+
+12. **Phân tích Z-Score:** Công ty ABC có các chỉ số: $X_1 = 0.1$, $X_2 = 0.2$, $X_3 = 0.05$, $X_4 = 0.5$, $X_5 = 1.2$.
+    *   Hãy tính Z-Score.
+    *   Dựa trên kết quả, công ty này nằm trong vùng An toàn, Vùng xám hay Nguy hiểm?
+
+13. **Mô hình Merton:** Giải thích trực quan (có thể vẽ hình) tại sao khi độ biến động của giá trị tài sản công ty ($\sigma_A$) tăng lên, thì giá trị của Vốn chủ sở hữu ($E$) lại tăng (theo lý thuyết quyền chọn), nhưng rủi ro vỡ nợ của chủ nợ cũng tăng theo?
+
+14. **Credit VaR:** Tại sao chúng ta không thể sử dụng phân phối chuẩn (Normal Distribution) để tính VaR cho rủi ro tín dụng một cách chính xác? (Gợi ý: Nói về độ lệch - Skewness và giới hạn của khoản lỗ/lãi).
+
+15. **Scorecard:** Giả sử mô hình Logistic cho ra phương trình: $\ln(Odds) = -3 + 0.05 \times \text{Age} + 0.2 \times \text{Income}$.
+    *   Tính xác suất vỡ nợ (PD) cho một khách hàng 40 tuổi, thu nhập 10 (đơn vị tiền tệ).
+    *   Nếu ngân hàng chỉ duyệt vay cho khách hàng có $PD < 5\%$, khách hàng này có được duyệt không?
+
+---
+
+### Phần B: Bài tập Thực hành với R (15 bài)
+
+**Yêu cầu chung:** Sử dụng các thư viện `pROC`, `ggplot2`, `dplyr`.
+
+**Nhóm 1: Xử lý dữ liệu & Tính toán cơ bản**
+
+1.  Tạo một dataframe giả lập gồm 50 khoản vay với các cột: `Loan_ID` (1-50), `EAD` (ngẫu nhiên từ 1-10 tỷ), `PD` (ngẫu nhiên từ 1%-10%), `LGD` (cố định 45%).
+2.  Tạo cột mới `EL` (Expected Loss) cho từng khoản vay bằng công thức $PD \times LGD \times EAD$.
+3.  Tính tổng EL của cả danh mục. Vẽ biểu đồ Histogram phân phối của EL từng khoản vay.
+4.  Giả sử các khoản vay độc lập. Thực hiện mô phỏng Monte Carlo (10,000 lần) sử dụng hàm `rbinom` để mô phỏng trạng thái vỡ nợ (0/1) cho từng khoản vay dựa trên PD của nó.
+5.  Từ kết quả mô phỏng ở câu 4, tính Tổng tổn thất danh mục cho từng kịch bản. Vẽ biểu đồ phân phối tổn thất tổng hợp và xác định Credit VaR 99%.
+
+**Nhóm 2: Mô hình Z-Score**
+
+6.  Viết một hàm trong R `calculate_z_score(X1, X2, X3, X4, X5)` nhận đầu vào là 5 chỉ số tài chính và trả về giá trị Z cùng phân loại (Safe/Grey/Distress).
+7.  Tạo một dataframe giả lập cho 10 công ty với các chỉ số tài chính ngẫu nhiên. Áp dụng hàm vừa viết để đánh giá sức khỏe 10 công ty này.
+
+**Nhóm 3: Xây dựng Scorecard (Logistic Regression)**
+
+*Sử dụng bộ dữ liệu giả lập hoặc bộ dữ liệu `GermanCredit` (nếu có thể tải từ thư viện `caret` hoặc nguồn online).*
+
+8.  **Tạo dữ liệu:** Giả lập 2000 khách hàng với: `Age` (20-70), `Income` (5-50 triệu), `Loan_Amount` (10-500 triệu), `Default` (0/1). Đảm bảo quy luật: Thu nhập thấp và Vay nhiều thì Default cao.
+9.  **Chia dữ liệu:** Chia bộ dữ liệu thành tập Train (70%) và Test (30%) sử dụng `sample()`.
+10. **Train mô hình:** Dùng hàm `glm()` với `family="binomial"` để huấn luyện mô hình dự báo `Default` dựa trên các biến còn lại trên tập Train.
+11. **Giải thích:** In `summary()` của mô hình. Giải thích ý nghĩa của các hệ số hồi quy (dấu dương/âm) và giá trị p-value.
+12. **Dự báo:** Dùng mô hình để dự báo xác suất vỡ nợ (PD) cho tập Test. Lưu kết quả vào biến `pred_pd`.
+13. **Chuyển đổi điểm số:** Giả sử công thức điểm số: $Score = 600 + 50 \times \ln((1-PD)/PD)$. Tính điểm tín dụng cho các khách hàng trong tập Test.
+
+**Nhóm 4: Thẩm định Mô hình (Validation)**
+
+14. **ROC & AUC:** Sử dụng thư viện `pROC`, vẽ đường cong ROC cho kết quả dự báo ở câu 12. Tính diện tích AUC. Mô hình có tốt không?
+15. **Confusion Matrix:** Chọn ngưỡng cắt (threshold) là 0.1 (nếu PD > 10% thì coi là Xấu). Tạo Ma trận nhầm lẫn và tính Độ chính xác (Accuracy), Độ nhạy (Sensitivity/Recall).

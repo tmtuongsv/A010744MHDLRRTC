@@ -12,7 +12,7 @@ Sau khi hoàn thành chương này, người học có thể:
 -   **Xây dựng hệ thống dự báo VaR Động (Dynamic VaR)** bằng ngôn ngữ R, cho phép cập nhật ước lượng rủi ro hàng ngày dựa trên dữ liệu mới nhất.
 
 ## Giới thiệu{.unnumbered}
-Ở Chương 1, chúng ta đã định nghĩa rủi ro là sự không chắc chắn và biết rằng thị trường tài chính chứa đựng những "cái đuôi dày" nguy hiểm. Nhưng đối với một giám đốc tài chính hay một nhà quản lý quỹ, nếu chỉ có được những thông tin định tính là chưa đủ. Họ cần một con số cụ thể. Họ cần trả lời được câu hỏi: *"Sáng mai thức dậy, trong trường hợp thị trường diễn biến xấu, chúng ta có thể mất bao nhiêu tiền?"*.
+Trong chương 1, chúng ta đã định nghĩa rủi ro là sự không chắc chắn và biết rằng thị trường tài chính chứa đựng những "cái đuôi dày" nguy hiểm. Nhưng đối với một giám đốc tài chính hay một nhà quản lý quỹ, nếu chỉ có được những thông tin định tính là chưa đủ. Họ cần một con số cụ thể. Họ cần trả lời được câu hỏi: *"Sáng mai thức dậy, trong trường hợp thị trường diễn biến xấu, chúng ta có thể mất bao nhiêu tiền?"*.
 
 Chương 2 sẽ cung cấp cho bạn bộ công cụ để trả lời câu hỏi đó. Chúng ta sẽ bắt đầu với **Value-at-Risk (VaR)** - thước đo đã thống trị ngành quản trị rủi ro trong suốt 3 thập kỷ qua. Tuy nhiên, chúng ta cũng sẽ vạch trần những điểm mù chết người của VaR đã bị phơi bày trong cuộc khủng hoảng tài chính năm 2008, và giới thiệu người kế nhiệm hoàn hảo hơn của nó: **Expected Shortfall (ES)**.
 
